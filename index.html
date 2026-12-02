@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nilabh Pandey — AI &amp; Robotics Engineer</title>
-    <meta name="description" id="metaDesc" content="Portfolio of Nilabh Pandey — AI & robotics researcher and double-degree MS student (HSLU, Switzerland · University of Aveiro, Portugal). Computer vision, drone imaging, LiDAR SLAM, edge AI and published research.">
+    <title>Nilabh Pandey — Computer Vision &amp; Edge AI Researcher</title>
+    <meta name="description" id="metaDesc" content="Portfolio of Nilabh Pandey — computer vision and edge AI researcher, double-degree MS student (HSLU, Switzerland · University of Aveiro, Portugal). Drone imaging, LiDAR SLAM, TinyML and published research.">
     <meta name="theme-color" id="metaTheme" content="#07070C">
     <meta name="author" content="Nilabh Pandey">
     <link rel="canonical" href="https://nilabhpandey.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nilabhpandey.com/">
-    <meta property="og:title" content="Nilabh Pandey — AI & Robotics Engineer">
-    <meta property="og:description" content="AI & robotics researcher and double-degree MS student (HSLU · University of Aveiro). Computer vision, drones, LiDAR SLAM, edge AI, published research.">
+    <meta property="og:title" content="Nilabh Pandey — Computer Vision &amp; Edge AI Researcher">
+    <meta property="og:description" content="Computer vision and edge AI researcher, double-degree MS student (HSLU · University of Aveiro). Drone imaging, LiDAR SLAM, TinyML, published research.">
     <meta property="og:image" content="https://nilabhpandey.com/Nilabh_Pandey_Image.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A12'/%3E%3Cpath d='M12 20v-8h8M52 44v8h-8' stroke='%23FF6B2B' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='32' fill='%23F0F0F5'%3EN%3C/text%3E%3C/svg%3E">
@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Person","name":"Nilabh Pandey","url":"https://nilabhpandey.com/","image":"https://nilabhpandey.com/Nilabh_Pandey_Image.jpg","jobTitle":"AI & Robotics Researcher","email":"mailto:nilabhpandey7@gmail.com","address":{"@type":"PostalAddress","addressCountry":"PT"},"affiliation":[{"@type":"CollegeOrUniversity","name":"University of Aveiro"},{"@type":"CollegeOrUniversity","name":"Lucerne University of Applied Sciences and Arts (HSLU)"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Vellore Institute of Technology, Chennai"}],"knowsAbout":["Artificial Intelligence","Computer Vision","Object Detection","Robotics","UAV Inspection","Drone-Based Imaging","Edge AI","LiDAR SLAM","Path Planning","Machine Learning"],"knowsLanguage":["en","de","hi"],"sameAs":["https://linkedin.com/in/nilabh-pandey","https://github.com/pronilabh","https://scholar.google.com/citations?user=j2fS77QAAAAJ"]}
+    {"@context":"https://schema.org","@type":"Person","name":"Nilabh Pandey","url":"https://nilabhpandey.com/","image":"https://nilabhpandey.com/Nilabh_Pandey_Image.jpg","jobTitle":"Computer Vision & Edge AI Researcher","email":"mailto:nilabhpandey7@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Aveiro","addressCountry":"PT"},"affiliation":[{"@type":"CollegeOrUniversity","name":"University of Aveiro"},{"@type":"CollegeOrUniversity","name":"Lucerne University of Applied Sciences and Arts (HSLU)"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Vellore Institute of Technology, Chennai"}],"knowsAbout":["Computer Vision","Edge AI","TinyML","Label-Efficient Learning","3D Perception","LiDAR SLAM","Stereo Vision","Object Detection","UAV Inspection","Robotics","Machine Learning"],"knowsLanguage":["en","de","hi"],"sameAs":["https://linkedin.com/in/nilabh-pandey","https://github.com/ProNilabh","https://scholar.google.com/citations?user=j2fS77QAAAAJ"],"award":["Best Paper Award, Robotics and Automation Track, IEEE ICOM 2026","Incentive Scholarship for International Students, University of Aveiro (2026-27)","Research Attachment Scholarship, Vellore Institute of Technology (2025)"]}
     </script>
     <style>
         /* ═══════════ TOKENS ═══════════ */
@@ -716,16 +716,58 @@
             .logo { font-size:.92rem; }
         }
 
+        /* ═══════════ TEXT EFFECTS THAT NEVER REPLACE THE REAL TEXT ═══════════ */
+        [data-fx] { position:relative; color:transparent; }
+        span[data-fx] { display:inline-block; }
+        [data-fx]::after { content:attr(data-fx); content:attr(data-fx) / ""; position:absolute; inset:0;
+            white-space:pre-wrap; color:var(--text); pointer-events:none; }
+
+        /* ═══════════ RESEARCH INTERESTS ═══════════ */
+        .ri-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+        .ri-card { padding:24px; }
+        .ri-card .hl-icon { margin-bottom:14px; }
+        .ri-title { font-family:var(--font-d); font-weight:700; font-size:1.05rem; line-height:1.35; margin-bottom:8px; }
+        .ri-desc { font-size:.86rem; color:var(--muted); line-height:1.75; }
+        @media (max-width:900px) { .ri-grid { grid-template-columns:1fr; } }
+
+        /* ═══════════ EXPERIENCE: SUPERVISOR + OUTPUTS ═══════════ */
+        .xsup { font-size:.82rem; color:var(--text-2); margin:-6px 0 12px; }
+        .xlist { list-style:none; margin-top:14px; display:grid; gap:7px; max-width:62ch; }
+        .xlist li { position:relative; padding-left:18px; font-size:.86rem; color:var(--muted); line-height:1.65; }
+        .xlist li::before { content:''; position:absolute; left:0; top:.72em; width:8px; height:2px; border-radius:2px;
+            background:linear-gradient(90deg,var(--accent),var(--violet)); }
+        /* four positions: on phones the tabs sit in a 2 x 2 grid so none is hidden off-screen */
+        @media (max-width:560px) {
+            .xp-tabs { flex-wrap:wrap; overflow:visible; }
+            .xp-tab { flex:1 1 calc(50% - 3px); }
+        }
+
+        /* ═══════════ GRADE NOTE · AWARD BADGE · CV BUTTON · CERT TOGGLE ═══════════ */
+        .edu-gpa small { font-size:.84em; font-weight:500; opacity:.85; margin-left:5px; }
+        .pub-award { display:inline-flex; align-items:center; gap:7px; margin-bottom:11px; padding:4px 12px;
+            font-family:var(--font-m); font-size:.68rem; font-weight:600; letter-spacing:.04em; color:var(--accent);
+            background:var(--accent-soft); border:1px solid var(--accent); border-radius:999px; }
+        .btn-cv[hidden] { display:none !important; }
+        .cert-card.gone { display:none !important; }
+        .cert-card.pop { animation:popIn .4s var(--ease); }
+        .cert-morewrap { display:flex; justify-content:center; margin-top:26px; }
+        #certMore svg { transition:transform .3s var(--ease); }
+        #certMore.open svg { transform:rotate(180deg); }
+        @media (max-width:480px) {
+            .hero-cta .btn { white-space:nowrap; padding-left:18px; padding-right:18px; }
+            .hero-cta .btn-cv { flex:1 1 100%; }
+        }
+
         /* ═══════════ PRINT ═══════════ */
         @media print {
             html { --bg:#fff; --bg-2:#fff; --card:#fff; --card-2:#fff; --text:#111; --text-2:#333; --muted:#555;
                 --line:#ddd; --line-2:#bbb; --shadow:none; --shadow-a:none; --shadow-v:none; }
             #stars,.aurora,.grid-layer,.scanlines,.grain,#progress,.nav,.mmenu,#btt,.marquee,
-            #lab,.xt-shell,.contact-actions,.cform,.scroll-hint,.fchip,.filterbar,.proj-morewrap,#cmdk,.cmdk-btn,.pub-bib,.copy-btn,#boot,.toast,.hero-cta,.chip-live,.caret { display:none !important; }
+            #lab,.xt-shell,.contact-actions,.cform,.scroll-hint,.fchip,.filterbar,.proj-morewrap,.cert-morewrap,#cmdk,.cmdk-btn,.pub-bib,.copy-btn,#boot,.toast,.hero-cta,.chip-live,.caret { display:none !important; }
             .grad { background:none; color:#111; -webkit-text-fill-color:#111; animation:none; }
             .reveal,.hero-inner { opacity:1 !important; transform:none !important; filter:none !important; }
             .card { break-inside:avoid; }
-            .proj-card { display:flex !important; }
+            .proj-card,.cert-card { display:flex !important; }
             .xp { display:block; }
             .xp-tabs { display:none !important; }
             .xp-pane { display:block !important; padding-bottom:14px; }
@@ -746,7 +788,7 @@
     </style>
 </head>
 <body>
-    <noscript><style>#boot{display:none!important}.cmdk-btn{display:none!important}#lab,.xt-shell,.contact-actions,a[href="#lab"]{display:none!important}.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+    <noscript><style>#boot,.cmdk-btn,.lang-switcher,.theme-btn,.burger,#lab,.xt-shell,.xt-tabs,.xt-cmd,.xp-tabs,.filterbar,.proj-morewrap,.cert-morewrap,#vcardBtn,#shareBtn,a[href="#lab"]{display:none!important}.reveal{opacity:1!important;transform:none!important;filter:none!important}.xp{display:block!important}.xp-pane{display:block!important;padding-bottom:18px}.xt-panel{display:flex!important;margin-bottom:12px}</style></noscript>
     <a class="skip" href="#main">Skip to content</a>
     <div id="boot" aria-hidden="true"><div class="boot-in"><span class="boot-brand">NILABHPANDEY<b>.</b>COM</span><span class="boot-line"><i></i></span><span class="boot-status" id="bootStatus">INITIALIZING</span></div></div>
 
@@ -860,22 +902,23 @@
     <section class="hero" id="hero">
         <div class="hero-inner">
             <div class="hero-content">
-                <div class="chip-live"><span class="dot" aria-hidden="true"></span><span data-i18n="hero_tag">Available for Opportunities</span></div>
+                <div class="chip-live"><span class="dot" aria-hidden="true"></span><span data-i18n="hero_tag">Seeking PhD positions &middot; Fall 2027</span></div>
                 <h1 class="hero-name">
                     <span class="corner" aria-hidden="true"></span><span class="corner" aria-hidden="true"></span><span class="corner" aria-hidden="true"></span><span class="corner" aria-hidden="true"></span>
                     <span id="heroName" data-scramble data-i18n="name_full">Nilabh Pandey</span>
                 </h1>
                 <p class="hero-tagline" data-i18n-html="hero_tagline">I build AI systems that <span class='grad'>see, fly &amp; learn</span>.</p>
                 <p class="role-line"><span class="pr" aria-hidden="true">&gt;</span><span id="roleText">AI Researcher</span><span class="caret" aria-hidden="true"></span></p>
-                <p class="hero-desc" data-i18n="hero_desc">Double-degree MS student at HSLU and the University of Aveiro &mdash; from ISRO drone imaging to published research.</p>
+                <p class="hero-desc" data-i18n="hero_desc">Double-degree MS student at HSLU and the University of Aveiro &mdash; from drone imaging at NESAC (Department of Space, Govt. of India) to published research.</p>
                 <div class="hero-cta">
                     <a href="#contact" class="btn btn-primary magnetic"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg><span data-i18n="hero_cta">Get in Touch</span></a>
                     <a href="#projects" class="btn btn-outline magnetic"><span data-i18n="hero_cta2">View Projects</span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+                    <a href="Nilabh_Pandey_CV.pdf" download class="btn btn-outline btn-cv magnetic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><span data-i18n="cv_dl">Download CV</span></a>
                 </div>
                 <div class="stats">
-                    <div><div class="stat-n"><span class="count" data-count="5">0</span><em>+</em></div><div class="stat-l" data-i18n="stat_pub">Publications</div></div>
-                    <div><div class="stat-n"><span class="count" data-count="8">0</span><em>+</em></div><div class="stat-l" data-i18n="stat_proj">Technical Projects</div></div>
-                    <div><div class="stat-n"><span class="count" data-count="3">0</span><em>+</em></div><div class="stat-l" data-i18n="stat_roles">Research Roles</div></div>
+                    <div><div class="stat-n"><span class="count" data-count="5">5</span><em>+</em></div><div class="stat-l" data-i18n="stat_pub">Publications</div></div>
+                    <div><div class="stat-n"><span class="count" data-count="8">8</span><em>+</em></div><div class="stat-l" data-i18n="stat_proj">Technical Projects</div></div>
+                    <div><div class="stat-n"><span class="count" data-count="3">3</span><em>+</em></div><div class="stat-l" data-i18n="stat_roles">Research Roles</div></div>
                 </div>
             </div>
             <div class="portrait">
@@ -885,8 +928,8 @@
                     <img src="Nilabh_Pandey_Image.jpg" alt="Nilabh Pandey smiling outdoors, wearing a navy blazer over a light blue shirt" data-i18n-alt="alt_photo" fetchpriority="high" decoding="async"
                          onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 350 400%22%3E%3Crect width=%22350%22 height=%22400%22 fill=%22%230F0F1A%22/%3E%3Cpath d=%22M28 46V28h18M322 354v18h-18%22 stroke=%22%23FF6B2B%22 stroke-width=%225%22 fill=%22none%22/%3E%3Ctext x=%22175%22 y=%22218%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2286%22 font-weight=%22700%22 fill=%22%233A3B55%22%3ENP%3C/text%3E%3C/svg%3E'">
                 </div>
-                <div class="fchip gpa"><span aria-hidden="true">&#127891;</span><span>GPA</span><b>3.76/4</b></div>
-                <div class="fchip loc"><span aria-hidden="true">&#128205;</span><b data-i18n="badge_loc">Portugal</b></div>
+                <div class="fchip gpa"><span aria-hidden="true">&#127891;</span><span>GPA</span><b>5.6/6</b></div>
+                <div class="fchip loc"><span aria-hidden="true">&#128205;</span><b data-i18n="badge_loc">Aveiro, Portugal</b></div>
                 </div>
             </div>
         </div>
@@ -895,8 +938,8 @@
 
     <div class="marquee" aria-hidden="true">
         <div class="mq-track">
-            <div class="mq-set"><span>YOLO</span><i>&middot;</i><span>PyTorch</span><i>&middot;</i><span>TensorFlow</span><i>&middot;</i><span>OpenCV</span><i>&middot;</i><span>ROS</span><i>&middot;</i><span>LiDAR SLAM</span><i>&middot;</i><span>Edge AI</span><i>&middot;</i><span>Stereo Vision</span><i>&middot;</i><span>CNNs</span><i>&middot;</i><span>NLP</span><i>&middot;</i><span>Solidity</span><i>&middot;</i><span>AWS</span><i>&middot;</i><span>Arduino</span><i>&middot;</i></div>
-            <div class="mq-set"><span>YOLO</span><i>&middot;</i><span>PyTorch</span><i>&middot;</i><span>TensorFlow</span><i>&middot;</i><span>OpenCV</span><i>&middot;</i><span>ROS</span><i>&middot;</i><span>LiDAR SLAM</span><i>&middot;</i><span>Edge AI</span><i>&middot;</i><span>Stereo Vision</span><i>&middot;</i><span>CNNs</span><i>&middot;</i><span>NLP</span><i>&middot;</i><span>Solidity</span><i>&middot;</i><span>AWS</span><i>&middot;</i><span>Arduino</span><i>&middot;</i></div>
+            <div class="mq-set"><span>Computer Vision</span><i>&middot;</i><span>PyTorch</span><i>&middot;</i><span>YOLO</span><i>&middot;</i><span>OpenCV</span><i>&middot;</i><span>ROS</span><i>&middot;</i><span>LiDAR SLAM</span><i>&middot;</i><span>Stereo Vision</span><i>&middot;</i><span>Edge AI / TinyML</span><i>&middot;</i><span>ESP32</span><i>&middot;</i><span>LoRa</span><i>&middot;</i><span>TensorFlow</span><i>&middot;</i><span>CNNs</span><i>&middot;</i><span>NLP</span><i>&middot;</i><span>Arduino</span><i>&middot;</i><span>Solidity</span><i>&middot;</i><span>AWS</span><i>&middot;</i></div>
+            <div class="mq-set"><span>Computer Vision</span><i>&middot;</i><span>PyTorch</span><i>&middot;</i><span>YOLO</span><i>&middot;</i><span>OpenCV</span><i>&middot;</i><span>ROS</span><i>&middot;</i><span>LiDAR SLAM</span><i>&middot;</i><span>Stereo Vision</span><i>&middot;</i><span>Edge AI / TinyML</span><i>&middot;</i><span>ESP32</span><i>&middot;</i><span>LoRa</span><i>&middot;</i><span>TensorFlow</span><i>&middot;</i><span>CNNs</span><i>&middot;</i><span>NLP</span><i>&middot;</i><span>Arduino</span><i>&middot;</i><span>Solidity</span><i>&middot;</i><span>AWS</span><i>&middot;</i></div>
         </div>
     </div>
 
@@ -908,74 +951,103 @@
             </div>
             <div class="about-grid">
                 <div class="about-text reveal" data-i18n-html="about_text">
-                    <p>I'm a double-degree Master's student in <strong>IT, Digitalization &amp; Sustainability</strong> at HSLU, Switzerland, and <strong>Computer &amp; Telematics Engineering</strong> at the University of Aveiro, Portugal, with research experience across <strong>AI, robotics, and computer vision</strong> — from drone-based imaging at <strong>ISRO</strong> to automated glass facade monitoring at UTP Malaysia.</p>
+                    <p>I'm a double-degree Master's student in <strong>IT, Digitalization &amp; Sustainability</strong> at HSLU, Switzerland, and <strong>Computer &amp; Telematics Engineering</strong> at the University of Aveiro, Portugal, with research experience across <strong>AI, robotics, and computer vision</strong> — from drone-based imaging at <strong>NESAC (Department of Space, Govt. of India)</strong> to automated glass facade monitoring at UTP Malaysia.</p>
                     <p>With five <strong>publications</strong> — four at IEEE conferences — and hands-on depth in Python, PyTorch, and embedded systems, I focus on lightweight AI that runs where it matters: on edge devices in the real world.</p>
+                    <p>I'm currently building <strong>HushNet</strong> — semantic TinyML acoustic sensing over LoRa — as my Master's dissertation at the University of Aveiro and Instituto de Telecomunicações.</p>
                 </div>
                 <div class="hl-grid reveal">
                     <div class="card hov-a hl-card"><div class="hl-icon" aria-hidden="true">&#129302;</div><div class="hl-title" data-i18n="hl_ai">AI &amp; Robotics</div><div class="hl-desc" data-i18n="hl_ai_d">Computer Vision, CNNs, YOLO, Edge AI</div></div>
                     <div class="card hov-a hl-card"><div class="hl-icon" aria-hidden="true">&#128760;</div><div class="hl-title" data-i18n="hl_drone">Drone Tech</div><div class="hl-desc" data-i18n="hl_drone_d">UAV imaging, stereo depth, autonomous systems</div></div>
-                    <div class="card hov-a hl-card"><div class="hl-icon" aria-hidden="true">&#128300;</div><div class="hl-title" data-i18n="hl_research">Research</div><div class="hl-desc" data-i18n="hl_research_d">5 papers (4 IEEE), ISRO internship, UTP</div></div>
+                    <div class="card hov-a hl-card"><div class="hl-icon" aria-hidden="true">&#128300;</div><div class="hl-title" data-i18n="hl_research">Research</div><div class="hl-desc" data-i18n="hl_research_d">5 papers (4 IEEE), NESAC internship, UTP</div></div>
                     <div class="card hov-a hl-card"><div class="hl-icon" aria-hidden="true">&#9939;&#65039;</div><div class="hl-title" data-i18n="hl_bc">Blockchain</div><div class="hl-desc" data-i18n="hl_bc_d">SSI, Smart Contracts, Solidity, IPFS</div></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="experience" class="alt">
+    <section id="interests" class="alt">
         <div class="container">
             <div class="head reveal">
-                <div class="eyebrow"><span class="idx">02</span><span data-i18n="label_exp">Where I've Worked</span></div>
+                <div class="eyebrow"><span class="idx">02</span><span data-i18n="label_int">What I Study</span></div>
+                <h2 class="title" data-i18n="title_int">Research Interests</h2>
+            </div>
+            <div class="ri-grid">
+                <div class="card hov-a hl-card ri-card reveal"><div class="hl-icon" aria-hidden="true">&#127991;&#65039;</div><h3 class="ri-title" data-i18n="ri1_t">Label-efficient &amp; noise-robust learning</h3><p class="ri-desc" data-i18n="ri1_d">Learning from few or noisy labels under domain shift, especially in field sensing.</p></div>
+                <div class="card hov-a hl-card ri-card reveal"><div class="hl-icon" aria-hidden="true">&#128208;</div><h3 class="ri-title" data-i18n="ri2_t">3D &amp; 4D perception</h3><p class="ri-desc" data-i18n="ri2_d">Geometric and dynamic scene understanding for robots and aerial platforms (SLAM, stereo depth, video).</p></div>
+                <div class="card hov-a hl-card ri-card reveal"><div class="hl-icon" aria-hidden="true">&#128225;</div><h3 class="ri-title" data-i18n="ri3_t">Efficient edge sensing</h3><p class="ri-desc" data-i18n="ri3_d">Compact visual and acoustic models on microcontrollers and drones under energy, latency and radio budgets.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <div class="head reveal">
+                <div class="eyebrow"><span class="idx">03</span><span data-i18n="label_exp">Where I've Worked</span></div>
                 <h2 class="title" data-i18n="title_exp">Experience</h2>
             </div>
             <div class="xp card reveal" id="xpBox">
                 <div class="xp-tabs" role="tablist" aria-label="Research positions">
-                    <button class="xp-tab act" type="button" role="tab" aria-selected="true"><span class="xp-co">UTP</span><span class="xp-loc">Malaysia</span></button>
+                    <button class="xp-tab act" type="button" role="tab" aria-selected="true"><span class="xp-co">BigBasket</span><span class="xp-loc" data-i18n="x_remote">Remote</span></button>
+                    <button class="xp-tab" type="button" role="tab" aria-selected="false"><span class="xp-co">UTP</span><span class="xp-loc">Malaysia</span></button>
                     <button class="xp-tab" type="button" role="tab" aria-selected="false"><span class="xp-co">CCPS &middot; VIT</span><span class="xp-loc">Chennai, India</span></button>
-                    <button class="xp-tab" type="button" role="tab" aria-selected="false"><span class="xp-co">NESAC &middot; ISRO</span><span class="xp-loc">Shillong, India</span></button>
+                    <button class="xp-tab" type="button" role="tab" aria-selected="false"><span class="xp-co">NESAC</span><span class="xp-loc">Shillong, India</span></button>
                 </div>
                 <div class="xp-panes">
-                    <div class="xp-pane act"><div class="xdate">Jan 2025 &mdash; Jun 2025</div><h3 class="xrole" data-i18n="exp1_role">AI &amp; Drone Researcher</h3><div class="xorg">Universiti Teknologi PETRONAS &middot; Seri Iskandar, Malaysia</div><p class="xdesc" data-i18n="exp1_desc">Department of Electrical and Electronics Engineering. Worked on the implementation of Automated Classification for Glass Facade Condition Monitoring using drone-based imaging and deep learning.</p></div>
-                    <div class="xp-pane"><div class="xdate">Aug 2024 &mdash; Dec 2024</div><h3 class="xrole" data-i18n="exp2_role">Research Intern</h3><div class="xorg">Centre for Cyber Physical Systems (CCPS) &middot; VIT Chennai, India</div><p class="xdesc" data-i18n="exp2_desc">R&amp;D facility for AI and IoT innovation. Developed lightweight CNN models (MBConvNet-CNS) and their application in plant leaf disease classification.</p></div>
-                    <div class="xp-pane"><div class="xdate">May 2024 &mdash; Jul 2024</div><h3 class="xrole" data-i18n="exp3_role">Research Intern</h3><div class="xorg">NESAC (ISRO) &middot; Satcom &amp; UAV Division &middot; Department of Space, Govt. of India &middot; Shillong</div><p class="xdesc" data-i18n="exp3_desc">Worked on the implementation of Stereo/Depth Cameras for Unmanned Aerial Vehicles (UAVs) under the Department of Space, Government of India.</p></div>
+                    <div class="xp-pane act"><div class="xdate">Apr 2026 &mdash; Nov 2026</div><h3 class="xrole" data-i18n="exp0_role">Research Collaborator, Demand Forecasting</h3><div class="xorg">BigBasket (Innovative Retail Concepts Pvt. Ltd) &middot; <span data-i18n="x_remote">Remote</span></div><p class="xdesc" data-i18n="exp0_desc">Benchmarked 32 forecasting models; showed through controlled comparison that event signals reduce LightGBM error by 3.1%.</p></div>
+                    <div class="xp-pane"><div class="xdate">Jan 2025 &mdash; Jun 2025</div><h3 class="xrole" data-i18n="exp1_role">AI &amp; Drone Researcher</h3><div class="xorg">Universiti Teknologi PETRONAS &middot; Seri Iskandar, Malaysia</div><div class="xsup"><span data-i18n="x_sup">Supervisor:</span> Dr. Kishore Bingi</div><p class="xdesc" data-i18n="exp1_desc">Department of Electrical and Electronics Engineering. Worked on the implementation of Automated Classification for Glass Facade Condition Monitoring using drone-based imaging and deep learning.</p><ul class="xlist"><li data-i18n="exp1_o1">First-author paper at IEEE I2CACIS 2025: drone-based glass facade inspection, 70% mAP@0.5 with YOLOv12</li><li data-i18n="exp1_o2">First-author LiDAR SLAM + RRT system, published in the Defence S&amp;T Technical Bulletin (2026)</li><li data-i18n="exp1_o3">Drone image-stitching pipeline with metadata embedding</li><li data-i18n="exp1_o4">Co-author of two IEEE ICOM 2026 papers</li></ul></div>
+                    <div class="xp-pane"><div class="xdate">May 2024 &mdash; Aug 2024</div><h3 class="xrole" data-i18n="exp2_role">Research Intern</h3><div class="xorg">Centre for Cyber Physical Systems (CCPS) &middot; VIT Chennai, India</div><p class="xdesc" data-i18n="exp2_desc">R&amp;D facility for AI and IoT innovation. Developed lightweight CNN models (MBConvNet-CNS) and their application in plant leaf disease classification.</p></div>
+                    <div class="xp-pane"><div class="xdate">May 2024 &mdash; Jul 2024</div><h3 class="xrole" data-i18n="exp3_role">Research Intern</h3><div class="xorg">North Eastern Space Applications Centre (NESAC) &middot; Satcom &amp; UAV Division &middot; Department of Space, Govt. of India &middot; Shillong</div><p class="xdesc" data-i18n="exp3_desc">Worked on the implementation of Stereo/Depth Cameras for Unmanned Aerial Vehicles (UAVs) under the Department of Space, Government of India.</p></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="education">
+    <section id="education" class="alt">
         <div class="container">
             <div class="head reveal">
-                <div class="eyebrow"><span class="idx">03</span><span data-i18n="label_edu">Academic Journey</span></div>
+                <div class="eyebrow"><span class="idx">04</span><span data-i18n="label_edu">Academic Journey</span></div>
                 <h2 class="title" data-i18n="title_edu">Education</h2>
             </div>
             <div class="edu-grid">
-                <div class="card hov-v v edu-card reveal"><div class="edu-icon" aria-hidden="true"><svg class="flag-icon" aria-hidden="true"><use href="#flag-pt"/></svg></div><div><div class="edu-deg" data-i18n="edu0_deg">MS in Computer and Telematics Engineering</div><div class="edu-school">University of Aveiro (Universidade de Aveiro) &middot; 2026&ndash;2027</div><div class="edu-course">High Performance Architectures &middot; Mobile Communications &middot; Embedded Systems Architectures &middot; Security in Communication Networks</div></div><div class="edu-gpa" data-i18n="edu_dd">Double degree with HSLU</div></div>
-                <div class="card hov-v v edu-card reveal"><div class="edu-icon" aria-hidden="true"><svg class="flag-icon flag-sq" aria-hidden="true"><use href="#flag-ch"/></svg></div><div><div class="edu-deg" data-i18n="edu1_deg">MS in IT, Digitalization &amp; Sustainability</div><div class="edu-school">Lucerne University of Applied Sciences and Arts (HSLU) &middot; 2025&ndash;2027</div><div class="edu-course">AI &middot; NLP &middot; ML &middot; Data Science &middot; Blockchain &middot; Managing IT-Projects &middot; Digital Business Models</div></div><div class="edu-gpa">3.76 / 4</div></div>
+                <div class="card hov-v v edu-card reveal"><div class="edu-icon" aria-hidden="true"><svg class="flag-icon" aria-hidden="true"><use href="#flag-pt"/></svg></div><div><div class="edu-deg" data-i18n="edu0_deg">MS in Computer and Telematics Engineering</div><div class="edu-school">University of Aveiro (Universidade de Aveiro) &middot; 2026&ndash;2027</div><div class="edu-course edu-thesis" data-i18n="edu0_diss">Dissertation: HushNet &mdash; semantic TinyML acoustic sensing over LoRa (with Instituto de Telecomunicações), Oct 2026 &ndash; Jun 2027</div><div class="edu-course edu-thesis" data-i18n="edu0_sup">Supervisors: Dr. Arnaldo Oliveira, Dr. Fábio Coutinho; co-supervisor Dr. Christian Schucan (HSLU)</div><div class="edu-course">High Performance Architectures &middot; Mobile Communications &middot; Embedded Systems Architectures &middot; Security in Communication Networks</div></div><div class="edu-gpa" data-i18n="edu_dd">Double degree with HSLU</div></div>
+                <div class="card hov-v v edu-card reveal"><div class="edu-icon" aria-hidden="true"><svg class="flag-icon flag-sq" aria-hidden="true"><use href="#flag-ch"/></svg></div><div><div class="edu-deg" data-i18n="edu1_deg">MS in IT, Digitalization &amp; Sustainability</div><div class="edu-school">Lucerne University of Applied Sciences and Arts (HSLU) &middot; 2025&ndash;2027</div><div class="edu-course">AI &middot; NLP &middot; ML &middot; Data Science &middot; Blockchain &middot; Managing IT-Projects &middot; Digital Business Models</div></div><div class="edu-gpa">5.6 / 6 <small>(&asymp;3.76 / 4)</small></div></div>
                 <div class="card hov-v v edu-card reveal"><div class="edu-icon" aria-hidden="true"><svg class="flag-icon" aria-hidden="true"><use href="#flag-in"/></svg></div><div><div class="edu-deg" data-i18n="edu2_deg">B.Tech in Computer Science and Engineering (AI &amp; Robotics)</div><div class="edu-school">Vellore Institute of Technology, Chennai &middot; 2021&ndash;2025</div><div class="edu-course edu-thesis"><span data-i18n="edu_thesis">Bachelor's thesis:</span> <span data-i18n="pub1_title">Drone-Based Imaging and Automated Classification for Glass Facade Condition Monitoring</span></div><div class="edu-course">DSA &middot; C/C++ &middot; Java &middot; Python &middot; Operating Systems &middot; Robotics &middot; IoT &middot; Computer Networks</div></div><div class="edu-gpa">8.86 / 10</div></div>
-                <div class="card hov-v v edu-card reveal"><div class="edu-icon" aria-hidden="true">&#127979;</div><div><div class="edu-deg" data-i18n="edu3_deg">Class 12th &mdash; CBSE Intermediate</div><div class="edu-school">Aster Public School, Greater Noida &middot; 2021</div><div class="edu-course">Mathematics &middot; Physics &middot; Chemistry &middot; English &middot; Computer Science (Python)</div></div><div class="edu-gpa">95.6%</div></div>
-                <div class="card hov-v v edu-card reveal"><div class="edu-icon" aria-hidden="true">&#127979;</div><div><div class="edu-deg" data-i18n="edu4_deg">Class 10th &mdash; CBSE High School</div><div class="edu-school">Aster Public School, Greater Noida &middot; 2019</div><div class="edu-course">Mathematics &middot; Science &middot; English &middot; Social Science &middot; Computer Science &middot; Hindi</div></div><div class="edu-gpa">95.4%</div></div>
             </div>
         </div>
     </section>
 
-    <section id="publications" class="alt">
+    <section id="publications">
         <div class="container">
             <div class="head reveal">
-                <div class="eyebrow"><span class="idx">04</span><span data-i18n="label_pub">Research Output</span></div>
+                <div class="eyebrow"><span class="idx">05</span><span data-i18n="label_pub">Research Output</span></div>
                 <h2 class="title" data-i18n="title_pub">Publications</h2>
             </div>
             <div class="card hov-v v pub-card reveal"><div class="pub-venue">Defence S&amp;T Technical Bulletin 2026 &middot; STRIDE, Malaysia</div><div class="pub-title" data-i18n="pub0_title">Real-Time LiDAR-Based SLAM and RRT Path Planning for Mobile Robots</div><div class="pub-authors"><b>N. Pandey</b>, K. Bingi, A. F. Suhaimi, M. S. M. Rafi</div><div class="pub-det" data-i18n="pub0_det">Defence S&amp;T Technical Bulletin, vol. 19, no. 2, 2026, pp. 230-238</div><a href="https://www.stride.gov.my/v1/storage/2026/10/buletin-teknikal-st-2026_vol_19_num_2.pdf" target="_blank" rel="noopener noreferrer" class="pub-doi"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>STRIDE &middot; PDF</a><button class="pub-doi pub-bib" type="button" data-bib="pub0" aria-label="Copy BibTeX citation"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i18n="bib_copy">Copy BibTeX</span></button></div>
-            <div class="card hov-v v pub-card reveal"><div class="pub-venue">IEEE ICOM 2026 &middot; Malaysia</div><div class="pub-title" data-i18n="pub3_title">Autonomous UAV-Based Solar Panel Inspection Using YOLOv8 for Real-Time Defect Classification</div><div class="pub-authors">Y. Krama, M. Omar, <b>N. Pandey</b>, E. M. Mudassir, K. Bingi</div><div class="pub-det" data-i18n="pub3_det">2026 10th International Conference on Mechatronics Engineering (ICOM), pp. 1-6</div><a href="https://ieeexplore.ieee.org/abstract/document/11726300" target="_blank" rel="noopener noreferrer" class="pub-doi"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>IEEE Xplore</a><button class="pub-doi pub-bib" type="button" data-bib="pub3" aria-label="Copy BibTeX citation"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i18n="bib_copy">Copy BibTeX</span></button></div>
+            <div class="card hov-v v pub-card reveal"><div class="pub-venue">IEEE ICOM 2026 &middot; Malaysia</div><div class="pub-award"><span aria-hidden="true">&#127942;</span><span data-i18n="best_paper">Best Paper Award</span></div><div class="pub-title" data-i18n="pub3_title">Autonomous UAV-Based Solar Panel Inspection Using YOLOv8 for Real-Time Defect Classification</div><div class="pub-authors">Y. Krama, M. Omar, <b>N. Pandey</b>, E. M. Mudassir, K. Bingi</div><div class="pub-det" data-i18n="pub3_det">2026 10th International Conference on Mechatronics Engineering (ICOM), pp. 1-6</div><a href="https://ieeexplore.ieee.org/abstract/document/11726300" target="_blank" rel="noopener noreferrer" class="pub-doi"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>IEEE Xplore</a><button class="pub-doi pub-bib" type="button" data-bib="pub3" aria-label="Copy BibTeX citation"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i18n="bib_copy">Copy BibTeX</span></button></div>
             <div class="card hov-v v pub-card reveal"><div class="pub-venue">IEEE ICOM 2026 &middot; Malaysia</div><div class="pub-title" data-i18n="pub4_title">Real-Time Tracking Control of a Tello EDU Quadrotor Using YOLOv8n Detection</div><div class="pub-authors">S. Ritani, M. Omar, <b>N. Pandey</b>, E. M. Mudassir, K. Bingi</div><div class="pub-det" data-i18n="pub4_det">2026 10th International Conference on Mechatronics Engineering (ICOM), pp. 1-6</div><a href="https://ieeexplore.ieee.org/abstract/document/11726256" target="_blank" rel="noopener noreferrer" class="pub-doi"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>IEEE Xplore</a><button class="pub-doi pub-bib" type="button" data-bib="pub4" aria-label="Copy BibTeX citation"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i18n="bib_copy">Copy BibTeX</span></button></div>
             <div class="card hov-v v pub-card reveal"><div class="pub-venue">IEEE I2CACIS 2025 &middot; Kuala Lumpur, Malaysia</div><div class="pub-title" data-i18n="pub1_title">Drone-Based Imaging and Automated Classification for Glass Facade Condition Monitoring</div><div class="pub-authors"><b>N. Pandey</b>, K. Bingi, R. Ibrahim</div><div class="pub-det" data-i18n="pub1_det">2025 IEEE International Conference on Automatic Control and Intelligent Systems, pp. 333-338</div><a href="https://doi.org/10.1109/I2CACIS65476.2025.11101021" target="_blank" rel="noopener noreferrer" class="pub-doi"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>IEEE Xplore</a><button class="pub-doi pub-bib" type="button" data-bib="pub1" aria-label="Copy BibTeX citation"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i18n="bib_copy">Copy BibTeX</span></button></div>
             <div class="card hov-v v pub-card reveal"><div class="pub-venue">IEEE ISED 2024 &middot; Rourkela, India</div><div class="pub-title" data-i18n="pub2_title">MBConvNet-CNS: A Lightweight Convolutional Neural Network (CNN) Architecture for Plant Disease Detection</div><div class="pub-authors">S. Burman, <b>N. Pandey</b>, C. Srivastava, M. R. Prusty</div><div class="pub-det" data-i18n="pub2_det">2024 12th International Conference on Intelligent Systems and Embedded Design, pp. 1-6</div><a href="https://doi.org/10.1109/ISED63599.2024.10957590" target="_blank" rel="noopener noreferrer" class="pub-doi"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>IEEE Xplore</a><button class="pub-doi pub-bib" type="button" data-bib="pub2" aria-label="Copy BibTeX citation"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i18n="bib_copy">Copy BibTeX</span></button></div>
         </div>
     </section>
 
+    <section id="awards" class="alt">
+        <div class="container">
+            <div class="head reveal">
+                <div class="eyebrow"><span class="idx">06</span><span data-i18n="label_aw">Recognition</span></div>
+                <h2 class="title" data-i18n="title_aw">Honors &amp; Awards</h2>
+            </div>
+            <div class="edu-grid">
+                <div class="card hov-v v edu-card reveal"><div class="edu-icon" aria-hidden="true">&#127942;</div><div><div class="edu-deg">Best Paper Award, Robotics and Automation Track</div><div class="edu-school" data-i18n="aw1_o">IEEE ICOM 2026 &middot; co-author</div><div class="edu-course" data-i18n="pub3_title">Autonomous UAV-Based Solar Panel Inspection Using YOLOv8 for Real-Time Defect Classification</div></div><div class="edu-gpa">2026</div></div>
+                <div class="card hov-v v edu-card reveal"><div class="edu-icon" aria-hidden="true">&#127941;</div><div><div class="edu-deg">Incentive Scholarship for International Students</div><div class="edu-school">University of Aveiro</div><div class="edu-course" data-i18n="aw2_d">Merit-based tuition scholarship for the MS in Computer and Telematics Engineering</div></div><div class="edu-gpa">2026&ndash;27</div></div>
+                <div class="card hov-v v edu-card reveal"><div class="edu-icon" aria-hidden="true">&#127759;</div><div><div class="edu-deg">Research Attachment Scholarship</div><div class="edu-school">Vellore Institute of Technology (VIT)</div><div class="edu-course" data-i18n="aw3_d">For research at Universiti Teknologi PETRONAS, Malaysia</div></div><div class="edu-gpa">2025</div></div>
+            </div>
+        </div>
+    </section>
+
     <section id="projects">
         <div class="container">
             <div class="head reveal">
-                <div class="eyebrow"><span class="idx">05</span><span data-i18n="label_proj">What I've Built</span></div>
+                <div class="eyebrow"><span class="idx">07</span><span data-i18n="label_proj">What I've Built</span></div>
                 <h2 class="title" data-i18n="title_proj">Projects</h2>
             </div>
             <div class="filterbar reveal" role="group" aria-label="Project filter">
@@ -986,12 +1058,16 @@
                 <button class="fbtn" data-f="bc" aria-pressed="false" data-i18n="f_bc">Blockchain</button>
             </div>
             <div class="proj-grid">
-                <div class="card hov-a proj-card reveal feat" data-cat="ai"><i class="fring" aria-hidden="true"></i><span class="feat-badge" aria-hidden="true">FEATURED</span><div class="proj-top"><span class="proj-year">2025</span></div><div class="proj-name" data-i18n="p1_name">Baltic-ECA-Net: Ultra-Lightweight Attention Network for Algal Bloom Detection</div><div class="proj-desc" data-i18n="p1_desc">Real-time algal bloom detection using Efficient Channel Attention and Ghost Modules &mdash; optimized for edge devices.</div><div class="proj-tags"><span class="tag">Machine Learning</span><span class="tag">Ghost Modules</span><span class="tag">ECA</span><span class="tag">Image Processing</span></div><a href="https://github.com/ProNilabh/Baltic-ECA-Net" target="_blank" rel="noopener noreferrer" class="proj-link"><span data-i18n="view_gh">View on GitHub</span><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
-                <div class="card hov-a proj-card reveal" data-cat="bc"><div class="proj-top"><span class="proj-year">2025</span></div><div class="proj-name" data-i18n="p2_name">DiveSSI: Blockchain-Powered SSI for Diving Certifications</div><div class="proj-desc" data-i18n="p2_desc">Revolutionizing diving certifications with Self-Sovereign Identity, Smart Contracts, and decentralized storage on IPFS.</div><div class="proj-tags"><span class="tag">Blockchain</span><span class="tag">SSI</span><span class="tag">Solidity</span><span class="tag">IPFS</span></div><a href="https://youtu.be/r9POYy1zMEo" target="_blank" rel="noopener noreferrer" class="proj-link"><span data-i18n="view_proto">View Prototype</span><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
-                <div class="card hov-a proj-card reveal" data-cat="ai"><div class="proj-top"><span class="proj-year">2024</span></div><div class="proj-name" data-i18n="p3_name">ML-based Language Learning Assistant</div><div class="proj-desc" data-i18n="p3_desc">Personalizes learning paths based on user behavior, adapting to each learner's unique curve using ML models.</div><div class="proj-tags"><span class="tag">Scikit-Learn</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span></div><a href="https://github.com/pronilabh" target="_blank" rel="noopener noreferrer" class="proj-link"><span data-i18n="view_gh">View on GitHub</span><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+                <div class="card hov-a proj-card reveal feat" data-cat="ai iot"><i class="fring" aria-hidden="true"></i><span class="feat-badge" aria-hidden="true">FEATURED</span><div class="proj-top"><span class="proj-year">2026&ndash;27</span></div><div class="proj-name" data-i18n="p9_name">HushNet: Semantic TinyML Acoustic Sensing over LoRa</div><div class="proj-desc" data-i18n="p9_desc">On-device acoustic event classification on ESP32-S3 (Heltec V4): audio &rarr; time-frequency spectrograms &rarr; compact classifier &rarr; short semantic alerts over LoRa for unattended, multi-month environmental monitoring.</div><div class="proj-tags"><span class="tag">TinyML</span><span class="tag">ESP32-S3</span><span class="tag">LoRa</span><span class="tag">Audio</span><span class="tag">Edge AI</span></div></div>
+                <div class="card hov-a proj-card reveal" data-cat="ai rob"><div class="proj-top"><span class="proj-year">2025</span></div><div class="proj-name" data-i18n="p10_name">Drone-Based Glass Facade Defect Inspection</div><div class="proj-desc" data-i18n="p10_desc">Drone imaging + YOLOv12, 70% mAP@0.5 under glare and reflections; first-author paper at IEEE I2CACIS 2025.</div><div class="proj-tags"><span class="tag">YOLOv12</span><span class="tag">Drone Imaging</span><span class="tag">Computer Vision</span></div><a href="https://github.com/ProNilabh/Drone-Based-Imaging-and-Automated-Classification-for-Glass-Facade-Condition-Monitoring" target="_blank" rel="noopener noreferrer" class="proj-link"><span data-i18n="view_gh">View on GitHub</span><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+                <div class="card hov-a proj-card reveal" data-cat="rob"><div class="proj-top"><span class="proj-year">2025</span></div><div class="proj-name" data-i18n="p11_name">Real-Time LiDAR SLAM &amp; RRT Path Planning</div><div class="proj-desc" data-i18n="p11_desc">Hector SLAM in ROS on a low-cost mobile robot with RRT planning; first-author paper in the Defence S&amp;T Technical Bulletin (2026).</div><div class="proj-tags"><span class="tag">LiDAR</span><span class="tag">Hector SLAM</span><span class="tag">ROS</span><span class="tag">RRT</span></div></div>
+                <div class="card hov-a proj-card reveal" data-cat="ai"><div class="proj-top"><span class="proj-year">2025</span></div><div class="proj-name" data-i18n="p1_name">Baltic-ECA-Net: Ultra-Lightweight Attention Network for Algal Bloom Detection</div><div class="proj-desc" data-i18n="p1_desc">0.56M-parameter attention network (Ghost modules + Efficient Channel Attention): 87.0% accuracy and 0.906 AUC from only 247 labelled images.</div><div class="proj-tags"><span class="tag">Machine Learning</span><span class="tag">Ghost Modules</span><span class="tag">ECA</span><span class="tag">Image Processing</span></div><a href="https://github.com/ProNilabh/Baltic-ECA-Net" target="_blank" rel="noopener noreferrer" class="proj-link"><span data-i18n="view_gh">View on GitHub</span><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+                <div class="card hov-a proj-card reveal" data-cat="ai rob"><div class="proj-top"><span class="proj-year">2024</span></div><div class="proj-name" data-i18n="p12_name">UAV Stereo-Camera Depth Estimation</div><div class="proj-desc" data-i18n="p12_desc">Calibration, disparity and depth recovery for UAVs. Built at NESAC.</div><div class="proj-tags"><span class="tag">Stereo Vision</span><span class="tag">Camera Calibration</span><span class="tag">Depth Estimation</span><span class="tag">UAV</span></div><a href="https://github.com/ProNilabh/DepthCam" target="_blank" rel="noopener noreferrer" class="proj-link"><span data-i18n="view_gh">View on GitHub</span><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
                 <div class="card hov-a proj-card reveal" data-cat="ai rob"><div class="proj-top"><span class="proj-year">2024</span></div><div class="proj-name" data-i18n="p4_name">Drone Detection &amp; Tracking System</div><div class="proj-desc" data-i18n="p4_desc">Real-time drone detection and tracking using YOLOv5 deep learning with Arduino-powered servo tracking.</div><div class="proj-tags"><span class="tag">PyTorch</span><span class="tag">YOLOv5</span><span class="tag">OpenCV</span><span class="tag">Arduino</span></div><a href="https://github.com/ProNilabh/DroneDetection" target="_blank" rel="noopener noreferrer" class="proj-link"><span data-i18n="view_gh">View on GitHub</span><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
-                <div class="card hov-a proj-card reveal" data-cat="rob"><div class="proj-top"><span class="proj-year">2024</span></div><div class="proj-name" data-i18n="p5_name">Teleoperated Robot for Hazardous Environments</div><div class="proj-desc" data-i18n="p5_desc">Remote-controlled robotic system for dangerous or inaccessible areas using Bluetooth communication and stepper motors.</div><div class="proj-tags"><span class="tag">Arduino</span><span class="tag">HC-05</span><span class="tag">Servo</span><span class="tag">Sensors</span></div></div>
+                <div class="card hov-a proj-card reveal" data-cat="ai"><div class="proj-top"><span class="proj-year">2024</span></div><div class="proj-name" data-i18n="p3_name">ML-based Language Learning Assistant</div><div class="proj-desc" data-i18n="p3_desc">Personalizes learning paths based on user behavior, adapting to each learner's unique curve using ML models.</div><div class="proj-tags"><span class="tag">Scikit-Learn</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span></div><a href="https://github.com/ProNilabh/LanguageLearning" target="_blank" rel="noopener noreferrer" class="proj-link"><span data-i18n="view_gh">View on GitHub</span><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
                 <div class="card hov-a proj-card reveal" data-cat="iot"><div class="proj-top"><span class="proj-year">2024</span></div><div class="proj-name" data-i18n="p6_name">Smart Home Energy Management System</div><div class="proj-desc" data-i18n="p6_desc">IoT-driven energy optimization with real-time monitoring, cost reduction algorithms, and scalable sensor integration.</div><div class="proj-tags"><span class="tag">IoT</span><span class="tag">DHT22</span><span class="tag">Arduino</span><span class="tag">IR Sensor</span></div><a href="https://youtu.be/Uumkvk6Nd0U" target="_blank" rel="noopener noreferrer" class="proj-link"><span data-i18n="view_proto">View Prototype</span><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+                <div class="card hov-a proj-card reveal" data-cat="bc"><div class="proj-top"><span class="proj-year">2025</span></div><div class="proj-name" data-i18n="p2_name">DiveSSI: Blockchain-Powered SSI for Diving Certifications</div><div class="proj-desc" data-i18n="p2_desc">Revolutionizing diving certifications with Self-Sovereign Identity, Smart Contracts, and decentralized storage on IPFS.</div><div class="proj-tags"><span class="tag">Blockchain</span><span class="tag">SSI</span><span class="tag">Solidity</span><span class="tag">IPFS</span></div><a href="https://youtu.be/r9POYy1zMEo" target="_blank" rel="noopener noreferrer" class="proj-link"><span data-i18n="view_proto">View Prototype</span><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+                <div class="card hov-a proj-card reveal" data-cat="rob"><div class="proj-top"><span class="proj-year">2024</span></div><div class="proj-name" data-i18n="p5_name">Teleoperated Robot for Hazardous Environments</div><div class="proj-desc" data-i18n="p5_desc">Remote-controlled robotic system for dangerous or inaccessible areas using Bluetooth communication and stepper motors.</div><div class="proj-tags"><span class="tag">Arduino</span><span class="tag">HC-05</span><span class="tag">Servo</span><span class="tag">Sensors</span></div></div>
                 <div class="card hov-a proj-card reveal" data-cat="iot"><div class="proj-top"><span class="proj-year">2023</span></div><div class="proj-name" data-i18n="p7_name">Automatic Arduino Car Parking System</div><div class="proj-desc" data-i18n="p7_desc">Automated parking system with proximity-based vehicle detection, slot allocation, and servo-controlled barrier gates.</div><div class="proj-tags"><span class="tag">Arduino</span><span class="tag">IR Sensor</span><span class="tag">Servo</span></div></div>
                 <div class="card hov-a proj-card reveal" data-cat="rob iot"><div class="proj-top"><span class="proj-year">2022</span></div><div class="proj-name" data-i18n="p8_name">Smart Floor Cleaning Robot</div><div class="proj-desc" data-i18n="p8_desc">Autonomous floor-cleaning rover with vacuuming and mopping capabilities, obstacle avoidance via ultrasonic sensors.</div><div class="proj-tags"><span class="tag">HC-SR04</span><span class="tag">L298N</span><span class="tag">Arduino</span></div></div>
             </div>
@@ -1002,7 +1078,7 @@
     <section id="skills" class="alt">
         <div class="container">
             <div class="head reveal">
-                <div class="eyebrow"><span class="idx">06</span><span data-i18n="label_skills">Tech Stack</span></div>
+                <div class="eyebrow"><span class="idx">08</span><span data-i18n="label_skills">Tech Stack</span></div>
                 <h2 class="title" data-i18n="title_skills">Skills &amp; Tools</h2>
             </div>
             <div class="xterm card reveal" id="skillsTerm">
@@ -1022,7 +1098,7 @@
                     <div class="xt-panel" data-skp="cloud"><span class="chip">AWS</span><span class="chip">Google Cloud</span><span class="chip">Docker</span><span class="chip">Linux / Bash</span><span class="chip">Git</span><span class="chip">MySQL</span><span class="chip">Oracle</span><span class="chip">Jupyter</span></div>
                     <div class="xt-panel" data-skp="hw"><span class="chip">Arduino</span><span class="chip">ROS</span><span class="chip">LiDAR</span><span class="chip">Stereo Vision</span><span class="chip">Sensor Interfacing (I2C/SPI/UART)</span><span class="chip">Servo Motors</span><span class="chip">Bluetooth (HC-05)</span><span class="chip">Robotics</span></div>
                     <div class="xt-panel" data-skp="dom"><span class="chip">Computer Vision</span><span class="chip">Edge AI</span><span class="chip">SLAM &amp; Path Planning</span><span class="chip">NLP</span><span class="chip">Blockchain</span><span class="chip">IoT</span><span class="chip">Cybersecurity</span><span class="chip">Data Science</span></div>
-                    <div class="xt-panel" data-skp="spoken"><span class="chip">English (C1 IELTS)</span><span class="chip">German (A2)</span><span class="chip">Hindi (C1)</span></div>
+                    <div class="xt-panel" data-skp="spoken"><span class="chip">English (Fluent &middot; IELTS 8.0, C1)</span><span class="chip">German (A1)</span><span class="chip">Hindi (Native)</span></div>
                     <div class="xt-status"><span class="ok" aria-hidden="true">&#9679;</span>&nbsp;<span id="xtCount">7</span> <span data-i18n="xt_loaded">modules loaded</span></div>
                     <div class="xt-shell">
                         <div class="xt-log" id="xtLog" role="log" aria-live="polite"><div class="xt-line xt-dim" data-i18n-html="sh_intro">This terminal is interactive — type <b>help</b> to get started.</div></div>
@@ -1036,7 +1112,7 @@
     <section id="certifications">
         <div class="container">
             <div class="head reveal">
-                <div class="eyebrow"><span class="idx">07</span><span data-i18n="label_cert">Verified Credentials</span></div>
+                <div class="eyebrow"><span class="idx">09</span><span data-i18n="label_cert">Verified Credentials</span></div>
                 <h2 class="title" data-i18n="title_cert">Certifications</h2>
             </div>
             <div class="certs-grid">
@@ -1047,13 +1123,14 @@
                 <div class="card hov-v v cert-card reveal"><div class="cert-badge" aria-hidden="true">&#9881;&#65039;</div><div><div class="cert-name">Automation Certification</div><div class="cert-issuer">Workato</div></div></div>
                 <div class="card hov-v v cert-card reveal"><div class="cert-badge" aria-hidden="true">&#129302;</div><div><div class="cert-name">AI on Microsoft Azure</div><div class="cert-issuer">Microsoft</div></div></div>
             </div>
+            <div class="cert-morewrap reveal"><button class="btn btn-outline" id="certMore" type="button" aria-expanded="false"><span data-i18n="c_more">Show all certifications</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
         </div>
     </section>
 
     <section id="lab" class="alt">
         <div class="container">
             <div class="head reveal">
-                <div class="eyebrow"><span class="idx">08</span><span data-i18n="label_lab">Interactive Lab</span></div>
+                <div class="eyebrow"><span class="idx">10</span><span data-i18n="label_lab">Interactive Lab</span></div>
                 <h2 class="title" data-i18n="title_lab">Play the Research</h2>
             </div>
             <div class="arcade card reveal" id="arcade">
@@ -1089,7 +1166,7 @@
     <section id="contact" class="contact">
         <div class="container">
             <div class="head reveal">
-                <div class="eyebrow"><span class="idx">09</span><span data-i18n="label_contact">Let's Connect</span></div>
+                <div class="eyebrow"><span class="idx">11</span><span data-i18n="label_contact">Let's Connect</span></div>
                 <h2 class="title" data-i18n="title_contact">Get in Touch</h2>
             </div>
             <div class="contact-grid">
@@ -1113,13 +1190,15 @@
                     <div class="contact-cards">
                         <div class="ccwrap"><a href="mailto:nilabhpandey7@gmail.com" class="card hov-a contact-card"><div class="cc-icon" aria-hidden="true">&#9993;&#65039;</div><div><div class="cc-label" data-i18n="c_email">Email</div><div class="cc-value">nilabhpandey7@<wbr>gmail.com</div></div></a><button class="copy-btn" id="copyEmail" type="button" aria-label="Copy email" title="Copy email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>
                         <a href="https://linkedin.com/in/nilabh-pandey" target="_blank" rel="me noopener noreferrer" class="card hov-a contact-card"><div class="cc-icon" aria-hidden="true">&#128188;</div><div><div class="cc-label">LinkedIn</div><div class="cc-value" data-i18n="name_full">Nilabh Pandey</div></div></a>
+                        <a href="https://github.com/ProNilabh" target="_blank" rel="me noopener noreferrer" class="card hov-a contact-card"><div class="cc-icon" aria-hidden="true">&#128187;</div><div><div class="cc-label">GitHub</div><div class="cc-value">ProNilabh</div></div></a>
                         <a href="https://scholar.google.com/citations?user=j2fS77QAAAAJ&amp;hl=en" target="_blank" rel="me noopener noreferrer" class="card hov-a contact-card"><div class="cc-icon" aria-hidden="true">&#127891;</div><div><div class="cc-label">Google Scholar</div><div class="cc-value" data-i18n="title_pub">Publications</div></div></a>
                     </div>
                     <div class="contact-actions">
+                        <a href="Nilabh_Pandey_CV.pdf" download class="btn btn-outline btn-sm btn-cv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><span data-i18n="cv_dl">Download CV</span></a>
                         <button class="btn btn-outline btn-sm" id="vcardBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="cp_vcard">Save contact (.vcf)</span></button>
                         <button class="btn btn-outline btn-sm" id="shareBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i18n="cp_share">Share this page</span></button>
                     </div>
-                    <div class="loc-line">&#128205; <span data-i18n="location">Portugal</span></div>
+                    <div class="loc-line">&#128205; <span data-i18n="location">Aveiro, Portugal</span></div>
                 </div>
             </div>
         </div>
@@ -1132,8 +1211,9 @@
             <div class="footer-links">
                 <a href="mailto:nilabhpandey7@gmail.com">Email</a>
                 <a href="https://linkedin.com/in/nilabh-pandey" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-                <a href="https://github.com/pronilabh" target="_blank" rel="me noopener noreferrer">GitHub</a>
+                <a href="https://github.com/ProNilabh" target="_blank" rel="me noopener noreferrer">GitHub</a>
                 <a href="https://scholar.google.com/citations?user=j2fS77QAAAAJ&amp;hl=en" target="_blank" rel="me noopener noreferrer">Scholar</a>
+                <a href="Nilabh_Pandey_CV.pdf" download class="btn-cv">CV</a>
             </div>
         </div>
     </footer>
@@ -1174,27 +1254,27 @@
     ═══════════════════════════════════════════ */
     var T = {
     en: {
-        meta_title: "Nilabh Pandey — AI & Robotics Engineer",
+        meta_title: "Nilabh Pandey — Computer Vision & Edge AI Researcher",
         nav_about: "About", nav_exp: "Experience", nav_edu: "Education", nav_pub: "Publications", nav_proj: "Projects", nav_skills: "Skills", nav_contact: "Contact",
-        hero_tag: "Available for Opportunities",
+        hero_tag: "Seeking PhD positions · Fall 2027",
         hero_tagline: "I build AI systems that <span class='grad'>see, fly &amp; learn</span>.",
         roles: ["AI Researcher", "Drone & CV Engineer", "MS Student @ HSLU & Aveiro", "IEEE Author", "Robotics Builder"],
-        hero_desc: "Double-degree MS student at HSLU and the University of Aveiro — from ISRO drone imaging to published research.",
+        hero_desc: "Double-degree MS student at HSLU and the University of Aveiro — from drone imaging at NESAC (Department of Space, Govt. of India) to published research.",
         hero_cta: "Get in Touch", hero_cta2: "View Projects", hero_scroll: "scroll",
         stat_pub: "Publications", stat_proj: "Technical Projects", stat_roles: "Research Roles",
-        badge_loc: "Portugal",
+        badge_loc: "Aveiro, Portugal",
         label_about: "Who I Am", title_about: "About Me",
-        about_text: "<p>I'm a double-degree Master's student in <strong>IT, Digitalization &amp; Sustainability</strong> at HSLU, Switzerland, and <strong>Computer &amp; Telematics Engineering</strong> at the University of Aveiro, Portugal, with research experience across <strong>AI, robotics, and computer vision</strong> — from drone-based imaging at <strong>ISRO</strong> to automated glass facade monitoring at UTP Malaysia.</p><p>With five <strong>publications</strong> — four at IEEE conferences — and hands-on depth in Python, PyTorch, and embedded systems, I focus on lightweight AI that runs where it matters: on edge devices in the real world.</p>",
+        about_text: "<p>I'm a double-degree Master's student in <strong>IT, Digitalization &amp; Sustainability</strong> at HSLU, Switzerland, and <strong>Computer &amp; Telematics Engineering</strong> at the University of Aveiro, Portugal, with research experience across <strong>AI, robotics, and computer vision</strong> — from drone-based imaging at <strong>NESAC (Department of Space, Govt. of India)</strong> to automated glass facade monitoring at UTP Malaysia.</p><p>With five <strong>publications</strong> — four at IEEE conferences — and hands-on depth in Python, PyTorch, and embedded systems, I focus on lightweight AI that runs where it matters: on edge devices in the real world.</p><p>I'm currently building <strong>HushNet</strong> — semantic TinyML acoustic sensing over LoRa — as my Master's dissertation at the University of Aveiro and Instituto de Telecomunicações.</p>",
         hl_ai: "AI & Robotics", hl_ai_d: "Computer Vision, CNNs, YOLO, Edge AI",
         hl_drone: "Drone Tech", hl_drone_d: "UAV imaging, stereo depth, autonomous systems",
-        hl_research: "Research", hl_research_d: "5 papers (4 IEEE), ISRO internship, UTP",
+        hl_research: "Research", hl_research_d: "5 papers (4 IEEE), NESAC internship, UTP",
         hl_bc: "Blockchain", hl_bc_d: "SSI, Smart Contracts, Solidity, IPFS",
         label_exp: "Where I've Worked", title_exp: "Experience",
         exp1_role: "AI & Drone Researcher", exp1_desc: "Department of Electrical and Electronics Engineering. Worked on the implementation of Automated Classification for Glass Facade Condition Monitoring using drone-based imaging and deep learning.",
         exp2_role: "Research Intern", exp2_desc: "R&D facility for AI and IoT innovation. Developed lightweight CNN models (MBConvNet-CNS) and their application in plant leaf disease classification.",
         exp3_role: "Research Intern", exp3_desc: "Worked on the implementation of Stereo/Depth Cameras for Unmanned Aerial Vehicles (UAVs) under the Department of Space, Government of India.",
         label_edu: "Academic Journey", title_edu: "Education",
-        edu1_deg: "MS in IT, Digitalization & Sustainability", edu2_deg: "B.Tech in Computer Science and Engineering (AI & Robotics)", edu3_deg: "Class 12th — CBSE Intermediate", edu4_deg: "Class 10th — CBSE High School",
+        edu1_deg: "MS in IT, Digitalization & Sustainability", edu2_deg: "B.Tech in Computer Science and Engineering (AI & Robotics)",
         label_pub: "Research Output", title_pub: "Publications",
         pub1_title: "Drone-Based Imaging and Automated Classification for Glass Facade Condition Monitoring",
         pub1_det: "2025 IEEE International Conference on Automatic Control and Intelligent Systems, pp. 333-338",
@@ -1202,7 +1282,7 @@
         pub2_det: "2024 12th International Conference on Intelligent Systems and Embedded Design, pp. 1-6",
         label_proj: "What I've Built", title_proj: "Projects",
         p1_name: "Baltic-ECA-Net: Ultra-Lightweight Attention Network for Algal Bloom Detection",
-        p1_desc: "Real-time algal bloom detection using Efficient Channel Attention and Ghost Modules — optimized for edge devices.",
+        p1_desc: "0.56M-parameter attention network (Ghost modules + Efficient Channel Attention): 87.0% accuracy and 0.906 AUC from only 247 labelled images.",
         p2_name: "DiveSSI: Blockchain-Powered SSI for Diving Certifications",
         p2_desc: "Revolutionizing diving certifications with Self-Sovereign Identity, Smart Contracts, and decentralized storage on IPFS.",
         p3_name: "ML-based Language Learning Assistant",
@@ -1222,37 +1302,40 @@
         sk_lang: "Languages", sk_ml: "ML / DL", sk_cloud: "Cloud & DevOps", sk_hw: "Hardware & IoT", sk_domains: "Domains", sk_spoken: "Languages (Spoken)",
         label_cert: "Verified Credentials", title_cert: "Certifications",
         label_contact: "Let's Connect", title_contact: "Get in Touch",
-        c_email: "Email", location: "Portugal",
-        meta_desc: "AI researcher and robotics engineer in Portugal — drone imaging, computer vision, LiDAR SLAM and published research. Portfolio of Nilabh Pandey.",
+        c_email: "Email", location: "Aveiro, Portugal",
+        meta_desc: "Computer vision and edge AI researcher in Portugal — drone imaging, LiDAR SLAM, TinyML and published research. Portfolio of Nilabh Pandey.",
         f_all: "All", f_ai: "AI & ML", f_rob: "Robotics & Drones", f_iot: "IoT & Embedded", f_bc: "Blockchain", p_more: "Show all projects", p_less: "Show less", bib_copy: "Copy BibTeX", cp_placeholder: "Type a command or search…", cp_nav: "Navigate", cp_actions: "Actions", cp_lang: "Language", cp_links: "Links", cp_theme: "Toggle theme", cp_pdf: "Save as PDF", cp_empty: "No results", cp_hint: "↑↓ navigate · ↵ select · esc close",
         nav_lab: "Lab", label_lab: "Interactive Lab", title_lab: "Play the Research", g_drone: "Drone Run", g_facade: "Facade Inspector", g_track: "Target Lock", g_drone_d: "Fly through the gaps between the towers. Press Space, click or tap to climb.", g_facade_d: "Find every cracked glass panel before time runs out. Reflections are not cracks.", g_track_d: "Keep the crosshair on the drone for 20 seconds. Use your mouse, drag, or the arrow keys.", g_insp: "Inspired by", g_start: "Start", g_again: "Play again", g_resume: "Resume", g_paused: "Paused", g_over: "Game over", g_score: "Score", g_best: "Best", g_new: "New best!", g_prec: "Precision", g_rec: "Recall", g_acc: "Tracking accuracy", g_konami: "Cheat code accepted — gold drone unlocked", cp_vcard: "Save contact (.vcf)", cp_share: "Share this page", cp_term: "Open terminal", link_copied: "Link copied!", sh_intro: "This terminal is interactive — type <b>help</b> to get started.", sh_ph: "type a command…", sh_nf: "command not found", sh_cmds: "Available commands", sh_clear: "Clear the terminal", sh_neo: "System info", sh_usage: "Usage", sh_sudo: "Nice try. Root access requires an interview first.", sh_hire: "Excellent choice — opening your email app…",
         edu0_deg: "MS in Computer and Telematics Engineering", edu_dd: "Double degree with HSLU", edu_thesis: "Bachelor's thesis:", pub0_title: "Real-Time LiDAR-Based SLAM and RRT Path Planning for Mobile Robots", pub0_det: "Defence S&T Technical Bulletin, vol. 19, no. 2, 2026, pp. 230-238", f_name: "Name", f_msg: "Message", f_ph_name: "Your name", f_ph_msg: "What would you like to talk about?", f_send: "Send message", f_sending: "Sending…", f_ok: "Thanks — your message is on its way. I'll get back to you soon.", f_err: "The message couldn't be sent. Please email me directly:", f_mailto: "Opening your email app with your message…",
         pub3_title: "Autonomous UAV-Based Solar Panel Inspection Using YOLOv8 for Real-Time Defect Classification", pub3_det: "2026 10th International Conference on Mechatronics Engineering (ICOM), pp. 1-6", pub4_title: "Real-Time Tracking Control of a Tello EDU Quadrotor Using YOLOv8n Detection", pub4_det: "2026 10th International Conference on Mechatronics Engineering (ICOM), pp. 1-6",
+        label_int: "What I Study", title_int: "Research Interests", ri1_t: "Label-efficient & noise-robust learning", ri1_d: "Learning from few or noisy labels under domain shift, especially in field sensing.", ri2_t: "3D & 4D perception", ri2_d: "Geometric and dynamic scene understanding for robots and aerial platforms (SLAM, stereo depth, video).", ri3_t: "Efficient edge sensing", ri3_d: "Compact visual and acoustic models on microcontrollers and drones under energy, latency and radio budgets.", label_aw: "Recognition", title_aw: "Honors & Awards", aw1_o: "IEEE ICOM 2026 · co-author", aw2_d: "Merit-based tuition scholarship for the MS in Computer and Telematics Engineering", aw3_d: "For research at Universiti Teknologi PETRONAS, Malaysia", best_paper: "Best Paper Award", exp0_role: "Research Collaborator, Demand Forecasting", exp0_desc: "Benchmarked 32 forecasting models; showed through controlled comparison that event signals reduce LightGBM error by 3.1%.",
+        x_remote: "Remote", x_sup: "Supervisor:", exp1_o1: "First-author paper at IEEE I2CACIS 2025: drone-based glass facade inspection, 70% mAP@0.5 with YOLOv12", exp1_o2: "First-author LiDAR SLAM + RRT system, published in the Defence S&T Technical Bulletin (2026)", exp1_o3: "Drone image-stitching pipeline with metadata embedding", exp1_o4: "Co-author of two IEEE ICOM 2026 papers", edu0_diss: "Dissertation: HushNet — semantic TinyML acoustic sensing over LoRa (with Instituto de Telecomunicações), Oct 2026 – Jun 2027", edu0_sup: "Supervisors: Dr. Arnaldo Oliveira, Dr. Fábio Coutinho; co-supervisor Dr. Christian Schucan (HSLU)", p9_name: "HushNet: Semantic TinyML Acoustic Sensing over LoRa", p9_desc: "On-device acoustic event classification on ESP32-S3 (Heltec V4): audio → time-frequency spectrograms → compact classifier → short semantic alerts over LoRa for unattended, multi-month environmental monitoring.",
+        p10_name: "Drone-Based Glass Facade Defect Inspection", p10_desc: "Drone imaging + YOLOv12, 70% mAP@0.5 under glare and reflections; first-author paper at IEEE I2CACIS 2025.", p11_name: "Real-Time LiDAR SLAM & RRT Path Planning", p11_desc: "Hector SLAM in ROS on a low-cost mobile robot with RRT planning; first-author paper in the Defence S&T Technical Bulletin (2026).", p12_name: "UAV Stereo-Camera Depth Estimation", p12_desc: "Calibration, disparity and depth recovery for UAVs. Built at NESAC.", cv_dl: "Download CV", c_more: "Show all certifications",
         copied: "Copied!", copy_email: "Copy email", xt_loaded: "modules loaded",
         logo_name: "nilabhpandey", name_full: "Nilabh Pandey", alt_photo: "Nilabh Pandey smiling outdoors, wearing a navy blazer over a light blue shirt", footer_note: "Crafted with purpose.", btt: "Back to top"
     },
     de: {
-        meta_title: "Nilabh Pandey — KI- & Robotik-Ingenieur",
+        meta_title: "Nilabh Pandey — Forscher für Computer Vision & Edge AI",
         nav_about: "Über mich", nav_exp: "Erfahrung", nav_edu: "Ausbildung", nav_pub: "Publikationen", nav_proj: "Projekte", nav_skills: "Kompetenzen", nav_contact: "Kontakt",
-        hero_tag: "Offen für neue Möglichkeiten",
+        hero_tag: "Suche PhD-Stelle · Herbst 2027",
         hero_tagline: "Ich baue KI-Systeme, die <span class='grad'>sehen, fliegen &amp; lernen</span>.",
         roles: ["KI-Forscher", "Drohnen- & CV-Ingenieur", "MS-Student @ HSLU & Aveiro", "IEEE-Autor", "Robotik-Entwickler"],
-        hero_desc: "MS-Student im Doppelabschluss an der HSLU und der Universität Aveiro — von ISRO-Drohnenbildgebung bis zu publizierter Forschung.",
+        hero_desc: "MS-Student im Doppelabschluss an der HSLU und der Universität Aveiro — von Drohnenbildgebung am NESAC (Department of Space, indische Regierung) bis zu publizierter Forschung.",
         hero_cta: "Kontakt aufnehmen", hero_cta2: "Projekte ansehen", hero_scroll: "scrollen",
         stat_pub: "Publikationen", stat_proj: "Technische Projekte", stat_roles: "Forschungsstellen",
-        badge_loc: "Portugal",
+        badge_loc: "Aveiro, Portugal",
         label_about: "Wer ich bin", title_about: "Über mich",
-        about_text: "<p>Ich bin Masterstudent im Doppelabschluss: <strong>IT, Digitalisierung &amp; Nachhaltigkeit</strong> an der HSLU, Schweiz, und <strong>Computer- und Telematiktechnik</strong> an der Universität Aveiro, Portugal — mit Forschungserfahrung in <strong>KI, Robotik und Computer Vision</strong>, von drohnengestützter Bildgebung bei <strong>ISRO</strong> bis zur automatisierten Glasfassaden-Überwachung an der UTP in Malaysia.</p><p>Mit fünf <strong>Publikationen</strong> — davon vier auf IEEE-Konferenzen — und praktischer Tiefe in Python, PyTorch und eingebetteten Systemen konzentriere ich mich auf leichtgewichtige KI, die dort läuft, wo es zählt: auf Edge-Geräten in der realen Welt.</p>",
+        about_text: "<p>Ich bin Masterstudent im Doppelabschluss: <strong>IT, Digitalisierung &amp; Nachhaltigkeit</strong> an der HSLU, Schweiz, und <strong>Computer- und Telematiktechnik</strong> an der Universität Aveiro, Portugal — mit Forschungserfahrung in <strong>KI, Robotik und Computer Vision</strong>, von drohnengestützter Bildgebung am <strong>NESAC (Department of Space, indische Regierung)</strong> bis zur automatisierten Glasfassaden-Überwachung an der UTP in Malaysia.</p><p>Mit fünf <strong>Publikationen</strong> — davon vier auf IEEE-Konferenzen — und praktischer Tiefe in Python, PyTorch und eingebetteten Systemen konzentriere ich mich auf leichtgewichtige KI, die dort läuft, wo es zählt: auf Edge-Geräten in der realen Welt.</p><p>Aktuell entwickle ich <strong>HushNet</strong> — semantische akustische TinyML-Sensorik über LoRa — als meine Masterarbeit an der Universität Aveiro und am Instituto de Telecomunicações.</p>",
         hl_ai: "KI & Robotik", hl_ai_d: "Computer Vision, CNNs, YOLO, Edge-KI",
         hl_drone: "Drohnentechnik", hl_drone_d: "UAV-Bildgebung, Stereo-Tiefe, autonome Systeme",
-        hl_research: "Forschung", hl_research_d: "5 Paper (4 IEEE), ISRO-Praktikum, UTP",
+        hl_research: "Forschung", hl_research_d: "5 Paper (4 IEEE), NESAC-Praktikum, UTP",
         hl_bc: "Blockchain", hl_bc_d: "SSI, Smart Contracts, Solidity, IPFS",
         label_exp: "Wo ich gearbeitet habe", title_exp: "Erfahrung",
         exp1_role: "KI- & Drohnen-Forscher", exp1_desc: "Fakultät für Elektrotechnik und Elektronik. Implementierung einer automatisierten Klassifikation zur Zustandsüberwachung von Glasfassaden mittels drohnengestützter Bildgebung und Deep Learning.",
         exp2_role: "Forschungspraktikant", exp2_desc: "F&E-Einrichtung für KI- und IoT-Innovation. Entwicklung leichtgewichtiger CNN-Modelle (MBConvNet-CNS) und deren Anwendung bei der Klassifikation von Pflanzenblattkrankheiten.",
         exp3_role: "Forschungspraktikant", exp3_desc: "Implementierung von Stereo-/Tiefenkameras für unbemannte Luftfahrzeuge (UAVs) im Auftrag des Department of Space der indischen Regierung.",
         label_edu: "Akademischer Werdegang", title_edu: "Ausbildung",
-        edu1_deg: "MS in IT, Digitalisierung & Nachhaltigkeit", edu2_deg: "B.Tech in Informatik und Ingenieurwesen (KI & Robotik)", edu3_deg: "12. Klasse — CBSE (Abitur-Äquivalent)", edu4_deg: "10. Klasse — CBSE (Sekundarabschluss)",
+        edu1_deg: "MS in IT, Digitalisierung & Nachhaltigkeit", edu2_deg: "B.Tech in Informatik und Ingenieurwesen (KI & Robotik)",
         label_pub: "Forschungsergebnisse", title_pub: "Publikationen",
         pub1_title: "Drohnengestützte Bildgebung und automatisierte Klassifikation zur Zustandsüberwachung von Glasfassaden",
         pub1_det: "2025 IEEE International Conference on Automatic Control and Intelligent Systems, S. 333-338",
@@ -1260,7 +1343,7 @@
         pub2_det: "2024 12th International Conference on Intelligent Systems and Embedded Design, S. 1-6",
         label_proj: "Was ich gebaut habe", title_proj: "Projekte",
         p1_name: "Baltic-ECA-Net: Ultraleichtes Aufmerksamkeitsnetzwerk zur Algenblüten-Erkennung",
-        p1_desc: "Echtzeit-Erkennung von Algenblüten mittels Efficient Channel Attention und Ghost Modules — optimiert für Edge-Geräte.",
+        p1_desc: "Attention-Netzwerk mit 0,56 Mio. Parametern (Ghost Modules + Efficient Channel Attention): 87,0 % Genauigkeit und 0,906 AUC mit nur 247 gelabelten Bildern.",
         p2_name: "DiveSSI: Blockchain-basierte SSI für Tauchzertifikate",
         p2_desc: "Revolution der Tauchzertifizierung mit Self-Sovereign Identity, Smart Contracts und dezentraler Speicherung auf IPFS.",
         p3_name: "ML-basierter Sprachlern-Assistent",
@@ -1280,37 +1363,40 @@
         sk_lang: "Programmiersprachen", sk_ml: "ML / DL", sk_cloud: "Cloud & DevOps", sk_hw: "Hardware & IoT", sk_domains: "Fachgebiete", sk_spoken: "Sprachen (gesprochen)",
         label_cert: "Verifizierte Nachweise", title_cert: "Zertifizierungen",
         label_contact: "Kontakt aufnehmen", title_contact: "In Kontakt treten",
-        c_email: "E-Mail", location: "Portugal",
-        meta_desc: "KI-Forscher und Robotik-Ingenieur in Portugal — Drohnenbildgebung, Computer Vision, LiDAR-SLAM und publizierte Forschung. Portfolio von Nilabh Pandey.",
+        c_email: "E-Mail", location: "Aveiro, Portugal",
+        meta_desc: "Forscher für Computer Vision und Edge AI in Portugal — Drohnenbildgebung, LiDAR-SLAM, TinyML und publizierte Forschung. Portfolio von Nilabh Pandey.",
         f_all: "Alle", f_ai: "KI & ML", f_rob: "Robotik & Drohnen", f_iot: "IoT & Embedded", f_bc: "Blockchain", p_more: "Alle Projekte anzeigen", p_less: "Weniger anzeigen", bib_copy: "BibTeX kopieren", cp_placeholder: "Befehl eingeben oder suchen…", cp_nav: "Navigation", cp_actions: "Aktionen", cp_lang: "Sprache", cp_links: "Links", cp_theme: "Design wechseln", cp_pdf: "Als PDF speichern", cp_empty: "Keine Ergebnisse", cp_hint: "↑↓ navigieren · ↵ auswählen · esc schliessen",
         nav_lab: "Labor", label_lab: "Interaktives Labor", title_lab: "Forschung zum Mitspielen", g_drone: "Drohnenflug", g_facade: "Fassaden-Inspektor", g_track: "Zielerfassung", g_drone_d: "Fliege durch die Lücken zwischen den Türmen. Leertaste, Klick oder Tippen lässt dich steigen.", g_facade_d: "Finde alle gesprungenen Glasscheiben, bevor die Zeit abläuft. Spiegelungen sind keine Risse.", g_track_d: "Halte das Fadenkreuz 20 Sekunden lang auf der Drohne. Mit Maus, Ziehen oder Pfeiltasten.", g_insp: "Inspiriert von", g_start: "Starten", g_again: "Nochmal spielen", g_resume: "Fortsetzen", g_paused: "Pausiert", g_over: "Spiel vorbei", g_score: "Punkte", g_best: "Rekord", g_new: "Neuer Rekord!", g_prec: "Präzision", g_rec: "Recall", g_acc: "Tracking-Genauigkeit", g_konami: "Cheatcode akzeptiert — goldene Drohne freigeschaltet", cp_vcard: "Kontakt speichern (.vcf)", cp_share: "Seite teilen", cp_term: "Terminal öffnen", link_copied: "Link kopiert!", sh_intro: "Dieses Terminal ist interaktiv — tippe <b>help</b>, um loszulegen.", sh_ph: "Befehl eingeben…", sh_nf: "Befehl nicht gefunden", sh_cmds: "Verfügbare Befehle", sh_clear: "Terminal leeren", sh_neo: "Systeminfo", sh_usage: "Verwendung", sh_sudo: "Netter Versuch. Root-Zugriff gibt es erst nach einem Vorstellungsgespräch.", sh_hire: "Ausgezeichnete Wahl — dein E-Mail-Programm wird geöffnet…",
         edu0_deg: "MS in Computer- und Telematiktechnik", edu_dd: "Doppelabschluss mit der HSLU", edu_thesis: "Bachelorarbeit:", pub0_title: "Echtzeit-SLAM auf LiDAR-Basis und RRT-Pfadplanung für mobile Roboter", pub0_det: "Defence S&T Technical Bulletin, Bd. 19, Nr. 2, 2026, S. 230-238", f_name: "Name", f_msg: "Nachricht", f_ph_name: "Dein Name", f_ph_msg: "Worüber möchtest du sprechen?", f_send: "Nachricht senden", f_sending: "Wird gesendet…", f_ok: "Danke — deine Nachricht ist unterwegs. Ich melde mich bald.", f_err: "Die Nachricht konnte nicht gesendet werden. Schreib mir direkt:", f_mailto: "Dein E-Mail-Programm wird mit deiner Nachricht geöffnet…",
         pub3_title: "Autonome UAV-gestützte Solarmodul-Inspektion mit YOLOv8 zur Echtzeit-Fehlerklassifikation", pub3_det: "2026 10th International Conference on Mechatronics Engineering (ICOM), S. 1-6", pub4_title: "Echtzeit-Tracking-Regelung eines Tello-EDU-Quadrocopters mit YOLOv8n-Erkennung", pub4_det: "2026 10th International Conference on Mechatronics Engineering (ICOM), S. 1-6",
+        label_int: "Woran ich forsche", title_int: "Forschungsinteressen", ri1_t: "Label-effizientes & rauschrobustes Lernen", ri1_d: "Lernen aus wenigen oder verrauschten Labels unter Domain Shift, insbesondere in der Feldsensorik.", ri2_t: "3D- & 4D-Wahrnehmung", ri2_d: "Geometrisches und dynamisches Szenenverständnis für Roboter und Flugplattformen (SLAM, Stereo-Tiefe, Video).", ri3_t: "Effiziente Edge-Sensorik", ri3_d: "Kompakte visuelle und akustische Modelle auf Mikrocontrollern und Drohnen unter Energie-, Latenz- und Funkbudgets.", label_aw: "Anerkennung", title_aw: "Auszeichnungen & Stipendien", aw1_o: "IEEE ICOM 2026 · Mitautor", aw2_d: "Leistungsbasiertes Studiengebühren-Stipendium für den MS in Computer- und Telematiktechnik", aw3_d: "Für die Forschung an der Universiti Teknologi PETRONAS, Malaysia", best_paper: "Best Paper Award", exp0_role: "Wissenschaftlicher Kooperationspartner, Nachfrageprognose",
+        exp0_desc: "32 Prognosemodelle im Benchmark verglichen; im kontrollierten Vergleich gezeigt, dass Ereignissignale den LightGBM-Fehler um 3,1 % senken.", x_remote: "Remote", x_sup: "Betreuer:", exp1_o1: "Erstautor-Paper auf der IEEE I2CACIS 2025: drohnengestützte Glasfassaden-Inspektion, 70 % mAP@0.5 mit YOLOv12", exp1_o2: "LiDAR-SLAM- und RRT-System als Erstautor, veröffentlicht im Defence S&T Technical Bulletin (2026)", exp1_o3: "Pipeline für Drohnenbild-Stitching mit Metadaten-Einbettung", exp1_o4: "Mitautor von zwei IEEE-ICOM-2026-Papern", edu0_diss: "Masterarbeit: HushNet — semantische akustische TinyML-Sensorik über LoRa (mit dem Instituto de Telecomunicações), Okt. 2026 – Juni 2027", edu0_sup: "Betreuer: Dr. Arnaldo Oliveira, Dr. Fábio Coutinho; Co-Betreuer Dr. Christian Schucan (HSLU)", p9_name: "HushNet: Semantische akustische TinyML-Sensorik über LoRa", p9_desc: "Klassifikation akustischer Ereignisse direkt auf dem ESP32-S3 (Heltec V4): Audio → Zeit-Frequenz-Spektrogramme → kompakter Klassifikator → kurze semantische Meldungen über LoRa für unbeaufsichtigtes, mehrmonatiges Umweltmonitoring.",
+        p10_name: "Drohnengestützte Defektinspektion von Glasfassaden", p10_desc: "Drohnenbildgebung + YOLOv12, 70 % mAP@0.5 trotz Blendung und Spiegelungen; Erstautor-Paper auf der IEEE I2CACIS 2025.", p11_name: "Echtzeit-LiDAR-SLAM & RRT-Pfadplanung", p11_desc: "Hector SLAM in ROS auf einem kostengünstigen mobilen Roboter mit RRT-Planung; Erstautor-Paper im Defence S&T Technical Bulletin (2026).", p12_name: "Stereo-Kamera-Tiefenschätzung für UAVs", p12_desc: "Kalibrierung, Disparität und Tiefenrekonstruktion für UAVs. Entstanden am NESAC.", cv_dl: "CV herunterladen", c_more: "Alle Zertifizierungen anzeigen",
         copied: "Kopiert!", copy_email: "E-Mail kopieren", xt_loaded: "Module geladen",
         logo_name: "nilabhpandey", name_full: "Nilabh Pandey", alt_photo: "Nilabh Pandey lächelt im Freien, in marineblauem Blazer und hellblauem Hemd", footer_note: "Mit Sorgfalt gebaut.", btt: "Nach oben"
     },
     fr: {
-        meta_title: "Nilabh Pandey — Ingénieur IA & Robotique",
+        meta_title: "Nilabh Pandey — Chercheur en vision par ordinateur & IA embarquée",
         nav_about: "À propos", nav_exp: "Expérience", nav_edu: "Formation", nav_pub: "Publications", nav_proj: "Projets", nav_skills: "Compétences", nav_contact: "Contact",
-        hero_tag: "Disponible pour de nouvelles opportunités",
+        hero_tag: "En recherche de doctorat · automne 2027",
         hero_tagline: "Je conçois des systèmes d'IA qui <span class='grad'>voient, volent et apprennent</span>.",
         roles: ["Chercheur en IA", "Ingénieur drones & vision", "Étudiant MS @ HSLU & Aveiro", "Auteur IEEE", "Créateur robotique"],
-        hero_desc: "Étudiant en MS double diplôme à la HSLU et à l'Université d'Aveiro — de l'imagerie par drone à l'ISRO à la recherche publiée.",
+        hero_desc: "Étudiant en MS double diplôme à la HSLU et à l'Université d'Aveiro — de l'imagerie par drone au NESAC (Département spatial, gouvernement indien) à la recherche publiée.",
         hero_cta: "Me contacter", hero_cta2: "Voir les projets", hero_scroll: "défiler",
         stat_pub: "Publications", stat_proj: "Projets techniques", stat_roles: "Postes de recherche",
-        badge_loc: "Portugal",
+        badge_loc: "Aveiro, Portugal",
         label_about: "Qui suis-je", title_about: "À propos de moi",
-        about_text: "<p>Je suis étudiant en double diplôme de Master : <strong>IT, Digitalisation &amp; Durabilité</strong> à la HSLU, en Suisse, et <strong>ingénierie informatique et télématique</strong> à l'Université d'Aveiro, au Portugal — avec une expérience de recherche en <strong>IA, robotique et vision par ordinateur</strong>, de l'imagerie par drone à l'<strong>ISRO</strong> à la surveillance automatisée de façades vitrées à l'UTP en Malaisie.</p><p>Avec cinq <strong>publications</strong> — dont quatre en conférences IEEE — et une solide pratique de Python, PyTorch et des systèmes embarqués, je me concentre sur une IA légère qui tourne là où ça compte : sur des appareils embarqués, dans le monde réel.</p>",
+        about_text: "<p>Je suis étudiant en double diplôme de Master : <strong>IT, Digitalisation &amp; Durabilité</strong> à la HSLU, en Suisse, et <strong>ingénierie informatique et télématique</strong> à l'Université d'Aveiro, au Portugal — avec une expérience de recherche en <strong>IA, robotique et vision par ordinateur</strong>, de l'imagerie par drone au <strong>NESAC (Département spatial, gouvernement indien)</strong> à la surveillance automatisée de façades vitrées à l'UTP en Malaisie.</p><p>Avec cinq <strong>publications</strong> — dont quatre en conférences IEEE — et une solide pratique de Python, PyTorch et des systèmes embarqués, je me concentre sur une IA légère qui tourne là où ça compte : sur des appareils embarqués, dans le monde réel.</p><p>Je développe actuellement <strong>HushNet</strong> — détection acoustique sémantique TinyML via LoRa — dans le cadre de mon mémoire de Master à l'Université d'Aveiro et à l'Instituto de Telecomunicações.</p>",
         hl_ai: "IA & Robotique", hl_ai_d: "Vision par ordinateur, CNN, YOLO, IA embarquée",
         hl_drone: "Technologie drone", hl_drone_d: "Imagerie UAV, profondeur stéréo, systèmes autonomes",
-        hl_research: "Recherche", hl_research_d: "5 articles (4 IEEE), stage ISRO, UTP",
+        hl_research: "Recherche", hl_research_d: "5 articles (4 IEEE), stage NESAC, UTP",
         hl_bc: "Blockchain", hl_bc_d: "SSI, Smart Contracts, Solidity, IPFS",
         label_exp: "Où j'ai travaillé", title_exp: "Expérience",
         exp1_role: "Chercheur en IA & Drones", exp1_desc: "Département de génie électrique et électronique. Mise en œuvre d'une classification automatisée pour la surveillance de l'état des façades vitrées à l'aide de l'imagerie par drone et du deep learning.",
         exp2_role: "Stagiaire de recherche", exp2_desc: "Centre de R&D pour l'innovation en IA et IoT. Développement de modèles CNN légers (MBConvNet-CNS) et leur application à la classification des maladies foliaires.",
         exp3_role: "Stagiaire de recherche", exp3_desc: "Mise en œuvre de caméras stéréo/de profondeur pour véhicules aériens sans pilote (UAV) au sein du Département spatial du gouvernement indien.",
         label_edu: "Parcours académique", title_edu: "Formation",
-        edu1_deg: "MS en IT, Digitalisation & Durabilité", edu2_deg: "B.Tech en informatique et ingénierie (IA & Robotique)", edu3_deg: "Terminale — CBSE (équivalent Bac)", edu4_deg: "Classe de 10e — CBSE (équivalent Brevet)",
+        edu1_deg: "MS en IT, Digitalisation & Durabilité", edu2_deg: "B.Tech en informatique et ingénierie (IA & Robotique)",
         label_pub: "Production scientifique", title_pub: "Publications",
         pub1_title: "Imagerie par drone et classification automatisée pour la surveillance de l'état des façades vitrées",
         pub1_det: "2025 IEEE International Conference on Automatic Control and Intelligent Systems, pp. 333-338",
@@ -1318,7 +1404,7 @@
         pub2_det: "2024 12th International Conference on Intelligent Systems and Embedded Design, pp. 1-6",
         label_proj: "Ce que j'ai construit", title_proj: "Projets",
         p1_name: "Baltic-ECA-Net : réseau d'attention ultra-léger pour la détection d'efflorescences algales",
-        p1_desc: "Détection en temps réel des efflorescences algales à l'aide de l'Efficient Channel Attention et des Ghost Modules — optimisé pour les appareils embarqués.",
+        p1_desc: "Réseau d'attention de 0,56 M de paramètres (Ghost Modules + Efficient Channel Attention) : 87,0 % d'exactitude et 0,906 d'AUC à partir de seulement 247 images étiquetées.",
         p2_name: "DiveSSI : SSI basée sur la blockchain pour les certifications de plongée",
         p2_desc: "Révolutionner les certifications de plongée avec l'identité auto-souveraine, les Smart Contracts et le stockage décentralisé IPFS.",
         p3_name: "Assistant d'apprentissage des langues basé sur le ML",
@@ -1338,37 +1424,41 @@
         sk_lang: "Langages", sk_ml: "ML / DL", sk_cloud: "Cloud & DevOps", sk_hw: "Matériel & IoT", sk_domains: "Domaines", sk_spoken: "Langues (parlées)",
         label_cert: "Certifications vérifiées", title_cert: "Certifications",
         label_contact: "Restons en contact", title_contact: "Me contacter",
-        c_email: "E-mail", location: "Portugal",
-        meta_desc: "Chercheur en IA et ingénieur en robotique au Portugal — imagerie par drone, vision par ordinateur, SLAM LiDAR et recherche publiée. Portfolio de Nilabh Pandey.",
+        c_email: "E-mail", location: "Aveiro, Portugal",
+        meta_desc: "Chercheur en vision par ordinateur et IA embarquée au Portugal — imagerie par drone, SLAM LiDAR, TinyML et recherche publiée. Portfolio de Nilabh Pandey.",
         f_all: "Tous", f_ai: "IA & ML", f_rob: "Robotique & Drones", f_iot: "IoT & Embarqué", f_bc: "Blockchain", p_more: "Voir tous les projets", p_less: "Voir moins", bib_copy: "Copier le BibTeX", cp_placeholder: "Tapez une commande ou recherchez…", cp_nav: "Navigation", cp_actions: "Actions", cp_lang: "Langue", cp_links: "Liens", cp_theme: "Changer de thème", cp_pdf: "Enregistrer en PDF", cp_empty: "Aucun résultat", cp_hint: "↑↓ naviguer · ↵ sélectionner · esc fermer",
         nav_lab: "Labo", label_lab: "Labo interactif", title_lab: "La recherche en jeu", g_drone: "Vol de drone", g_facade: "Inspecteur de façades", g_track: "Cible verrouillée", g_drone_d: "Volez entre les tours. Appuyez sur Espace, cliquez ou touchez l'écran pour monter.", g_facade_d: "Repérez toutes les vitres fissurées avant la fin du temps. Les reflets ne sont pas des fissures.", g_track_d: "Gardez le viseur sur le drone pendant 20 secondes. Utilisez la souris, glissez le doigt ou les flèches.", g_insp: "Inspiré de", g_start: "Commencer", g_again: "Rejouer", g_resume: "Reprendre", g_paused: "En pause", g_over: "Partie terminée", g_score: "Score", g_best: "Record", g_new: "Nouveau record !", g_prec: "Précision", g_rec: "Rappel", g_acc: "Précision du suivi", g_konami: "Code secret accepté — drone doré débloqué", cp_vcard: "Enregistrer le contact (.vcf)", cp_share: "Partager cette page", cp_term: "Ouvrir le terminal", link_copied: "Lien copié !", sh_intro: "Ce terminal est interactif — tapez <b>help</b> pour commencer.", sh_ph: "tapez une commande…", sh_nf: "commande introuvable", sh_cmds: "Commandes disponibles", sh_clear: "Effacer le terminal", sh_neo: "Infos système", sh_usage: "Utilisation", sh_sudo: "Bien essayé. L'accès root nécessite d'abord un entretien.", sh_hire: "Excellent choix — ouverture de votre messagerie…",
         edu0_deg: "MS en ingénierie informatique et télématique", edu_dd: "Double diplôme avec la HSLU", edu_thesis: "Projet de fin d'études :", pub0_title: "SLAM en temps réel basé sur LiDAR et planification de trajectoire RRT pour robots mobiles", pub0_det: "Defence S&T Technical Bulletin, vol. 19, n° 2, 2026, pp. 230-238", f_name: "Nom", f_msg: "Message", f_ph_name: "Votre nom", f_ph_msg: "De quoi aimeriez-vous parler ?", f_send: "Envoyer le message", f_sending: "Envoi…", f_ok: "Merci — votre message est en route. Je vous réponds bientôt.", f_err: "Le message n'a pas pu être envoyé. Écrivez-moi directement :", f_mailto: "Ouverture de votre messagerie avec votre message…",
         pub3_title: "Inspection autonome de panneaux solaires par UAV avec YOLOv8 pour la classification des défauts en temps réel", pub3_det: "2026 10th International Conference on Mechatronics Engineering (ICOM), pp. 1-6", pub4_title: "Commande de suivi en temps réel d'un quadrirotor Tello EDU par détection YOLOv8n", pub4_det: "2026 10th International Conference on Mechatronics Engineering (ICOM), pp. 1-6",
+        label_int: "Ce que j'étudie", title_int: "Axes de recherche", ri1_t: "Apprentissage frugal en étiquettes et robuste au bruit", ri1_d: "Apprendre à partir de peu d'étiquettes, ou d'étiquettes bruitées, sous décalage de domaine, en particulier pour la mesure sur le terrain.", ri2_t: "Perception 3D et 4D", ri2_d: "Compréhension géométrique et dynamique des scènes pour les robots et les plateformes aériennes (SLAM, profondeur stéréo, vidéo).", ri3_t: "Perception embarquée efficace", ri3_d: "Modèles visuels et acoustiques compacts sur microcontrôleurs et drones, sous contraintes d'énergie, de latence et de radio.", label_aw: "Reconnaissance", title_aw: "Prix et distinctions", aw1_o: "IEEE ICOM 2026 · co-auteur", aw2_d: "Bourse de frais de scolarité au mérite pour le MS en ingénierie informatique et télématique", aw3_d: "Pour un séjour de recherche à l'Universiti Teknologi PETRONAS, Malaisie", best_paper: "Prix du meilleur article",
+        exp0_role: "Collaborateur de recherche, prévision de la demande", exp0_desc: "Comparaison de 32 modèles de prévision ; démonstration, par comparaison contrôlée, que les signaux d'événements réduisent l'erreur de LightGBM de 3,1 %.", x_remote: "À distance", x_sup: "Encadrant :", exp1_o1: "Article en premier auteur à l'IEEE I2CACIS 2025 : inspection de façades vitrées par drone, 70 % de mAP@0.5 avec YOLOv12", exp1_o2: "Système LiDAR SLAM + RRT en premier auteur, publié dans le Defence S&T Technical Bulletin (2026)", exp1_o3: "Pipeline d'assemblage d'images de drone avec intégration de métadonnées", exp1_o4: "Co-auteur de deux articles à l'IEEE ICOM 2026", edu0_diss: "Mémoire : HushNet — détection acoustique sémantique TinyML via LoRa (avec l'Instituto de Telecomunicações), oct. 2026 – juin 2027", edu0_sup: "Encadrants : Dr Arnaldo Oliveira, Dr Fábio Coutinho ; co-encadrant Dr Christian Schucan (HSLU)",
+        p9_name: "HushNet : détection acoustique sémantique TinyML via LoRa", p9_desc: "Classification d'événements acoustiques embarquée sur ESP32-S3 (Heltec V4) : audio → spectrogrammes temps-fréquence → classifieur compact → courtes alertes sémantiques via LoRa pour une surveillance environnementale autonome sur plusieurs mois.", p10_name: "Inspection par drone des défauts de façades vitrées", p10_desc: "Imagerie par drone + YOLOv12, 70 % de mAP@0.5 malgré éblouissement et reflets ; article en premier auteur à l'IEEE I2CACIS 2025.", p11_name: "SLAM LiDAR en temps réel et planification de trajectoire RRT", p11_desc: "Hector SLAM sous ROS sur un robot mobile à bas coût avec planification RRT ; article en premier auteur dans le Defence S&T Technical Bulletin (2026).", p12_name: "Estimation de profondeur par caméra stéréo pour UAV", p12_desc: "Calibration, disparité et reconstruction de profondeur pour UAV. Réalisé au NESAC.",
+        cv_dl: "Télécharger le CV", c_more: "Voir toutes les certifications",
         copied: "Copié !", copy_email: "Copier l’e-mail", xt_loaded: "modules chargés",
         logo_name: "nilabhpandey", name_full: "Nilabh Pandey", alt_photo: "Nilabh Pandey souriant en extérieur, en blazer bleu marine et chemise bleu clair", footer_note: "Conçu avec passion.", btt: "Retour en haut"
     },
     pt: {
-        meta_title: "Nilabh Pandey — Engenheiro de IA & Robótica",
+        meta_title: "Nilabh Pandey — Pesquisador em visão computacional & IA de borda",
         nav_about: "Sobre", nav_exp: "Experiência", nav_edu: "Formação", nav_pub: "Publicações", nav_proj: "Projetos", nav_skills: "Habilidades", nav_contact: "Contato",
-        hero_tag: "Disponível para oportunidades",
+        hero_tag: "Em busca de doutorado · outono de 2027",
         hero_tagline: "Crio sistemas de IA que <span class='grad'>veem, voam e aprendem</span>.",
         roles: ["Pesquisador de IA", "Engenheiro de drones & visão", "Mestrando @ HSLU & Aveiro", "Autor IEEE", "Criador de robôs"],
-        hero_desc: "Mestrando em dupla titulação na HSLU e na Universidade de Aveiro — da imagem por drone no ISRO à pesquisa publicada.",
+        hero_desc: "Mestrando em dupla titulação na HSLU e na Universidade de Aveiro — da imagem por drone no NESAC (Departamento Espacial, governo da Índia) à pesquisa publicada.",
         hero_cta: "Entre em contato", hero_cta2: "Ver projetos", hero_scroll: "rolar",
         stat_pub: "Publicações", stat_proj: "Projetos técnicos", stat_roles: "Cargos de pesquisa",
-        badge_loc: "Portugal",
+        badge_loc: "Aveiro, Portugal",
         label_about: "Quem sou eu", title_about: "Sobre mim",
-        about_text: "<p>Sou mestrando em dupla titulação: <strong>TI, Digitalização &amp; Sustentabilidade</strong> na HSLU, Suíça, e <strong>Engenharia de Computadores e Telemática</strong> na Universidade de Aveiro, Portugal — com experiência de pesquisa em <strong>IA, robótica e visão computacional</strong>, da imagem por drone no <strong>ISRO</strong> ao monitoramento automatizado de fachadas de vidro na UTP, na Malásia.</p><p>Com cinco <strong>publicações</strong> — quatro em conferências IEEE — e prática sólida em Python, PyTorch e sistemas embarcados, foco em IA leve que roda onde importa: em dispositivos de borda, no mundo real.</p>",
+        about_text: "<p>Sou mestrando em dupla titulação: <strong>TI, Digitalização &amp; Sustentabilidade</strong> na HSLU, Suíça, e <strong>Engenharia de Computadores e Telemática</strong> na Universidade de Aveiro, Portugal — com experiência de pesquisa em <strong>IA, robótica e visão computacional</strong>, da imagem por drone no <strong>NESAC (Departamento Espacial, governo da Índia)</strong> ao monitoramento automatizado de fachadas de vidro na UTP, na Malásia.</p><p>Com cinco <strong>publicações</strong> — quatro em conferências IEEE — e prática sólida em Python, PyTorch e sistemas embarcados, foco em IA leve que roda onde importa: em dispositivos de borda, no mundo real.</p><p>Atualmente desenvolvo o <strong>HushNet</strong> — sensoriamento acústico semântico com TinyML sobre LoRa — como minha dissertação de mestrado na Universidade de Aveiro e no Instituto de Telecomunicações.</p>",
         hl_ai: "IA & Robótica", hl_ai_d: "Visão computacional, CNNs, YOLO, IA de borda",
         hl_drone: "Tecnologia de drones", hl_drone_d: "Imagem UAV, profundidade estéreo, sistemas autônomos",
-        hl_research: "Pesquisa", hl_research_d: "5 artigos (4 IEEE), estágio ISRO, UTP",
+        hl_research: "Pesquisa", hl_research_d: "5 artigos (4 IEEE), estágio NESAC, UTP",
         hl_bc: "Blockchain", hl_bc_d: "SSI, Smart Contracts, Solidity, IPFS",
         label_exp: "Onde trabalhei", title_exp: "Experiência",
         exp1_role: "Pesquisador de IA & Drones", exp1_desc: "Departamento de Engenharia Elétrica e Eletrônica. Implementação de classificação automatizada para monitoramento de fachadas de vidro usando imagens por drone e deep learning.",
         exp2_role: "Estagiário de pesquisa", exp2_desc: "Centro de P&D para inovação em IA e IoT. Desenvolvimento de modelos CNN leves (MBConvNet-CNS) e sua aplicação na classificação de doenças foliares.",
         exp3_role: "Estagiário de pesquisa", exp3_desc: "Implementação de câmeras estéreo/de profundidade para veículos aéreos não tripulados (VANTs) no Departamento Espacial do governo da Índia.",
         label_edu: "Trajetória acadêmica", title_edu: "Formação",
-        edu1_deg: "MS em TI, Digitalização & Sustentabilidade", edu2_deg: "B.Tech em Ciência da Computação e Engenharia (IA & Robótica)", edu3_deg: "12ª série — CBSE (equivalente ao Ensino Médio)", edu4_deg: "10ª série — CBSE (equivalente ao Ensino Fundamental)",
+        edu1_deg: "MS em TI, Digitalização & Sustentabilidade", edu2_deg: "B.Tech em Ciência da Computação e Engenharia (IA & Robótica)",
         label_pub: "Produção científica", title_pub: "Publicações",
         pub1_title: "Imagem por drone e classificação automatizada para monitoramento de fachadas de vidro",
         pub1_det: "2025 IEEE International Conference on Automatic Control and Intelligent Systems, pp. 333-338",
@@ -1376,7 +1466,7 @@
         pub2_det: "2024 12th International Conference on Intelligent Systems and Embedded Design, pp. 1-6",
         label_proj: "O que construí", title_proj: "Projetos",
         p1_name: "Baltic-ECA-Net: rede de atenção ultraleve para detecção de floração de algas",
-        p1_desc: "Detecção em tempo real de floração de algas usando Efficient Channel Attention e Ghost Modules — otimizado para dispositivos de borda.",
+        p1_desc: "Rede de atenção com 0,56 M de parâmetros (Ghost Modules + Efficient Channel Attention): 87,0% de acurácia e AUC de 0,906 com apenas 247 imagens rotuladas.",
         p2_name: "DiveSSI: SSI baseada em blockchain para certificações de mergulho",
         p2_desc: "Revolucionando certificações de mergulho com identidade auto-soberana, Smart Contracts e armazenamento descentralizado no IPFS.",
         p3_name: "Assistente de aprendizado de idiomas baseado em ML",
@@ -1396,37 +1486,40 @@
         sk_lang: "Linguagens", sk_ml: "ML / DL", sk_cloud: "Cloud & DevOps", sk_hw: "Hardware & IoT", sk_domains: "Domínios", sk_spoken: "Idiomas (falados)",
         label_cert: "Credenciais verificadas", title_cert: "Certificações",
         label_contact: "Vamos conversar", title_contact: "Entre em contato",
-        c_email: "E-mail", location: "Portugal",
-        meta_desc: "Pesquisador de IA e engenheiro de robótica em Portugal — imagens por drone, visão computacional, SLAM com LiDAR e pesquisa publicada. Portfólio de Nilabh Pandey.",
+        c_email: "E-mail", location: "Aveiro, Portugal",
+        meta_desc: "Pesquisador em visão computacional e IA de borda em Portugal — imagens por drone, SLAM com LiDAR, TinyML e pesquisa publicada. Portfólio de Nilabh Pandey.",
         f_all: "Todos", f_ai: "IA & ML", f_rob: "Robótica & Drones", f_iot: "IoT & Embarcados", f_bc: "Blockchain", p_more: "Ver todos os projetos", p_less: "Ver menos", bib_copy: "Copiar BibTeX", cp_placeholder: "Digite um comando ou pesquise…", cp_nav: "Navegar", cp_actions: "Ações", cp_lang: "Idioma", cp_links: "Links", cp_theme: "Alternar tema", cp_pdf: "Salvar como PDF", cp_empty: "Sem resultados", cp_hint: "↑↓ navegar · ↵ selecionar · esc fechar",
         nav_lab: "Lab", label_lab: "Laboratório interativo", title_lab: "A pesquisa em jogo", g_drone: "Voo de drone", g_facade: "Inspetor de fachadas", g_track: "Alvo travado", g_drone_d: "Voe pelos espaços entre as torres. Pressione Espaço, clique ou toque para subir.", g_facade_d: "Encontre todos os painéis de vidro rachados antes que o tempo acabe. Reflexos não são rachaduras.", g_track_d: "Mantenha a mira no drone por 20 segundos. Use o mouse, arraste ou use as setas.", g_insp: "Inspirado em", g_start: "Começar", g_again: "Jogar de novo", g_resume: "Continuar", g_paused: "Pausado", g_over: "Fim de jogo", g_score: "Pontos", g_best: "Recorde", g_new: "Novo recorde!", g_prec: "Precisão", g_rec: "Revocação", g_acc: "Precisão de rastreamento", g_konami: "Código secreto aceito — drone dourado desbloqueado", cp_vcard: "Salvar contato (.vcf)", cp_share: "Compartilhar esta página", cp_term: "Abrir o terminal", link_copied: "Link copiado!", sh_intro: "Este terminal é interativo — digite <b>help</b> para começar.", sh_ph: "digite um comando…", sh_nf: "comando não encontrado", sh_cmds: "Comandos disponíveis", sh_clear: "Limpar o terminal", sh_neo: "Informações do sistema", sh_usage: "Uso", sh_sudo: "Boa tentativa. O acesso root exige uma entrevista primeiro.", sh_hire: "Ótima escolha — abrindo seu app de e-mail…",
         edu0_deg: "MS em Engenharia de Computadores e Telemática", edu_dd: "Dupla titulação com a HSLU", edu_thesis: "Projeto final de curso:", pub0_title: "SLAM em tempo real baseado em LiDAR e planejamento de trajetória RRT para robôs móveis", pub0_det: "Defence S&T Technical Bulletin, vol. 19, n.º 2, 2026, pp. 230-238", f_name: "Nome", f_msg: "Mensagem", f_ph_name: "Seu nome", f_ph_msg: "Sobre o que você gostaria de conversar?", f_send: "Enviar mensagem", f_sending: "Enviando…", f_ok: "Obrigado — sua mensagem foi enviada. Respondo em breve.", f_err: "Não foi possível enviar a mensagem. Escreva-me diretamente:", f_mailto: "Abrindo seu app de e-mail com a sua mensagem…",
         pub3_title: "Inspeção autônoma de painéis solares com UAV usando YOLOv8 para classificação de defeitos em tempo real", pub3_det: "2026 10th International Conference on Mechatronics Engineering (ICOM), pp. 1-6", pub4_title: "Controle de rastreamento em tempo real de um quadrirrotor Tello EDU com detecção YOLOv8n", pub4_det: "2026 10th International Conference on Mechatronics Engineering (ICOM), pp. 1-6",
+        label_int: "O que eu pesquiso", title_int: "Interesses de pesquisa", ri1_t: "Aprendizado eficiente em rótulos e robusto a ruído", ri1_d: "Aprender com poucos rótulos ou rótulos ruidosos sob mudança de domínio, especialmente em sensoriamento de campo.", ri2_t: "Percepção 3D e 4D", ri2_d: "Compreensão geométrica e dinâmica de cenas para robôs e plataformas aéreas (SLAM, profundidade estéreo, vídeo).", ri3_t: "Sensoriamento eficiente na borda", ri3_d: "Modelos visuais e acústicos compactos em microcontroladores e drones, sob limites de energia, latência e rádio.", label_aw: "Reconhecimento", title_aw: "Prêmios e distinções", aw1_o: "IEEE ICOM 2026 · coautor", aw2_d: "Bolsa de mérito para custear as mensalidades do MS em Engenharia de Computadores e Telemática", aw3_d: "Para pesquisa na Universiti Teknologi PETRONAS, Malásia", best_paper: "Prêmio de melhor artigo", exp0_role: "Colaborador de pesquisa, previsão de demanda",
+        exp0_desc: "Benchmark de 32 modelos de previsão; demonstrei, em comparação controlada, que sinais de eventos reduzem o erro do LightGBM em 3,1%.", x_remote: "Remoto", x_sup: "Orientador:", exp1_o1: "Artigo como primeiro autor no IEEE I2CACIS 2025: inspeção de fachadas de vidro com drone, 70% de mAP@0.5 com YOLOv12", exp1_o2: "Sistema LiDAR SLAM + RRT como primeiro autor, publicado no Defence S&T Technical Bulletin (2026)", exp1_o3: "Pipeline de costura de imagens de drone com incorporação de metadados", exp1_o4: "Coautor de dois artigos no IEEE ICOM 2026", edu0_diss: "Dissertação: HushNet — sensoriamento acústico semântico com TinyML sobre LoRa (com o Instituto de Telecomunicações), out. 2026 – jun. 2027", edu0_sup: "Orientadores: Dr. Arnaldo Oliveira, Dr. Fábio Coutinho; coorientador Dr. Christian Schucan (HSLU)", p9_name: "HushNet: sensoriamento acústico semântico com TinyML sobre LoRa",
+        p9_desc: "Classificação de eventos acústicos no próprio dispositivo ESP32-S3 (Heltec V4): áudio → espectrogramas tempo-frequência → classificador compacto → alertas semânticos curtos via LoRa para monitoramento ambiental autônomo por vários meses.", p10_name: "Inspeção de defeitos em fachadas de vidro com drone", p10_desc: "Imagens por drone + YOLOv12, 70% de mAP@0.5 sob ofuscamento e reflexos; artigo como primeiro autor no IEEE I2CACIS 2025.", p11_name: "SLAM com LiDAR em tempo real e planejamento de trajetória RRT", p11_desc: "Hector SLAM em ROS em um robô móvel de baixo custo com planejamento RRT; artigo como primeiro autor no Defence S&T Technical Bulletin (2026).", p12_name: "Estimativa de profundidade com câmera estéreo para UAVs", p12_desc: "Calibração, disparidade e recuperação de profundidade para UAVs. Desenvolvido no NESAC.", cv_dl: "Baixar CV", c_more: "Ver todas as certificações",
         copied: "Copiado!", copy_email: "Copiar e-mail", xt_loaded: "módulos carregados",
         logo_name: "nilabhpandey", name_full: "Nilabh Pandey", alt_photo: "Nilabh Pandey sorrindo ao ar livre, de blazer azul-marinho e camisa azul-clara", footer_note: "Criado com propósito.", btt: "Voltar ao topo"
     },
     es: {
-        meta_title: "Nilabh Pandey — Ingeniero de IA y Robótica",
+        meta_title: "Nilabh Pandey — Investigador en visión por computadora e IA de borde",
         nav_about: "Sobre mí", nav_exp: "Experiencia", nav_edu: "Educación", nav_pub: "Publicaciones", nav_proj: "Proyectos", nav_skills: "Habilidades", nav_contact: "Contacto",
-        hero_tag: "Disponible para oportunidades",
+        hero_tag: "En busca de doctorado · otoño de 2027",
         hero_tagline: "Creo sistemas de IA que <span class='grad'>ven, vuelan y aprenden</span>.",
         roles: ["Investigador de IA", "Ingeniero de drones y visión", "Estudiante MS @ HSLU & Aveiro", "Autor IEEE", "Creador de robótica"],
-        hero_desc: "Estudiante de MS con doble titulación en la HSLU y la Universidad de Aveiro — de los drones del ISRO a la investigación publicada.",
+        hero_desc: "Estudiante de MS con doble titulación en la HSLU y la Universidad de Aveiro — de las imágenes con drones en el NESAC (Departamento Espacial, gobierno de India) a la investigación publicada.",
         hero_cta: "Contáctame", hero_cta2: "Ver proyectos", hero_scroll: "desplázate",
         stat_pub: "Publicaciones", stat_proj: "Proyectos técnicos", stat_roles: "Puestos de investigación",
-        badge_loc: "Portugal",
+        badge_loc: "Aveiro, Portugal",
         label_about: "Quién soy", title_about: "Sobre mí",
-        about_text: "<p>Soy estudiante de máster con doble titulación: <strong>TI, Digitalización y Sostenibilidad</strong> en la HSLU, Suiza, e <strong>Ingeniería de Computadores y Telemática</strong> en la Universidad de Aveiro, Portugal — con experiencia investigadora en <strong>IA, robótica y visión por computadora</strong>, desde imágenes con drones en el <strong>ISRO</strong> hasta el monitoreo automatizado de fachadas de vidrio en la UTP, Malasia.</p><p>Con cinco <strong>publicaciones</strong> — cuatro en conferencias IEEE — y práctica sólida en Python, PyTorch y sistemas embebidos, me centro en IA ligera que funciona donde importa: en dispositivos de borde, en el mundo real.</p>",
+        about_text: "<p>Soy estudiante de máster con doble titulación: <strong>TI, Digitalización y Sostenibilidad</strong> en la HSLU, Suiza, e <strong>Ingeniería de Computadores y Telemática</strong> en la Universidad de Aveiro, Portugal — con experiencia investigadora en <strong>IA, robótica y visión por computadora</strong>, desde imágenes con drones en el <strong>NESAC (Departamento Espacial, gobierno de India)</strong> hasta el monitoreo automatizado de fachadas de vidrio en la UTP, Malasia.</p><p>Con cinco <strong>publicaciones</strong> — cuatro en conferencias IEEE — y práctica sólida en Python, PyTorch y sistemas embebidos, me centro en IA ligera que funciona donde importa: en dispositivos de borde, en el mundo real.</p><p>Actualmente desarrollo <strong>HushNet</strong> — sensado acústico semántico con TinyML sobre LoRa — como mi tesis de máster en la Universidad de Aveiro y el Instituto de Telecomunicações.</p>",
         hl_ai: "IA & Robótica", hl_ai_d: "Visión por computadora, CNNs, YOLO, IA de borde",
         hl_drone: "Tecnología de drones", hl_drone_d: "Imágenes UAV, profundidad estéreo, sistemas autónomos",
-        hl_research: "Investigación", hl_research_d: "5 artículos (4 IEEE), pasantía ISRO, UTP",
+        hl_research: "Investigación", hl_research_d: "5 artículos (4 IEEE), pasantía NESAC, UTP",
         hl_bc: "Blockchain", hl_bc_d: "SSI, Smart Contracts, Solidity, IPFS",
         label_exp: "Dónde he trabajado", title_exp: "Experiencia",
         exp1_role: "Investigador de IA y drones", exp1_desc: "Departamento de Ingeniería Eléctrica y Electrónica. Implementación de clasificación automatizada para el monitoreo del estado de fachadas de vidrio mediante imágenes de drones y aprendizaje profundo.",
         exp2_role: "Pasante de investigación", exp2_desc: "Centro de I+D para innovación en IA e IoT. Desarrollo de modelos CNN ligeros (MBConvNet-CNS) y su aplicación en la clasificación de enfermedades foliares.",
         exp3_role: "Pasante de investigación", exp3_desc: "Implementación de cámaras estéreo/de profundidad para vehículos aéreos no tripulados (UAV) en el Departamento Espacial del gobierno de India.",
         label_edu: "Trayectoria académica", title_edu: "Educación",
-        edu1_deg: "MS en TI, Digitalización y Sostenibilidad", edu2_deg: "B.Tech en Ciencias de la Computación e Ingeniería (IA y Robótica)", edu3_deg: "12.º grado — CBSE (equivalente a Bachillerato)", edu4_deg: "10.º grado — CBSE (equivalente a ESO)",
+        edu1_deg: "MS en TI, Digitalización y Sostenibilidad", edu2_deg: "B.Tech en Ciencias de la Computación e Ingeniería (IA y Robótica)",
         label_pub: "Producción científica", title_pub: "Publicaciones",
         pub1_title: "Imágenes con drones y clasificación automatizada para el monitoreo de fachadas de vidrio",
         pub1_det: "2025 IEEE International Conference on Automatic Control and Intelligent Systems, pp. 333-338",
@@ -1434,7 +1527,7 @@
         pub2_det: "2024 12th International Conference on Intelligent Systems and Embedded Design, pp. 1-6",
         label_proj: "Lo que he construido", title_proj: "Proyectos",
         p1_name: "Baltic-ECA-Net: red de atención ultraligera para detección de floraciones de algas",
-        p1_desc: "Detección en tiempo real de floraciones de algas usando Efficient Channel Attention y Ghost Modules — optimizado para dispositivos de borde.",
+        p1_desc: "Red de atención de 0,56 M de parámetros (Ghost Modules + Efficient Channel Attention): 87,0 % de exactitud y 0,906 de AUC con solo 247 imágenes etiquetadas.",
         p2_name: "DiveSSI: SSI con blockchain para certificaciones de buceo",
         p2_desc: "Revolucionando las certificaciones de buceo con identidad auto-soberana, Smart Contracts y almacenamiento descentralizado en IPFS.",
         p3_name: "Asistente de aprendizaje de idiomas basado en ML",
@@ -1454,37 +1547,40 @@
         sk_lang: "Lenguajes", sk_ml: "ML / DL", sk_cloud: "Cloud y DevOps", sk_hw: "Hardware e IoT", sk_domains: "Dominios", sk_spoken: "Idiomas (hablados)",
         label_cert: "Credenciales verificadas", title_cert: "Certificaciones",
         label_contact: "Conectemos", title_contact: "Contacto",
-        c_email: "Correo", location: "Portugal",
-        meta_desc: "Investigador de IA e ingeniero en robótica en Portugal — imágenes con drones, visión por computadora, SLAM con LiDAR e investigación publicada. Portafolio de Nilabh Pandey.",
+        c_email: "Correo", location: "Aveiro, Portugal",
+        meta_desc: "Investigador en visión por computadora e IA de borde en Portugal — imágenes con drones, SLAM con LiDAR, TinyML e investigación publicada. Portafolio de Nilabh Pandey.",
         f_all: "Todos", f_ai: "IA & ML", f_rob: "Robótica y Drones", f_iot: "IoT y Embebidos", f_bc: "Blockchain", p_more: "Ver todos los proyectos", p_less: "Ver menos", bib_copy: "Copiar BibTeX", cp_placeholder: "Escribe un comando o busca…", cp_nav: "Navegar", cp_actions: "Acciones", cp_lang: "Idioma", cp_links: "Enlaces", cp_theme: "Cambiar tema", cp_pdf: "Guardar como PDF", cp_empty: "Sin resultados", cp_hint: "↑↓ navegar · ↵ seleccionar · esc cerrar",
         nav_lab: "Lab", label_lab: "Laboratorio interactivo", title_lab: "La investigación en juego", g_drone: "Vuelo de dron", g_facade: "Inspector de fachadas", g_track: "Blanco fijado", g_drone_d: "Vuela entre los huecos de las torres. Pulsa Espacio, haz clic o toca para subir.", g_facade_d: "Encuentra todos los paneles de vidrio agrietados antes de que se acabe el tiempo. Los reflejos no son grietas.", g_track_d: "Mantén la mira sobre el dron durante 20 segundos. Usa el ratón, arrastra o las flechas.", g_insp: "Inspirado en", g_start: "Empezar", g_again: "Jugar otra vez", g_resume: "Reanudar", g_paused: "En pausa", g_over: "Fin del juego", g_score: "Puntos", g_best: "Récord", g_new: "¡Nuevo récord!", g_prec: "Precisión", g_rec: "Exhaustividad", g_acc: "Precisión del seguimiento", g_konami: "Truco aceptado — dron dorado desbloqueado", cp_vcard: "Guardar contacto (.vcf)", cp_share: "Compartir esta página", cp_term: "Abrir la terminal", link_copied: "¡Enlace copiado!", sh_intro: "Esta terminal es interactiva — escribe <b>help</b> para empezar.", sh_ph: "escribe un comando…", sh_nf: "comando no encontrado", sh_cmds: "Comandos disponibles", sh_clear: "Limpiar la terminal", sh_neo: "Información del sistema", sh_usage: "Uso", sh_sudo: "Buen intento. El acceso root requiere primero una entrevista.", sh_hire: "Excelente elección — abriendo tu correo…",
         edu0_deg: "MS en Ingeniería de Computadores y Telemática", edu_dd: "Doble titulación con la HSLU", edu_thesis: "Trabajo de fin de grado:", pub0_title: "SLAM en tiempo real basado en LiDAR y planificación de rutas RRT para robots móviles", pub0_det: "Defence S&T Technical Bulletin, vol. 19, n.º 2, 2026, pp. 230-238", f_name: "Nombre", f_msg: "Mensaje", f_ph_name: "Tu nombre", f_ph_msg: "¿De qué te gustaría hablar?", f_send: "Enviar mensaje", f_sending: "Enviando…", f_ok: "Gracias — tu mensaje está en camino. Te respondo pronto.", f_err: "No se pudo enviar el mensaje. Escríbeme directamente:", f_mailto: "Abriendo tu correo con tu mensaje…",
         pub3_title: "Inspección autónoma de paneles solares con UAV mediante YOLOv8 para la clasificación de defectos en tiempo real", pub3_det: "2026 10th International Conference on Mechatronics Engineering (ICOM), pp. 1-6", pub4_title: "Control de seguimiento en tiempo real de un cuadricóptero Tello EDU mediante detección YOLOv8n", pub4_det: "2026 10th International Conference on Mechatronics Engineering (ICOM), pp. 1-6",
+        label_int: "Qué investigo", title_int: "Intereses de investigación", ri1_t: "Aprendizaje eficiente en etiquetas y robusto al ruido", ri1_d: "Aprender con pocas etiquetas o etiquetas ruidosas bajo cambio de dominio, especialmente en sensado de campo.", ri2_t: "Percepción 3D y 4D", ri2_d: "Comprensión geométrica y dinámica de escenas para robots y plataformas aéreas (SLAM, profundidad estéreo, vídeo).", ri3_t: "Sensado eficiente en el borde", ri3_d: "Modelos visuales y acústicos compactos en microcontroladores y drones, con presupuestos de energía, latencia y radio.", label_aw: "Reconocimiento", title_aw: "Premios y distinciones", aw1_o: "IEEE ICOM 2026 · coautor", aw2_d: "Beca de matrícula por mérito para el MS en Ingeniería de Computadores y Telemática", aw3_d: "Para investigar en la Universiti Teknologi PETRONAS, Malasia", best_paper: "Premio al mejor artículo", exp0_role: "Colaborador de investigación, previsión de la demanda",
+        exp0_desc: "Evaluación comparativa de 32 modelos de previsión; demostré, mediante una comparación controlada, que las señales de eventos reducen el error de LightGBM en un 3,1 %.", x_remote: "Remoto", x_sup: "Supervisor:", exp1_o1: "Artículo como primer autor en el IEEE I2CACIS 2025: inspección de fachadas de vidrio con drones, 70 % de mAP@0.5 con YOLOv12", exp1_o2: "Sistema LiDAR SLAM + RRT como primer autor, publicado en el Defence S&T Technical Bulletin (2026)", exp1_o3: "Pipeline de unión de imágenes de dron con incrustación de metadatos", exp1_o4: "Coautor de dos artículos en el IEEE ICOM 2026", edu0_diss: "Tesis de máster: HushNet — sensado acústico semántico con TinyML sobre LoRa (con el Instituto de Telecomunicações), oct. 2026 – jun. 2027", edu0_sup: "Supervisores: Dr. Arnaldo Oliveira, Dr. Fábio Coutinho; cosupervisor Dr. Christian Schucan (HSLU)", p9_name: "HushNet: sensado acústico semántico con TinyML sobre LoRa",
+        p9_desc: "Clasificación de eventos acústicos en el propio dispositivo ESP32-S3 (Heltec V4): audio → espectrogramas tiempo-frecuencia → clasificador compacto → alertas semánticas breves por LoRa para monitoreo ambiental desatendido durante varios meses.", p10_name: "Inspección de defectos en fachadas de vidrio con drones", p10_desc: "Imágenes con drones + YOLOv12, 70 % de mAP@0.5 con deslumbramiento y reflejos; artículo como primer autor en el IEEE I2CACIS 2025.", p11_name: "SLAM con LiDAR en tiempo real y planificación de rutas RRT", p11_desc: "Hector SLAM en ROS sobre un robot móvil de bajo coste con planificación RRT; artículo como primer autor en el Defence S&T Technical Bulletin (2026).", p12_name: "Estimación de profundidad con cámara estéreo para UAV", p12_desc: "Calibración, disparidad y recuperación de profundidad para UAV. Desarrollado en el NESAC.", cv_dl: "Descargar CV", c_more: "Ver todas las certificaciones",
         copied: "¡Copiado!", copy_email: "Copiar correo", xt_loaded: "módulos cargados",
         logo_name: "nilabhpandey", name_full: "Nilabh Pandey", alt_photo: "Nilabh Pandey sonriendo al aire libre, con blazer azul marino y camisa celeste", footer_note: "Creado con propósito.", btt: "Volver arriba"
     },
     hi: {
-        meta_title: "नीलाभ पांडेय — AI और रोबोटिक्स इंजीनियर",
+        meta_title: "नीलाभ पांडेय — कंप्यूटर विज़न और एज AI शोधकर्ता",
         nav_about: "परिचय", nav_exp: "अनुभव", nav_edu: "शिक्षा", nav_pub: "प्रकाशन", nav_proj: "प्रोजेक्ट", nav_skills: "कौशल", nav_contact: "संपर्क",
-        hero_tag: "अवसरों के लिए उपलब्ध",
+        hero_tag: "PhD पोज़िशन की तलाश · फ़ॉल 2027",
         hero_tagline: "मैं ऐसे AI सिस्टम बनाता हूँ जो <span class='grad'>देखते, उड़ते और सीखते</span> हैं।",
         roles: ["AI शोधकर्ता", "ड्रोन और CV इंजीनियर", "HSLU और अवेइरो में MS का छात्र", "IEEE लेखक", "रोबोटिक्स निर्माता"],
-        hero_desc: "HSLU और अवेइरो विश्वविद्यालय में डबल-डिग्री MS छात्र — ISRO के ड्रोन से प्रकाशित शोध तक।",
+        hero_desc: "HSLU और अवेइरो विश्वविद्यालय में डबल-डिग्री MS छात्र — NESAC (अंतरिक्ष विभाग, भारत सरकार) में ड्रोन इमेजिंग से प्रकाशित शोध तक।",
         hero_cta: "संपर्क करें", hero_cta2: "प्रोजेक्ट देखें", hero_scroll: "स्क्रॉल",
         stat_pub: "प्रकाशन", stat_proj: "तकनीकी प्रोजेक्ट", stat_roles: "शोध भूमिकाएँ",
-        badge_loc: "पुर्तगाल",
+        badge_loc: "अवेइरो, पुर्तगाल",
         label_about: "मैं कौन हूँ", title_about: "मेरे बारे में",
-        about_text: "<p>मैं डबल-डिग्री मास्टर छात्र हूँ — HSLU, स्विट्ज़रलैंड में <strong>IT, डिजिटलाइज़ेशन और सस्टेनेबिलिटी</strong> और अवेइरो विश्वविद्यालय, पुर्तगाल में <strong>कंप्यूटर और टेलीमैटिक्स इंजीनियरिंग</strong> — <strong>AI, रोबोटिक्स और कंप्यूटर विज़न</strong> में शोध अनुभव के साथ, <strong>ISRO</strong> में ड्रोन इमेजिंग से लेकर मलेशिया की UTP में स्वचालित ग्लास फ़ेसाड मॉनिटरिंग तक।</p><p>पाँच <strong>प्रकाशनों</strong> (जिनमें चार IEEE सम्मेलनों में) और Python, PyTorch तथा एम्बेडेड सिस्टम में व्यावहारिक गहराई के साथ, मेरा ध्यान हल्के AI पर है जो वहीं चलता है जहाँ ज़रूरी है: वास्तविक दुनिया के एज डिवाइसों पर।</p>",
+        about_text: "<p>मैं डबल-डिग्री मास्टर छात्र हूँ — HSLU, स्विट्ज़रलैंड में <strong>IT, डिजिटलाइज़ेशन और सस्टेनेबिलिटी</strong> और अवेइरो विश्वविद्यालय, पुर्तगाल में <strong>कंप्यूटर और टेलीमैटिक्स इंजीनियरिंग</strong> — <strong>AI, रोबोटिक्स और कंप्यूटर विज़न</strong> में शोध अनुभव के साथ, <strong>NESAC (अंतरिक्ष विभाग, भारत सरकार)</strong> में ड्रोन इमेजिंग से लेकर मलेशिया की UTP में स्वचालित ग्लास फ़ेसाड मॉनिटरिंग तक।</p><p>पाँच <strong>प्रकाशनों</strong> (जिनमें चार IEEE सम्मेलनों में) और Python, PyTorch तथा एम्बेडेड सिस्टम में व्यावहारिक गहराई के साथ, मेरा ध्यान हल्के AI पर है जो वहीं चलता है जहाँ ज़रूरी है: वास्तविक दुनिया के एज डिवाइसों पर।</p><p>फ़िलहाल मैं अवेइरो विश्वविद्यालय और Instituto de Telecomunicações में अपने मास्टर शोध-प्रबंध के रूप में <strong>HushNet</strong> — LoRa पर सिमैंटिक TinyML अकूस्टिक सेंसिंग — बना रहा हूँ।</p>",
         hl_ai: "AI और रोबोटिक्स", hl_ai_d: "कंप्यूटर विज़न, CNN, YOLO, एज AI",
         hl_drone: "ड्रोन तकनीक", hl_drone_d: "UAV इमेजिंग, स्टीरियो डेप्थ, स्वायत्त प्रणालियाँ",
-        hl_research: "शोध", hl_research_d: "5 पेपर (4 IEEE), ISRO इंटर्नशिप, UTP",
+        hl_research: "शोध", hl_research_d: "5 पेपर (4 IEEE), NESAC इंटर्नशिप, UTP",
         hl_bc: "ब्लॉकचेन", hl_bc_d: "SSI, स्मार्ट कॉन्ट्रैक्ट, Solidity, IPFS",
         label_exp: "मैंने कहाँ काम किया", title_exp: "अनुभव",
         exp1_role: "AI और ड्रोन शोधकर्ता", exp1_desc: "इलेक्ट्रिकल और इलेक्ट्रॉनिक्स इंजीनियरिंग विभाग। ड्रोन-आधारित इमेजिंग और डीप लर्निंग का उपयोग करके ग्लास फ़ेसाड की स्थिति निगरानी के लिए स्वचालित वर्गीकरण का कार्यान्वयन।",
         exp2_role: "शोध प्रशिक्षु", exp2_desc: "AI और IoT नवाचार के लिए R&D सुविधा। हल्के CNN मॉडल (MBConvNet-CNS) का विकास और पौधों की पत्ती रोग वर्गीकरण में उनका अनुप्रयोग।",
         exp3_role: "शोध प्रशिक्षु", exp3_desc: "भारत सरकार के अंतरिक्ष विभाग के अंतर्गत मानव रहित हवाई वाहनों (UAV) के लिए स्टीरियो/डेप्थ कैमरों का कार्यान्वयन।",
         label_edu: "शैक्षणिक यात्रा", title_edu: "शिक्षा",
-        edu1_deg: "MS — IT, डिजिटलाइज़ेशन और सस्टेनेबिलिटी", edu2_deg: "B.Tech — कंप्यूटर साइंस और इंजीनियरिंग (AI और रोबोटिक्स)", edu3_deg: "कक्षा 12वीं — CBSE इंटरमीडिएट", edu4_deg: "कक्षा 10वीं — CBSE हाई स्कूल",
+        edu1_deg: "MS — IT, डिजिटलाइज़ेशन और सस्टेनेबिलिटी", edu2_deg: "B.Tech — कंप्यूटर साइंस और इंजीनियरिंग (AI और रोबोटिक्स)",
         label_pub: "शोध प्रकाशन", title_pub: "प्रकाशन",
         pub1_title: "ग्लास फ़ेसाड स्थिति निगरानी के लिए ड्रोन-आधारित इमेजिंग और स्वचालित वर्गीकरण",
         pub1_det: "2025 IEEE International Conference on Automatic Control and Intelligent Systems, पृ. 333-338",
@@ -1492,7 +1588,7 @@
         pub2_det: "2024 12th International Conference on Intelligent Systems and Embedded Design, पृ. 1-6",
         label_proj: "मैंने क्या बनाया", title_proj: "प्रोजेक्ट",
         p1_name: "Baltic-ECA-Net: शैवाल प्रस्फुटन पहचान के लिए अल्ट्रा-लाइटवेट अटेंशन नेटवर्क",
-        p1_desc: "Efficient Channel Attention और Ghost Modules का उपयोग करके रियल-टाइम शैवाल प्रस्फुटन पहचान — एज डिवाइसों के लिए अनुकूलित।",
+        p1_desc: "0.56M पैरामीटर वाला अटेंशन नेटवर्क (Ghost Modules + Efficient Channel Attention): केवल 247 लेबल की गई छवियों से 87.0% सटीकता और 0.906 AUC।",
         p2_name: "DiveSSI: डाइविंग प्रमाणपत्रों के लिए ब्लॉकचेन-संचालित SSI",
         p2_desc: "सेल्फ-सॉवरेन आइडेंटिटी, स्मार्ट कॉन्ट्रैक्ट और IPFS पर विकेंद्रीकृत स्टोरेज के साथ डाइविंग प्रमाणन में क्रांति।",
         p3_name: "ML-आधारित भाषा सीखने का सहायक",
@@ -1512,12 +1608,15 @@
         sk_lang: "प्रोग्रामिंग भाषाएँ", sk_ml: "ML / DL", sk_cloud: "क्लाउड और DevOps", sk_hw: "हार्डवेयर और IoT", sk_domains: "विषय क्षेत्र", sk_spoken: "भाषाएँ (बोली जाने वाली)",
         label_cert: "सत्यापित प्रमाणपत्र", title_cert: "प्रमाणपत्र",
         label_contact: "जुड़ें", title_contact: "संपर्क करें",
-        c_email: "ईमेल", location: "पुर्तगाल",
-        meta_desc: "पुर्तगाल में AI शोधकर्ता और रोबोटिक्स इंजीनियर — ड्रोन इमेजिंग, कंप्यूटर विज़न, LiDAR SLAM और प्रकाशित शोध। नीलाभ पांडेय का पोर्टफोलियो।",
+        c_email: "ईमेल", location: "अवेइरो, पुर्तगाल",
+        meta_desc: "पुर्तगाल में कंप्यूटर विज़न और एज AI शोधकर्ता — ड्रोन इमेजिंग, LiDAR SLAM, TinyML और प्रकाशित शोध। नीलाभ पांडेय का पोर्टफोलियो।",
         f_all: "सभी", f_ai: "AI और ML", f_rob: "रोबोटिक्स और ड्रोन", f_iot: "IoT और एम्बेडेड", f_bc: "ब्लॉकचेन", p_more: "सभी प्रोजेक्ट देखें", p_less: "कम देखें", bib_copy: "BibTeX कॉपी करें", cp_placeholder: "कमांड लिखें या खोजें…", cp_nav: "नेविगेशन", cp_actions: "क्रियाएँ", cp_lang: "भाषा", cp_links: "लिंक", cp_theme: "थीम बदलें", cp_pdf: "PDF के रूप में सहेजें", cp_empty: "कोई परिणाम नहीं", cp_hint: "↑↓ चलें · ↵ चुनें · esc बंद करें",
         nav_lab: "लैब", label_lab: "इंटरैक्टिव लैब", title_lab: "खेल-खेल में शोध", g_drone: "ड्रोन उड़ान", g_facade: "फ़ेसाड इंस्पेक्टर", g_track: "लक्ष्य लॉक", g_drone_d: "टावरों के बीच की जगह से उड़ें। ऊपर जाने के लिए स्पेस दबाएँ, क्लिक या टैप करें।", g_facade_d: "समय खत्म होने से पहले दरार वाले सभी काँच के पैनल ढूँढें। प्रतिबिंब दरार नहीं होते।", g_track_d: "20 सेकंड तक क्रॉसहेयर को ड्रोन पर बनाए रखें। माउस, ड्रैग या एरो कुंजियों का उपयोग करें।", g_insp: "प्रेरणा", g_start: "शुरू करें", g_again: "फिर से खेलें", g_resume: "जारी रखें", g_paused: "रुका हुआ", g_over: "खेल समाप्त", g_score: "स्कोर", g_best: "सर्वश्रेष्ठ", g_new: "नया रिकॉर्ड!", g_prec: "प्रिसिज़न", g_rec: "रिकॉल", g_acc: "ट्रैकिंग सटीकता", g_konami: "चीट कोड स्वीकार — सुनहरा ड्रोन अनलॉक हुआ", cp_vcard: "संपर्क सहेजें (.vcf)", cp_share: "यह पेज शेयर करें", cp_term: "टर्मिनल खोलें", link_copied: "लिंक कॉपी हो गया!", sh_intro: "यह टर्मिनल इंटरैक्टिव है — शुरू करने के लिए <b>help</b> लिखें।", sh_ph: "कमांड लिखें…", sh_nf: "कमांड नहीं मिला", sh_cmds: "उपलब्ध कमांड", sh_clear: "टर्मिनल साफ़ करें", sh_neo: "सिस्टम जानकारी", sh_usage: "उपयोग", sh_sudo: "अच्छी कोशिश। रूट एक्सेस के लिए पहले इंटरव्यू ज़रूरी है।", sh_hire: "बेहतरीन चुनाव — आपका ईमेल ऐप खुल रहा है…",
         edu0_deg: "MS — कंप्यूटर और टेलीमैटिक्स इंजीनियरिंग", edu_dd: "HSLU के साथ दोहरी डिग्री", edu_thesis: "स्नातक थीसिस:", pub0_title: "मोबाइल रोबोट के लिए रियल-टाइम LiDAR-आधारित SLAM और RRT पथ नियोजन", pub0_det: "Defence S&T Technical Bulletin, खंड 19, अंक 2, 2026, पृ. 230-238", f_name: "नाम", f_msg: "संदेश", f_ph_name: "आपका नाम", f_ph_msg: "आप किस बारे में बात करना चाहेंगे?", f_send: "संदेश भेजें", f_sending: "भेजा जा रहा है…", f_ok: "धन्यवाद — आपका संदेश भेज दिया गया है। मैं जल्द जवाब दूँगा।", f_err: "संदेश नहीं भेजा जा सका। कृपया सीधे ईमेल करें:", f_mailto: "आपके संदेश के साथ आपका ईमेल ऐप खुल रहा है…",
         pub3_title: "रियल-टाइम दोष वर्गीकरण के लिए YOLOv8 का उपयोग करके स्वायत्त UAV-आधारित सोलर पैनल निरीक्षण", pub3_det: "2026 10th International Conference on Mechatronics Engineering (ICOM), पृ. 1-6", pub4_title: "YOLOv8n डिटेक्शन का उपयोग करके Tello EDU क्वाड्रोटर का रियल-टाइम ट्रैकिंग नियंत्रण", pub4_det: "2026 10th International Conference on Mechatronics Engineering (ICOM), पृ. 1-6",
+        label_int: "मैं क्या शोध करता हूँ", title_int: "शोध रुचियाँ", ri1_t: "लेबल-कुशल और नॉइज़-रोबस्ट लर्निंग", ri1_d: "डोमेन शिफ्ट के बीच कम या त्रुटिपूर्ण लेबलों से सीखना, विशेषकर फ़ील्ड सेंसिंग में।", ri2_t: "3D और 4D परसेप्शन", ri2_d: "रोबोट और हवाई प्लेटफ़ॉर्म के लिए ज्यामितीय और गतिशील दृश्य समझ (SLAM, स्टीरियो डेप्थ, वीडियो)।", ri3_t: "कुशल एज सेंसिंग", ri3_d: "ऊर्जा, लेटेंसी और रेडियो की सीमाओं में माइक्रोकंट्रोलर और ड्रोन पर चलने वाले कॉम्पैक्ट विज़ुअल और अकूस्टिक मॉडल।", label_aw: "सम्मान", title_aw: "सम्मान और पुरस्कार", aw1_o: "IEEE ICOM 2026 · सह-लेखक", aw2_d: "MS (कंप्यूटर और टेलीमैटिक्स इंजीनियरिंग) के लिए योग्यता-आधारित ट्यूशन छात्रवृत्ति", aw3_d: "Universiti Teknologi PETRONAS, मलेशिया में शोध के लिए", best_paper: "सर्वश्रेष्ठ पेपर पुरस्कार", exp0_role: "शोध सहयोगी, मांग पूर्वानुमान", exp0_desc: "32 पूर्वानुमान मॉडलों का बेंचमार्क किया; नियंत्रित तुलना से दिखाया कि इवेंट सिग्नल LightGBM की त्रुटि 3.1% घटाते हैं।",
+        x_remote: "रिमोट", x_sup: "पर्यवेक्षक:", exp1_o1: "IEEE I2CACIS 2025 में प्रथम-लेखक पेपर: ड्रोन-आधारित ग्लास फ़ेसाड निरीक्षण, YOLOv12 के साथ 70% mAP@0.5", exp1_o2: "प्रथम-लेखक LiDAR SLAM + RRT प्रणाली, Defence S&T Technical Bulletin (2026) में प्रकाशित", exp1_o3: "मेटाडेटा एम्बेडिंग के साथ ड्रोन इमेज-स्टिचिंग पाइपलाइन", exp1_o4: "IEEE ICOM 2026 के दो पेपरों में सह-लेखक", edu0_diss: "शोध-प्रबंध: HushNet — LoRa पर सिमैंटिक TinyML अकूस्टिक सेंसिंग (Instituto de Telecomunicações के साथ), अक्टू. 2026 – जून 2027", edu0_sup: "पर्यवेक्षक: Dr. Arnaldo Oliveira, Dr. Fábio Coutinho; सह-पर्यवेक्षक Dr. Christian Schucan (HSLU)", p9_name: "HushNet: LoRa पर सिमैंटिक TinyML अकूस्टिक सेंसिंग", p9_desc: "ESP32-S3 (Heltec V4) पर ऑन-डिवाइस अकूस्टिक इवेंट वर्गीकरण: ऑडियो → टाइम-फ़्रीक्वेंसी स्पेक्ट्रोग्राम → कॉम्पैक्ट क्लासिफ़ायर → LoRa पर छोटे सिमैंटिक अलर्ट, बिना निगरानी के कई महीनों की पर्यावरण मॉनिटरिंग के लिए।",
+        p10_name: "ड्रोन-आधारित ग्लास फ़ेसाड दोष निरीक्षण", p10_desc: "ड्रोन इमेजिंग + YOLOv12, चकाचौंध और प्रतिबिंबों के बीच 70% mAP@0.5; IEEE I2CACIS 2025 में प्रथम-लेखक पेपर।", p11_name: "रियल-टाइम LiDAR SLAM और RRT पथ नियोजन", p11_desc: "कम लागत वाले मोबाइल रोबोट पर ROS में Hector SLAM और RRT प्लानिंग; Defence S&T Technical Bulletin (2026) में प्रथम-लेखक पेपर।", p12_name: "UAV के लिए स्टीरियो-कैमरा डेप्थ एस्टिमेशन", p12_desc: "UAV के लिए कैलिब्रेशन, डिस्पैरिटी और डेप्थ रिकवरी। NESAC में निर्मित।", cv_dl: "CV डाउनलोड करें", c_more: "सभी प्रमाणपत्र देखें",
         copied: "कॉपी हो गया!", copy_email: "ईमेल कॉपी करें", xt_loaded: "मॉड्यूल लोड हुए",
         logo_name: "नीलाभपांडेय", name_full: "नीलाभ पांडेय", alt_photo: "नीलाभ पांडेय, नेवी ब्लेज़र और हल्की नीली शर्ट में, बाहर मुस्कुराते हुए", footer_note: "सार्थक रूप से निर्मित।", btt: "ऊपर जाएँ"
     }
@@ -1771,25 +1870,37 @@
        DECODE / SCRAMBLE TEXT
     ═══════════════════════════════════════════ */
     var GLYPHS = '!<>-_\\/[]{}=+*^?#0101';
+    /* The real text never leaves the DOM. The effect is painted from a data-fx
+       attribute by CSS, so crawlers, screen readers and stalled frames always
+       get the correct heading. */
     function scramble(el) {
         if (el.dataset.scrambled) return;
         el.dataset.scrambled = '1';
         var finalText = el.textContent;
         var len = finalText.length;
-        var start = null, DUR = 650;
+        var start = null, DUR = 650, done = false;
+        var token = (el._fx = (el._fx || 0) + 1);
+        function finish() {
+            if (done) return;
+            done = true;
+            if (el._fx === token) el.removeAttribute('data-fx');
+        }
         function step(ts) {
-            if (!start) start = ts;
-            var p = Math.min((ts - start) / DUR, 1);
+            if (done) return;
+            if (el._fx !== token || el.textContent !== finalText) { finish(); return; }
+            if (start === null) start = ts;
+            var p = Math.max(0, Math.min((ts - start) / DUR, 1));
+            if (p >= 1) { finish(); return; }
             var settled = Math.floor(p * len);
             var out = finalText.slice(0, settled);
             for (var i = settled; i < len; i++) {
                 out += finalText[i] === ' ' ? ' ' : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
             }
-            el.textContent = out;
-            if (p < 1) requestAnimationFrame(step);
-            else el.textContent = finalText;
+            el.setAttribute('data-fx', out);
+            requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
+        setTimeout(finish, DUR + 500);
     }
     var heroName = document.getElementById('heroName');
     if (heroName && !REDUCED) setTimeout(function () { scramble(heroName); }, 250);
@@ -1825,22 +1936,29 @@
     /* ═══════════════════════════════════════════
        COUNT-UP STATS
     ═══════════════════════════════════════════ */
+    /* The markup already holds the final numbers (correct without JavaScript and
+       for crawlers). The count-up is drawn on top through data-fx. */
     var counts = document.querySelectorAll('.count');
-    if (counts.length) {
+    if (counts.length && !REDUCED && 'IntersectionObserver' in window) {
         var countObs = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (!entry.isIntersecting) return;
-                countObs.unobserve(entry.target);
-                var target = parseInt(entry.target.getAttribute('data-count'), 10) || 0;
-                if (REDUCED) { entry.target.textContent = target; return; }
-                var t0 = null, DUR = 950;
-                (function tick(ts) {
-                    if (!t0) t0 = ts;
-                    var p = Math.min((ts - t0) / DUR, 1);
-                    var eased = 1 - Math.pow(1 - p, 3);
-                    entry.target.textContent = Math.round(eased * target);
-                    if (p < 1) requestAnimationFrame(tick);
-                })(performance.now());
+                var el = entry.target;
+                countObs.unobserve(el);
+                var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+                var t0 = null, DUR = 950, done = false;
+                var end = function () { if (done) return; done = true; el.removeAttribute('data-fx'); };
+                var tick = function (ts) {
+                    if (done) return;
+                    if (t0 === null) t0 = ts;
+                    var p = Math.max(0, Math.min((ts - t0) / DUR, 1));
+                    if (p >= 1) { end(); return; }
+                    el.setAttribute('data-fx', String(Math.round((1 - Math.pow(1 - p, 3)) * target)));
+                    requestAnimationFrame(tick);
+                };
+                el.setAttribute('data-fx', '0');
+                requestAnimationFrame(tick);
+                setTimeout(end, DUR + 500);
             });
         }, { threshold: 0.5 });
         counts.forEach(function (c) { countObs.observe(c); });
@@ -1946,7 +2064,7 @@
     var pcards = [].slice.call(document.querySelectorAll('.proj-card'));
     var moreBtn = document.getElementById('projMore');
     var moreWrap = document.querySelector('.proj-morewrap');
-    var PROJ_CAP = 4;
+    var PROJ_CAP = 8;
     var projExpanded = false;
     var projFilter = 'all';
 
@@ -1993,6 +2111,55 @@
         }
     });
     applyProjects(false);
+
+    /* ═══════════════════════════════════════════
+       CERTIFICATIONS: SHOW MORE
+    ═══════════════════════════════════════════ */
+    var certCards = [].slice.call(document.querySelectorAll('.cert-card'));
+    var certBtn = document.getElementById('certMore');
+    var CERT_CAP = 2, certOpen = false;
+    function applyCerts(animate) {
+        certCards.forEach(function (c, i) {
+            var hide = !certOpen && i >= CERT_CAP;
+            c.classList.toggle('gone', hide);
+            if (!hide && i >= CERT_CAP && animate && !REDUCED) {
+                c.classList.remove('pop');
+                void c.offsetWidth;
+                c.classList.add('pop');
+            }
+        });
+        if (certBtn) {
+            certBtn.classList.toggle('open', certOpen);
+            certBtn.setAttribute('aria-expanded', certOpen ? 'true' : 'false');
+            var csp = certBtn.querySelector('span');
+            if (csp) {
+                csp.setAttribute('data-i18n', certOpen ? 'p_less' : 'c_more');
+                csp.textContent = T[LANG][certOpen ? 'p_less' : 'c_more'];
+            }
+        }
+    }
+    if (certBtn) certBtn.addEventListener('click', function () { certOpen = !certOpen; applyCerts(true); });
+    applyCerts(false);
+
+    /* ═══════════════════════════════════════════
+       CV DOWNLOAD (buttons hide themselves if the PDF is not on the server)
+    ═══════════════════════════════════════════ */
+    var CV_URL = 'Nilabh_Pandey_CV.pdf', cvOK = true;
+    function openCV() {
+        var a = document.createElement('a');
+        a.href = CV_URL;
+        a.setAttribute('download', '');
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+    if (/^https?:$/.test(location.protocol) && window.fetch) {
+        fetch(CV_URL, { method: 'HEAD' }).then(function (r) {
+            if (r.status !== 404) return;
+            cvOK = false;
+            document.querySelectorAll('.btn-cv').forEach(function (b) { b.hidden = true; });
+        }).catch(function () {});
+    }
 
     /* ═══════════════════════════════════════════
        COPY EMAIL + TOAST
@@ -2777,7 +2944,7 @@
             lastRes = null;
         }
         function source(g, t) {
-            if (g === 'drone') return t.hl_drone + ' \u00b7 NESAC (ISRO)';
+            if (g === 'drone') return t.hl_drone + ' \u00b7 NESAC';
             if (g === 'facade') return 'IEEE I2CACIS 2025';
             return t.p4_name;
         }
@@ -2916,8 +3083,9 @@
     if (shIn && shLog) {
         var shHist = [], shPos = 0;
         var SH_LN = { en: 'English', de: 'Deutsch', fr: 'Fran\u00e7ais', pt: 'Portugu\u00eas', es: 'Espa\u00f1ol', hi: '\u0939\u093f\u0928\u094d\u0926\u0940' };
-        var SH_SEC = { about: '#about', experience: '#experience', education: '#education', papers: '#publications',
-                       projects: '#projects', skills: '#skills', certs: '#certifications', lab: '#lab', contact: '#contact' };
+        var SH_SEC = { about: '#about', interests: '#interests', experience: '#experience', education: '#education',
+                       papers: '#publications', awards: '#awards', projects: '#projects', skills: '#skills',
+                       certs: '#certifications', lab: '#lab', contact: '#contact' };
         var SH_SK = ['lang', 'ml', 'cloud', 'hw', 'dom', 'spoken'];
         var SH_GAME = { drone: 'drone', facade: 'facade', inspect: 'facade', track: 'track', lock: 'track' };
         var shLine = function (txt, cls) {
@@ -2945,7 +3113,7 @@
                 [['whoami', t.label_about], ['ls, cd <section>', t.cp_nav], ['experience', t.nav_exp], ['projects', t.nav_proj],
                  ['papers', t.nav_pub], ['education', t.nav_edu], ['skills <category>', t.nav_skills], ['contact', t.nav_contact],
                  ['email', t.copy_email], ['hire', t.hero_cta], ['play <game>', t.title_lab], ['theme [dark|light]', t.cp_theme],
-                 ['lang <code>', t.cp_lang], ['cv', t.cp_pdf], ['neofetch', t.sh_neo], ['clear', t.sh_clear]
+                 ['lang <code>', t.cp_lang], ['cv', t.cv_dl], ['print', t.cp_pdf], ['neofetch', t.sh_neo], ['clear', t.sh_clear]
                 ].forEach(function (r) { shKV(r[0], r[1]); });
             },
             whoami: function () {
@@ -2963,14 +3131,17 @@
             },
             experience: function () {
                 var t = T[LANG];
-                shKV('2025', t.exp1_role + ' \u2014 UTP, Malaysia');
-                shKV('2024', t.exp2_role + ' \u2014 CCPS, VIT Chennai');
-                shKV('2024', t.exp3_role + ' \u2014 NESAC (ISRO), Shillong');
+                shKV('2026', t.exp0_role + ' — BigBasket');
+                shKV('2025', t.exp1_role + ' — UTP, Malaysia');
+                shKV('2024', t.exp2_role + ' — CCPS, VIT Chennai');
+                shKV('2024', t.exp3_role + ' — NESAC, Shillong');
             },
             projects: function () {
-                var t = T[LANG], y = ['2025', '2025', '2024', '2024', '2024', '2024', '2023', '2022'];
-                for (var i = 1; i <= 8; i++) shKV(y[i - 1], t['p' + i + '_name']);
-                shKV('', 'github.com/pronilabh');
+                var t = T[LANG];
+                [['2026–27', 'p9'], ['2025', 'p10'], ['2025', 'p11'], ['2025', 'p1'], ['2024', 'p12'], ['2024', 'p4'],
+                 ['2024', 'p3'], ['2024', 'p6'], ['2025', 'p2'], ['2024', 'p5'], ['2023', 'p7'], ['2022', 'p8']
+                ].forEach(function (r) { shKV(r[0], t[r[1] + '_name']); });
+                shKV('', 'github.com/ProNilabh');
             },
             papers: function () {
                 var t = T[LANG];
@@ -2987,11 +3158,10 @@
             },
             education: function () {
                 var t = T[LANG];
-                shKV('2026\u201327', t.edu0_deg + ' \u2014 University of Aveiro (' + t.edu_dd + ')');
-                shKV('2025\u201327', t.edu1_deg + ' \u2014 HSLU \u00b7 GPA 3.76/4');
-                shKV('2021\u201325', t.edu2_deg + ' \u2014 VIT Chennai \u00b7 CGPA 8.86/10');
-                shKV('2021', t.edu3_deg + ' \u00b7 95.6%');
-                shKV('2019', t.edu4_deg + ' \u00b7 95.4%');
+                shKV('2026–27', t.edu0_deg + ' — University of Aveiro (' + t.edu_dd + ')');
+                shKV('', t.edu0_diss);
+                shKV('2025–27', t.edu1_deg + ' — HSLU · 5.6/6 (≈3.76/4)');
+                shKV('2021–25', t.edu2_deg + ' — VIT Chennai · CGPA 8.86/10');
             },
             skills: function (a) {
                 if (SH_SK.indexOf(a) !== -1) {
@@ -3003,7 +3173,7 @@
             contact: function () {
                 shKV('email', EMAIL);
                 shKV('linkedin', 'linkedin.com/in/nilabh-pandey');
-                shKV('github', 'github.com/pronilabh');
+                shKV('github', 'github.com/ProNilabh');
                 shKV('scholar', 'scholar.google.com/citations?user=j2fS77QAAAAJ');
                 shKV('location', T[LANG].location);
             },
@@ -3030,7 +3200,12 @@
                 else shLine(T[LANG].sh_usage + colon() + 'lang en|de|fr|pt|es|hi', 'xt-dim');
             },
             cv: function () {
-                shLine(T[LANG].cp_pdf + '\u2026');
+                if (!cvOK) { SH.print(); return; }
+                shLine(T[LANG].cv_dl + '…');
+                openCV();
+            },
+            print: function () {
+                shLine(T[LANG].cp_pdf + '…');
                 setTimeout(function () { window.print(); }, 400);
             },
             neofetch: function () {
@@ -3041,7 +3216,8 @@
                 shKV('study', 'MS double degree \u00b7 HSLU + University of Aveiro');
                 shKV('papers', '5 (4 \u00d7 IEEE, 1 journal)');
                 shKV('stack', 'Python, PyTorch, OpenCV, ROS, Docker');
-                shKV('languages', 'EN (C1), DE (A2), HI (C1)');
+                shKV('thesis', 'HushNet \u00b7 TinyML + LoRa');
+                shKV('languages', 'EN (C1), DE (A1), HI (native)');
                 shKV('uptime', '2021 \u2192 ' + new Date().getFullYear());
             },
             date: function () {
@@ -3056,7 +3232,7 @@
             exit: function () { shLine('logout', 'xt-dim'); shIn.blur(); }
         };
         var SH_ALIAS = { about: 'whoami', exp: 'experience', work: 'experience', proj: 'projects', publications: 'papers',
-                         pubs: 'papers', edu: 'education', resume: 'cv', pdf: 'cv', game: 'play', games: 'play', mail: 'email',
+                         pubs: 'papers', edu: 'education', resume: 'cv', pdf: 'print', game: 'play', games: 'play', mail: 'email',
                          social: 'contact', man: 'help', '?': 'help', cls: 'clear', su: 'sudo', dir: 'ls' };
         var SH_ARGS = { play: ['drone', 'facade', 'track'], skills: SH_SK, lang: ['en', 'de', 'fr', 'pt', 'es', 'hi'],
                         theme: ['dark', 'light'], cd: Object.keys(SH_SEC) };
@@ -3120,11 +3296,11 @@
         return c ? c.href : 'https://nilabhpandey.com/';
     }
     function saveVCard() {
-        var v = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Pandey;Nilabh;;;', 'FN:Nilabh Pandey', 'TITLE:AI & Robotics Researcher',
+        var v = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Pandey;Nilabh;;;', 'FN:Nilabh Pandey', 'TITLE:Computer Vision & Edge AI Researcher',
                  'EMAIL;TYPE=INTERNET:' + EMAIL, 'URL:' + siteURL(),
                  'X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/nilabh-pandey',
-                 'X-SOCIALPROFILE;TYPE=github:https://github.com/pronilabh',
-                 'ADR;TYPE=HOME:;;;;;;Portugal', 'END:VCARD'].join('\r\n') + '\r\n';
+                 'X-SOCIALPROFILE;TYPE=github:https://github.com/ProNilabh',
+                 'ADR;TYPE=HOME:;;;Aveiro;;;Portugal', 'END:VCARD'].join('\r\n') + '\r\n';
         try {
             var url = URL.createObjectURL(new Blob([v], { type: 'text/vcard;charset=utf-8' }));
             var a = document.createElement('a');
@@ -3303,6 +3479,7 @@
             card: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h4M14.5 13.5h3"/></svg>',
             share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
             term: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>',
+            dl: '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>',
             game: '<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg>'
         };
         var LNAMES = { en: 'English', de: 'Deutsch', fr: 'Fran\u00e7ais', pt: 'Portugu\u00eas', es: 'Espa\u00f1ol', hi: '\u0939\u093f\u0928\u094d\u0926\u0940' };
@@ -3316,8 +3493,9 @@
         }
         function ckData() {
             var t = T[LANG];
-            var secs = [['#about', t.nav_about], ['#experience', t.nav_exp], ['#education', t.nav_edu],
-                        ['#publications', t.nav_pub], ['#projects', t.nav_proj], ['#skills', t.nav_skills], ['#lab', t.nav_lab], ['#contact', t.nav_contact]];
+            var secs = [['#about', t.nav_about], ['#interests', t.title_int], ['#experience', t.nav_exp], ['#education', t.nav_edu],
+                        ['#publications', t.nav_pub], ['#awards', t.title_aw], ['#projects', t.nav_proj], ['#skills', t.nav_skills],
+                        ['#lab', t.nav_lab], ['#contact', t.nav_contact]];
             var groups = [];
             groups.push({ g: t.cp_nav, items: secs.map(function (x) { return { ic: IC.sec, label: x[1], run: ckGoto(x[0]) }; }) });
             groups.push({ g: t.cp_actions, items: [
@@ -3333,6 +3511,7 @@
                 } },
                 { ic: IC.pdf, label: t.cp_pdf, run: function () { ckHide(); setTimeout(function () { window.print(); }, 300); } }
             ] });
+            if (cvOK) groups[1].items.splice(1, 0, { ic: IC.dl, label: t.cv_dl, run: function () { ckHide(); openCV(); } });
             if (Arcade) groups.push({ g: t.title_lab, items: ['drone', 'facade', 'track'].map(function (gm) {
                 return { ic: IC.game, label: t['g_' + gm], run: function () { ckHide(); Arcade.launch(gm); } };
             }) });
@@ -3340,7 +3519,7 @@
                 return { flag: c === 'hi' ? 'in' : c, label: LNAMES[c], run: function () { ckHide(); setLang(c); } };
             }) });
             groups.push({ g: t.cp_links, items: [
-                { ic: IC.gh, label: 'GitHub', run: function () { ckHide(); window.open('https://github.com/pronilabh', '_blank', 'noopener,noreferrer'); } },
+                { ic: IC.gh, label: 'GitHub', run: function () { ckHide(); window.open('https://github.com/ProNilabh', '_blank', 'noopener,noreferrer'); } },
                 { ic: IC.li, label: 'LinkedIn', run: function () { ckHide(); window.open('https://linkedin.com/in/nilabh-pandey', '_blank', 'noopener,noreferrer'); } },
                 { ic: IC.scholar, label: 'Google Scholar', run: function () { ckHide(); window.open('https://scholar.google.com/citations?user=j2fS77QAAAAJ&hl=en', '_blank', 'noopener,noreferrer'); } },
                 { ic: IC.mail, label: t.c_email, run: function () { ckHide(); window.location.href = 'mailto:' + EMAIL; } }
