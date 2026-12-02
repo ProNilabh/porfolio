@@ -1,10 +1,18 @@
 # Nilabh Pandey — Portfolio
 
-Personal portfolio of **Nilabh Pandey**, AI & robotics researcher and double-degree MS student at HSLU (Switzerland) and the University of Aveiro (Portugal): publications, research experience, projects, and a small lab of mini-games built on the research.
+Personal academic site of **Nilabh Pandey**, computer vision and edge AI researcher and double-degree MS student at HSLU (Switzerland) and the University of Aveiro (Portugal): research interests, publications, awards, research experience, projects, and a small lab of mini-games built on the research.
 
 **Live:** [nilabhpandey.com](https://nilabhpandey.com) · **GitHub Pages:** [pronilabh.github.io](https://pronilabh.github.io)
 
-One file. No frameworks, no build step, no dependencies: just `index.html` and a photo.
+One file. No frameworks, no build step, no dependencies: just `index.html`, a photo and the CV.
+
+## Files to upload
+
+| File | Purpose |
+|---|---|
+| `index.html` | The whole site |
+| `Nilabh_Pandey_Image.jpg` | Portrait in the hero |
+| `Nilabh_Pandey_CV.pdf` | Target of the **Download CV** buttons. Use exactly this name. If the file is missing, the CV buttons hide themselves. |
 
 ---
 
@@ -12,13 +20,14 @@ One file. No frameworks, no build step, no dependencies: just `index.html` and a
 
 ### Interactive
 - **Play the Research**: three mini-games based on real projects, with saved high scores, touch and keyboard controls, a 3-2-1 countdown, and auto-pause when you scroll away or switch tabs.
-  - **Drone Run**: fly a drone through the gaps between glass towers. Inspired by UAV work at NESAC (ISRO).
+  - **Drone Run**: fly a drone through the gaps between glass towers. Inspired by UAV work at NESAC.
   - **Facade Inspector**: find cracked glass panels before time runs out while ignoring reflections. You're scored like a classifier, with precision, recall and F1. Inspired by the IEEE I2CACIS 2025 paper.
   - **Target Lock**: keep a servo-driven turret's crosshair on a jinking drone inside a YOLO-style bounding box. Inspired by the drone detection & tracking project.
 - **Contact form**: messages go straight to Nilabh's inbox through [Web3Forms](https://web3forms.com) (free, no backend). Until an access key is added, the form opens the visitor's email app with the message filled in.
 - **Interactive terminal**: the Skills section is a working shell (`help`, `projects`, `skills ml`, `play drone`, `lang de`…) with Tab completion and command history.
 - **Command palette**: `Ctrl K` / `⌘K` jumps to any section, switches language or theme, copies the email, saves the contact card, shares the page, starts a game or saves the page as a PDF.
-- **Experience tabs**, **filterable projects** with "Show all", and **skills tabs**.
+- **Download CV** from the hero, the contact section, the footer, the command palette and the terminal (`cv`).
+- **Experience tabs**, **filterable projects** (research projects first, eight shown, the rest behind "Show all"), **certifications** (two shown, the rest behind "Show all") and **skills tabs**.
 - **Copy BibTeX** on each paper, **copy email**, **save contact (.vcf)** and **share** (native share sheet on phones; copies the link on desktop).
 - Easter eggs: a signature in the browser console, and the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) unlocks a gold drone.
 
@@ -33,12 +42,13 @@ One file. No frameworks, no build step, no dependencies: just `index.html` and a
 - Accessible: keyboard navigation everywhere, ARIA tabs and dialogs, visible focus, a skip link, and support for `prefers-reduced-motion`.
 - SEO: Open Graph and Twitter cards, a canonical URL, JSON-LD `Person` schema (universities, expertise, LinkedIn / GitHub / Google Scholar profiles) and a translated meta description.
 - **Print / Save as PDF** produces a clean, resume-style page.
-- Content stays readable with JavaScript disabled.
+- Content stays readable with JavaScript disabled: every experience entry, project and certificate is shown, and controls that need JavaScript are hidden.
+- The headline scramble and the count-up are painted over the real text, so crawlers and screen readers always get the correct name and numbers.
 - No analytics and no cookies. Preferences and high scores stay in the visitor's own `localStorage`.
 
 ## Sections
 
-Hero · About · Experience · Education · Publications · Projects · Skills · Certifications · Lab · Contact
+Hero · About · Research Interests · Experience · Education · Publications · Honors & Awards · Projects · Skills · Certifications · Lab · Contact
 
 ## Keyboard shortcuts
 
@@ -65,7 +75,8 @@ Hero · About · Experience · Education · Publications · Projects · Skills �
 | `play <game>` | Start `drone`, `facade` or `track` |
 | `theme [dark\|light]` | Switch the theme |
 | `lang <code>` | Switch language: `en`, `de`, `fr`, `pt`, `es`, `hi` |
-| `cv` | Save the page as a PDF |
+| `cv` | Download the CV |
+| `print` | Save the page as a PDF |
 | `neofetch`, `date`, `echo`, `history`, `clear` | The usual |
 
 ## Customizing
@@ -73,13 +84,14 @@ Hero · About · Experience · Education · Publications · Projects · Skills �
 Everything lives in `index.html`:
 
 - **Contact form**: get a free access key at [web3forms.com](https://web3forms.com) (enter your email; the key arrives by email), then replace `YOUR_WEB3FORMS_ACCESS_KEY` in the contact form's hidden `access_key` field. The key is public by design and only ever sends to your address. The free plan covers 250 messages a month.
+- **CV**: replace `Nilabh_Pandey_CV.pdf` in the repository whenever the CV changes; nothing in the code needs editing.
 - **Text & translations**: the `T` object at the top of the `<script>`. Every language uses the same keys, so edit all six.
 - **Sections**: edit the matching `<section>` markup. Cards, tabs and reveals style themselves.
 - **Games**: the `INTERACTIVE LAB` block in the script. The difficulty constants (speed, gap size, round length) sit at the top of `makeDrone`, `makeFacade` and `makeTrack`.
 - **Terminal commands**: the `INTERACTIVE SHELL` block.
 - **BibTeX entries**: the `COPY BIBTEX` block (full co-author lists included).
 - **Contact card**: `saveVCard()` in the `SAVE CONTACT (.vcf) + SHARE` block.
-- **Project links**: Baltic-ECA-Net and Drone Detection point to their repositories, DiveSSI and the smart-home system to their demo videos; the rest point to the GitHub profile.
+- **Projects**: the order of the cards in the Projects section is the display order; `PROJ_CAP` in the script sets how many show before "Show all". Glass facade, Baltic-ECA-Net, stereo depth, drone detection and the language-learning assistant link to their repositories; DiveSSI and the smart-home system link to demo videos; HushNet and LiDAR SLAM have no link yet.
 - **Colors & fonts**: the CSS variables in `:root`, `[data-theme="dark"]` and `[data-theme="light"]`.
 
 ## Languages
