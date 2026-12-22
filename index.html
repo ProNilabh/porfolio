@@ -789,11 +789,38 @@
         .pwrap { width:100%; }
         .pframe { width:100%; border:0; border-radius:24px; box-shadow:none; touch-action:pan-y; }
         .pframe::before { display:none; }
-        #edgeView { position:absolute; inset:0; width:100%; height:100%; z-index:2; }
-        .pmeta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 18px; margin-top:14px; font-size:.92rem; font-weight:600; }
+        .pmeta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 18px; margin-top:28px; font-size:.92rem; font-weight:600; }
         .pmeta b { font-weight:600; }
-        .pcap { font-size:.82rem; color:var(--muted); margin-top:4px; }
         .scroll-hint { display:none; }
+
+        /* ═══════════ FLYING DRONE + CLIMBING ROBOT ═══════════ */
+        .pwrap::after { content:''; position:absolute; inset:-12px; border:3px solid var(--accent); border-radius:34px; pointer-events:none;
+            -webkit-mask:linear-gradient(#000 0 0) 0 0/52px 52px,linear-gradient(#000 0 0) 100% 0/52px 52px,linear-gradient(#000 0 0) 0 100%/52px 52px,linear-gradient(#000 0 0) 100% 100%/52px 52px; -webkit-mask-repeat:no-repeat;
+            mask:linear-gradient(#000 0 0) 0 0/52px 52px,linear-gradient(#000 0 0) 100% 0/52px 52px,linear-gradient(#000 0 0) 0 100%/52px 52px,linear-gradient(#000 0 0) 100% 100%/52px 52px; mask-repeat:no-repeat;
+            animation:lockOn .7s cubic-bezier(.2,.9,.25,1) 1.5s both; }
+        @keyframes lockOn { from { inset:-23px; opacity:0; } to { inset:-12px; opacity:1; } }
+        .crew { position:fixed; left:0; top:0; pointer-events:none; }
+        .crew[hidden] { display:none; }
+        #drone { z-index:1250; width:120px; height:70px; margin:-35px 0 0 -60px; will-change:transform; }
+        #drone svg { width:100%; height:100%; overflow:visible; display:block; animation:hover 2.6s ease-in-out infinite; }
+        #drone.ready { pointer-events:auto; cursor:pointer; }
+        @keyframes hover { 0%,100% { transform:translateY(-3px); } 50% { transform:translateY(4px); } }
+        #drone .rt { transform-box:fill-box; transform-origin:center; animation:rotor .13s linear infinite alternate; }
+        #drone .rt.b { animation-delay:-.07s; }
+        @keyframes rotor { from { transform:scaleX(1); } to { transform:scaleX(.3); } }
+        #drone .led { animation:led 1.4s steps(1) infinite; }
+        @keyframes led { 0%,70% { opacity:1; } 71%,100% { opacity:.15; } }
+        #robot { z-index:1200; width:44px; height:60px; transform-origin:0 0; will-change:transform; }
+        #robot svg { width:100%; height:100%; overflow:visible; display:block; }
+        #robot .eyes { transition:transform .16s ease-out; }
+        #robot .lid { transform-box:fill-box; transform-origin:center; animation:blinkEye 4.6s infinite; }
+        @keyframes blinkEye { 0%,94%,100% { transform:scaleY(1); } 97% { transform:scaleY(.1); } }
+        #rail { z-index:1190; top:78px; bottom:16px; width:3px; border-radius:3px; background:rgba(137,148,112,.5); }
+        #rail i { position:absolute; left:-4px; width:11px; height:2px; border-radius:2px; background:rgba(137,148,112,.85); }
+        #rail b { position:absolute; left:0; top:0; width:100%; height:0; border-radius:3px; background:#D2F53C; }
+        .railed .progress { display:none; }
+        @media (max-width:768px) { .pwrap::after { inset:-9px; border-radius:33px; animation-name:lockOnS; } }
+        @keyframes lockOnS { from { inset:-19px; opacity:0; } to { inset:-9px; opacity:1; } }
 
         /* lime band */
         .marquee { background:var(--fill); border:0; padding:16px 0; -webkit-mask-image:none; mask-image:none; }
@@ -954,7 +981,7 @@
         @media print {
             html[data-theme],html[data-theme] .invert,html .proj-card.feat { --bg:#fff; --bg-2:#fff; --card:#fff; --card-2:#fff; --text:#111; --text-2:#333; --muted:#555; --accent:#111; --violet:#777; --violet-2:#333;
                 --line:#ddd; --line-2:#bbb; --shadow:none; --shadow-a:none; --shadow-v:none; }
-            #terrain,#edgeView,.pcap,#progress,.nav,.mmenu,#btt,.marquee,
+            #terrain,.crew,#progress,.nav,.mmenu,#btt,.marquee,
             #lab,.xt-shell,.contact-actions,.cform,.skip,.scroll-hint,.filterbar,.proj-morewrap,#cmdk,.cmdk-btn,.pub-bib,.copy-btn,#boot,.toast,.hero-cta,.chip-live,.caret { display:none !important; }
             .grad { background:none; color:#111; -webkit-text-fill-color:#111; animation:none; }
             .reveal,.hero-inner { opacity:1 !important; transform:none !important; filter:none !important; }
@@ -970,6 +997,7 @@
             .hero { min-height:auto; padding-top:0; }
             .invert { margin:0; border-radius:0; }
             .proj-card.feat { background:none; border-color:#bbb; }
+            .pwrap::after { display:none; }
             .hero-name { font-size:44pt; } .title { font-size:22pt; font-stretch:125% !important; }
             .portrait { max-width:180px; }
             .proj-grid { display:block; } .proj-card { margin-bottom:10px; }
@@ -1119,11 +1147,9 @@
                 <div class="pframe">
                     <img src="Nilabh_Pandey_Image.jpg" alt="Nilabh Pandey smiling outdoors, wearing a navy blazer over a light blue shirt" data-i18n-alt="alt_photo" fetchpriority="high" decoding="async"
                          onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 350 400%22%3E%3Crect width=%22350%22 height=%22400%22 fill=%22%23272D1F%22/%3E%3Cpath d=%22M28 46V28h18M322 354v18h-18%22 stroke=%22%23D2F53C%22 stroke-width=%225%22 fill=%22none%22/%3E%3Ctext x=%22175%22 y=%22218%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2286%22 font-weight=%22700%22 fill=%22%23A3AA90%22%3ENP%3C/text%3E%3C/svg%3E'">
-                    <canvas id="edgeView" aria-hidden="true"></canvas>
+                </div>
                 </div>
                 <div class="pmeta"><b data-i18n="badge_loc">Aveiro, Portugal</b><span>GPA 5.6/6</span></div>
-                <p class="pcap" id="pcap" data-i18n="pv_cap" hidden>Sobel edge map of this photo, computed in your browser</p>
-                </div>
             </div>
         </div>
         <a class="scroll-hint" href="#about"><span data-i18n="hero_scroll">scroll</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
@@ -1449,6 +1475,36 @@
         </div>
     </footer>
 
+    <!-- Flying drone and climbing robot (decoration; see FLYING DRONE + CLIMBING ROBOT in the script) -->
+    <div class="crew" id="rail" aria-hidden="true" hidden><b></b></div>
+    <div class="crew" id="robot" aria-hidden="true" hidden>
+        <svg viewBox="0 0 44 60">
+            <g class="wh"><circle cx="5" cy="41" r="6" fill="#4A5438" stroke="#1A1E15" stroke-width="1.6"/><path d="M5 36.500v9M.5 41h9" stroke="#C3CDA9" stroke-width="1.7"/></g>
+            <g class="wh"><circle cx="39" cy="41" r="6" fill="#4A5438" stroke="#1A1E15" stroke-width="1.6"/><path d="M39 36.500v9M34.5 41h9" stroke="#C3CDA9" stroke-width="1.7"/></g>
+            <path d="M22 8V3" stroke="#1A1E15" stroke-width="2"/><circle cx="22" cy="2.5" r="2.8" fill="#F3F4E9" stroke="#1A1E15" stroke-width="1.4"/>
+            <rect x="9" y="30" width="26" height="20" rx="6" fill="#F3F4E9" stroke="#1A1E15" stroke-width="1.6"/>
+            <rect x="15" y="36" width="14" height="4" rx="2" fill="#1A1E15"/><circle cx="18" cy="38" r="1.2" fill="#D2F53C"/><circle cx="22" cy="38" r="1.2" fill="#D2F53C"/>
+            <rect x="12" y="49" width="8" height="8" rx="3" fill="#4A5438" stroke="#1A1E15" stroke-width="1.6"/><rect x="24" y="49" width="8" height="8" rx="3" fill="#4A5438" stroke="#1A1E15" stroke-width="1.6"/>
+            <rect x="5" y="7" width="34" height="24" rx="9" fill="#D2F53C" stroke="#1A1E15" stroke-width="1.8"/>
+            <rect x="9.5" y="11.5" width="25" height="15" rx="6" fill="#1A1E15"/>
+            <g class="eyes"><g class="lid"><circle cx="17.5" cy="19" r="2.9" fill="#D2F53C"/><circle cx="26.5" cy="19" r="2.9" fill="#D2F53C"/></g></g>
+        </svg>
+    </div>
+    <div class="crew" id="drone" aria-hidden="true" hidden>
+        <svg viewBox="0 0 120 70">
+            <ellipse class="rt b" cx="37" cy="15" rx="15" ry="2" fill="#A9B58C" opacity=".55"/><ellipse class="rt" cx="83" cy="15" rx="15" ry="2" fill="#A9B58C" opacity=".55"/>
+            <path d="M37 16v8l12 6M83 16v8l-12 6" stroke="#5E6A48" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M46 33 20 25M74 33l26-8" stroke="#7D8868" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="15" y="15" width="10" height="13" rx="3" fill="#F3F4E9" stroke="#1A1E15" stroke-width="1.6"/><rect x="95" y="15" width="10" height="13" rx="3" fill="#F3F4E9" stroke="#1A1E15" stroke-width="1.6"/>
+            <ellipse class="rt" cx="20" cy="12" rx="22" ry="2.8" fill="#C3CDA9" stroke="#5E6A48" stroke-width=".8"/><ellipse class="rt b" cx="100" cy="12" rx="22" ry="2.8" fill="#C3CDA9" stroke="#5E6A48" stroke-width=".8"/>
+            <path d="M47 43 41 58M73 43l6 15M36 58.500h11M73 58.500h11" stroke="#7D8868" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M42 33c0-7 7-12 18-12s18 5 18 12-6 13-18 13-18-6-18-13z" fill="#F3F4E9" stroke="#1A1E15" stroke-width="1.8"/>
+            <path d="M46.5 27.500C50 24 54 22.4 60 22.400s10 1.6 13.5 5.100z" fill="#D2F53C" stroke="#1A1E15" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="60" cy="42" r="8" fill="#1A1E15"/><circle cx="60" cy="42" r="4.6" fill="#D2F53C"/><circle cx="58.3" cy="40.3" r="1.4" fill="#fff"/>
+            <circle class="led" cx="20" cy="31.5" r="2" fill="#FF8A5C"/><circle class="led" cx="100" cy="31.5" r="2" fill="#D2F53C"/>
+        </svg>
+    </div>
+
     <button class="btt" id="btt" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1542,7 +1598,6 @@
         x_remote: "Remote", x_sup: "Supervisor:", exp1_o1: "First-author paper at IEEE I2CACIS 2025: drone-based glass facade inspection, 70% mAP@0.5 with YOLOv12", exp1_o2: "First-author LiDAR SLAM + RRT system, published in the Defence S&T Technical Bulletin (2026)", exp1_o3: "Drone image-stitching pipeline with metadata embedding", exp1_o4: "Co-author of two IEEE ICOM 2026 papers", edu0_diss: "Dissertation: HushNet — semantic TinyML acoustic sensing over LoRa (with Instituto de Telecomunicações), Oct 2026 – Jun 2027", edu0_sup: "Supervisors: Dr. Arnaldo Oliveira, Dr. Fábio Coutinho; co-supervisor Dr. Christian Schucan (HSLU)", p9_name: "HushNet: Semantic TinyML Acoustic Sensing over LoRa", p9_desc: "On-device acoustic event classification on ESP32-S3 (Heltec V4): audio → time-frequency spectrograms → compact classifier → short semantic alerts over LoRa for unattended, multi-month environmental monitoring.",
         p10_name: "Drone-Based Glass Facade Defect Inspection", p10_desc: "Drone imaging + YOLOv12, 70% mAP@0.5 under glare and reflections; first-author paper at IEEE I2CACIS 2025.", p11_name: "Real-Time LiDAR SLAM & RRT Path Planning", p11_desc: "Hector SLAM in ROS on a low-cost mobile robot with RRT planning; first-author paper in the Defence S&T Technical Bulletin (2026).", p12_name: "UAV Stereo-Camera Depth Estimation", p12_desc: "Calibration, disparity and depth recovery for UAVs. Built at NESAC.", cv_dl: "Download CV", 
         hl_edge: "Edge AI / TinyML", hl_edge_d: "ESP32-S3, int8 models, LoRa", ri4_t: "Robust multi-sensory perception", ri4_d: "Combining cameras, LiDAR and sound so that robots and UAVs keep perceiving reliably when one sensor struggles.", ects: "(54 ECTS recognised)", label_ts: "Beyond Research", title_ts: "Teaching & Service", ts_teach: "Teaching", ts_serv: "Service", present: "present", ts1_r: "Mathematics Tutor (part-time)", ts1_d: "Taught mathematics to Grade 9 and 10 students in English, in person and online.", ts2_r: "Volunteer Educator", ts2_d: "On-site teaching for children from underserved communities.", ts3_r: "Treasurer", ts3_d: "Budgeting, invoicing, reimbursements and ESNcard sales.", ts4_r: "Member, International Audit Team", ts5_d: "Branch budget and funding for technical workshops and events.", p9_m1: "int8 inference on the ESP32-S3, first prototype", p9_v2: "6 bytes", p9_m2: "per LoRa alert", p13_name: "Event-Aware Retail Demand Forecasting", p13_desc: "Benchmark of 32 forecasting models that tests how much event signals add to retail demand forecasts. Research collaboration with BigBasket.", ms_prep: "Manuscript in preparation", p14_name: "Drone Image Stitching with Metadata Embedding", p14_desc: "Batch ORB/SIFT + RANSAC pipeline that turns 21 drone images into a panorama in about 45 s. Built at UTP, Jun – Dec 2025, funded by STIRF.", earlier_t: "Earlier projects", cert_also: "Also completed: Google Cybersecurity Certification (Google) and AI on Microsoft Azure (Microsoft).", news_t: "Latest", n1_w: "Dec 2026", n1_d: "HushNet: four sound models measured on the ESP32-S3 board, code on GitHub.", n2_w: "Dec 2026", n2_d: "Joined the ESN International Audit Team for 2026/27.", n3_w: "Nov 2026", n3_d: "Forecasting research with BigBasket completed, manuscript in preparation.", n4_w: "2026", n4_d: "Best Paper Award at IEEE ICOM 2026, Robotics and Automation Track.",
-        pv_cap: "Sobel edge map of this photo, computed in your browser",
         copied: "Copied!", copy_email: "Copy email", xt_loaded: "modules loaded",
         logo_name: "nilabhpandey", name_full: "Nilabh Pandey", alt_photo: "Nilabh Pandey smiling outdoors, wearing a navy blazer over a light blue shirt", footer_note: "Crafted with purpose.", btt: "Back to top"
     },
@@ -1604,7 +1659,6 @@
         exp0_desc: "32 Prognosemodelle im Benchmark verglichen; im kontrollierten Vergleich gezeigt, dass Ereignissignale den LightGBM-Fehler um 3,1 % senken.", x_remote: "Remote", x_sup: "Betreuer:", exp1_o1: "Erstautor-Paper auf der IEEE I2CACIS 2025: drohnengestützte Glasfassaden-Inspektion, 70 % mAP@0.5 mit YOLOv12", exp1_o2: "LiDAR-SLAM- und RRT-System als Erstautor, veröffentlicht im Defence S&T Technical Bulletin (2026)", exp1_o3: "Pipeline für Drohnenbild-Stitching mit Metadaten-Einbettung", exp1_o4: "Mitautor von zwei IEEE-ICOM-2026-Papern", edu0_diss: "Masterarbeit: HushNet — semantische akustische TinyML-Sensorik über LoRa (mit dem Instituto de Telecomunicações), Okt. 2026 – Juni 2027", edu0_sup: "Betreuer: Dr. Arnaldo Oliveira, Dr. Fábio Coutinho; Co-Betreuer Dr. Christian Schucan (HSLU)", p9_name: "HushNet: Semantische akustische TinyML-Sensorik über LoRa", p9_desc: "Klassifikation akustischer Ereignisse direkt auf dem ESP32-S3 (Heltec V4): Audio → Zeit-Frequenz-Spektrogramme → kompakter Klassifikator → kurze semantische Meldungen über LoRa für unbeaufsichtigtes, mehrmonatiges Umweltmonitoring.",
         p10_name: "Drohnengestützte Defektinspektion von Glasfassaden", p10_desc: "Drohnenbildgebung + YOLOv12, 70 % mAP@0.5 trotz Blendung und Spiegelungen; Erstautor-Paper auf der IEEE I2CACIS 2025.", p11_name: "Echtzeit-LiDAR-SLAM & RRT-Pfadplanung", p11_desc: "Hector SLAM in ROS auf einem kostengünstigen mobilen Roboter mit RRT-Planung; Erstautor-Paper im Defence S&T Technical Bulletin (2026).", p12_name: "Stereo-Kamera-Tiefenschätzung für UAVs", p12_desc: "Kalibrierung, Disparität und Tiefenrekonstruktion für UAVs. Entstanden am NESAC.", cv_dl: "CV herunterladen", 
         hl_edge: "Edge AI / TinyML", hl_edge_d: "ESP32-S3, int8-Modelle, LoRa", ri4_t: "Robuste multisensorische Wahrnehmung", ri4_d: "Kameras, LiDAR und Ton kombinieren, damit Roboter und UAVs auch dann zuverlässig wahrnehmen, wenn ein Sensor an Grenzen stösst.", ects: "(54 ECTS angerechnet)", label_ts: "Neben der Forschung", title_ts: "Lehre & Engagement", ts_teach: "Lehre", ts_serv: "Engagement", present: "heute", ts1_r: "Mathematik-Tutor (Teilzeit)", ts1_d: "Mathematikunterricht auf Englisch für Lernende der 9. und 10. Klasse, vor Ort und online.", ts2_r: "Ehrenamtliche Lehrkraft", ts2_d: "Unterricht vor Ort für Kinder aus benachteiligten Verhältnissen.", ts3_r: "Kassier", ts3_d: "Budgetierung, Rechnungsstellung, Rückerstattungen und ESNcard-Verkauf.", ts4_r: "Mitglied, International Audit Team", ts5_d: "Budget der Branch und Finanzierung von technischen Workshops und Veranstaltungen.", p9_m1: "int8-Inferenz auf dem ESP32-S3, erster Prototyp", p9_v2: "6 Bytes", p9_m2: "pro LoRa-Meldung", p13_name: "Ereignisbasierte Nachfrageprognose im Detailhandel", p13_desc: "Benchmark von 32 Prognosemodellen, der prüft, wie viel Ereignissignale zur Nachfrageprognose im Detailhandel beitragen. Forschungskooperation mit BigBasket.", ms_prep: "Manuskript in Vorbereitung", p14_name: "Drohnenbild-Stitching mit Metadaten-Einbettung", p14_desc: "Batch-Pipeline mit ORB/SIFT + RANSAC, die 21 Drohnenbilder in rund 45 s zu einem Panorama zusammensetzt. Entstanden an der UTP, Juni – Dez. 2025, finanziert durch STIRF.", earlier_t: "Frühere Projekte", cert_also: "Ebenfalls abgeschlossen: Google Cybersecurity Certification (Google) und AI on Microsoft Azure (Microsoft).", news_t: "Aktuelles", n1_w: "Dez. 2026", n1_d: "HushNet: vier Klangmodelle auf dem ESP32-S3-Board gemessen, Code auf GitHub.", n2_w: "Dez. 2026", n2_d: "Neu im ESN International Audit Team 2026/27.", n3_w: "Nov. 2026", n3_d: "Prognoseforschung mit BigBasket abgeschlossen, Manuskript in Vorbereitung.", n4_w: "2026", n4_d: "Best Paper Award an der IEEE ICOM 2026, Robotics and Automation Track.",
-        pv_cap: "Sobel-Kantenbild dieses Fotos, im Browser berechnet",
         copied: "Kopiert!", copy_email: "E-Mail kopieren", xt_loaded: "Module geladen",
         logo_name: "nilabhpandey", name_full: "Nilabh Pandey", alt_photo: "Nilabh Pandey lächelt im Freien, in marineblauem Blazer und hellblauem Hemd", footer_note: "Mit Sorgfalt gebaut.", btt: "Nach oben"
     },
@@ -1667,7 +1721,6 @@
         p9_name: "HushNet : détection acoustique sémantique TinyML via LoRa", p9_desc: "Classification d'événements acoustiques embarquée sur ESP32-S3 (Heltec V4) : audio → spectrogrammes temps-fréquence → classifieur compact → courtes alertes sémantiques via LoRa pour une surveillance environnementale autonome sur plusieurs mois.", p10_name: "Inspection par drone des défauts de façades vitrées", p10_desc: "Imagerie par drone + YOLOv12, 70 % de mAP@0.5 malgré éblouissement et reflets ; article en premier auteur à l'IEEE I2CACIS 2025.", p11_name: "SLAM LiDAR en temps réel et planification de trajectoire RRT", p11_desc: "Hector SLAM sous ROS sur un robot mobile à bas coût avec planification RRT ; article en premier auteur dans le Defence S&T Technical Bulletin (2026).", p12_name: "Estimation de profondeur par caméra stéréo pour UAV", p12_desc: "Calibration, disparité et reconstruction de profondeur pour UAV. Réalisé au NESAC.",
         cv_dl: "Télécharger le CV", 
         hl_edge: "IA embarquée / TinyML", hl_edge_d: "ESP32-S3, modèles int8, LoRa", ri4_t: "Perception multisensorielle robuste", ri4_d: "Combiner caméras, LiDAR et son pour que robots et UAV gardent une perception fiable quand un capteur est en difficulté.", ects: "(54 ECTS reconnus)", label_ts: "Au-delà de la recherche", title_ts: "Enseignement et engagement", ts_teach: "Enseignement", ts_serv: "Engagement", present: "aujourd'hui", ts1_r: "Tuteur de mathématiques (temps partiel)", ts1_d: "Cours de mathématiques en anglais pour des élèves de 9e et 10e année, en présentiel et en ligne.", ts2_r: "Enseignant bénévole", ts2_d: "Cours sur place pour des enfants issus de milieux défavorisés.", ts3_r: "Trésorier", ts3_d: "Budget, facturation, remboursements et vente des cartes ESNcard.", ts4_r: "Membre de l'International Audit Team", ts5_d: "Budget de la branche et financement d'ateliers et d'événements techniques.", p9_m1: "d'inférence int8 sur l'ESP32-S3, premier prototype", p9_v2: "6 octets", p9_m2: "par alerte LoRa", p13_name: "Prévision de la demande tenant compte des événements", p13_desc: "Comparaison de 32 modèles de prévision pour mesurer l'apport des signaux d'événements à la prévision de la demande dans le commerce de détail. Collaboration de recherche avec BigBasket.", ms_prep: "Manuscrit en préparation", p14_name: "Assemblage d'images de drone avec intégration de métadonnées", p14_desc: "Pipeline par lots ORB/SIFT + RANSAC qui assemble 21 images de drone en un panorama en 45 s environ. Réalisé à l'UTP, juin – déc. 2025, financé par STIRF.", earlier_t: "Projets antérieurs", cert_also: "Également obtenues : Google Cybersecurity Certification (Google) et AI on Microsoft Azure (Microsoft).", news_t: "Actualités", n1_w: "Déc. 2026", n1_d: "HushNet : quatre modèles sonores mesurés sur la carte ESP32-S3, code sur GitHub.", n2_w: "Déc. 2026", n2_d: "Entrée dans l'International Audit Team d'ESN pour 2026/27.", n3_w: "Nov. 2026", n3_d: "Recherche en prévision avec BigBasket terminée, manuscrit en préparation.", n4_w: "2026", n4_d: "Prix du meilleur article à l'IEEE ICOM 2026, Robotics and Automation Track.",
-        pv_cap: "Contours Sobel de cette photo, calculés dans votre navigateur",
         copied: "Copié !", copy_email: "Copier l’e-mail", xt_loaded: "modules chargés",
         logo_name: "nilabhpandey", name_full: "Nilabh Pandey", alt_photo: "Nilabh Pandey souriant en extérieur, en blazer bleu marine et chemise bleu clair", footer_note: "Conçu avec passion.", btt: "Retour en haut"
     },
@@ -1729,7 +1782,6 @@
         exp0_desc: "Benchmark de 32 modelos de previsão; demonstrei, em comparação controlada, que sinais de eventos reduzem o erro do LightGBM em 3,1%.", x_remote: "Remoto", x_sup: "Orientador:", exp1_o1: "Artigo como primeiro autor no IEEE I2CACIS 2025: inspeção de fachadas de vidro com drone, 70% de mAP@0.5 com YOLOv12", exp1_o2: "Sistema LiDAR SLAM + RRT como primeiro autor, publicado no Defence S&T Technical Bulletin (2026)", exp1_o3: "Pipeline de costura de imagens de drone com incorporação de metadados", exp1_o4: "Coautor de dois artigos no IEEE ICOM 2026", edu0_diss: "Dissertação: HushNet — sensoriamento acústico semântico com TinyML sobre LoRa (com o Instituto de Telecomunicações), out. 2026 – jun. 2027", edu0_sup: "Orientadores: Dr. Arnaldo Oliveira, Dr. Fábio Coutinho; coorientador Dr. Christian Schucan (HSLU)", p9_name: "HushNet: sensoriamento acústico semântico com TinyML sobre LoRa",
         p9_desc: "Classificação de eventos acústicos no próprio dispositivo ESP32-S3 (Heltec V4): áudio → espectrogramas tempo-frequência → classificador compacto → alertas semânticos curtos via LoRa para monitoramento ambiental autônomo por vários meses.", p10_name: "Inspeção de defeitos em fachadas de vidro com drone", p10_desc: "Imagens por drone + YOLOv12, 70% de mAP@0.5 sob ofuscamento e reflexos; artigo como primeiro autor no IEEE I2CACIS 2025.", p11_name: "SLAM com LiDAR em tempo real e planejamento de trajetória RRT", p11_desc: "Hector SLAM em ROS em um robô móvel de baixo custo com planejamento RRT; artigo como primeiro autor no Defence S&T Technical Bulletin (2026).", p12_name: "Estimativa de profundidade com câmera estéreo para UAVs", p12_desc: "Calibração, disparidade e recuperação de profundidade para UAVs. Desenvolvido no NESAC.", cv_dl: "Baixar CV", 
         hl_edge: "IA de borda / TinyML", hl_edge_d: "ESP32-S3, modelos int8, LoRa", ri4_t: "Percepção multissensorial robusta", ri4_d: "Combinar câmeras, LiDAR e som para que robôs e UAVs mantenham uma percepção confiável quando um sensor falha.", ects: "(54 ECTS reconhecidos)", label_ts: "Além da pesquisa", title_ts: "Ensino e serviço", ts_teach: "Ensino", ts_serv: "Serviço", present: "presente", ts1_r: "Tutor de matemática (meio período)", ts1_d: "Aulas de matemática em inglês para alunos do 9.º e 10.º ano, presenciais e online.", ts2_r: "Educador voluntário", ts2_d: "Aulas presenciais para crianças de comunidades carentes.", ts3_r: "Tesoureiro", ts3_d: "Orçamento, faturação, reembolsos e venda de ESNcards.", ts4_r: "Membro da International Audit Team", ts5_d: "Orçamento do branch e financiamento de workshops e eventos técnicos.", p9_m1: "de inferência int8 no ESP32-S3, primeiro protótipo", p9_v2: "6 bytes", p9_m2: "por alerta LoRa", p13_name: "Previsão de demanda no varejo com sinais de eventos", p13_desc: "Benchmark de 32 modelos de previsão que mede quanto os sinais de eventos acrescentam à previsão de demanda no varejo. Colaboração de pesquisa com a BigBasket.", ms_prep: "Manuscrito em preparação", p14_name: "Costura de imagens de drone com metadados incorporados", p14_desc: "Pipeline em lotes com ORB/SIFT + RANSAC que une 21 imagens de drone em um panorama em cerca de 45 s. Feito na UTP, jun. – dez. 2025, com financiamento STIRF.", earlier_t: "Projetos anteriores", cert_also: "Também concluídas: Google Cybersecurity Certification (Google) e AI on Microsoft Azure (Microsoft).", news_t: "Novidades", n1_w: "Dez. 2026", n1_d: "HushNet: quatro modelos de som medidos na placa ESP32-S3, código no GitHub.", n2_w: "Dez. 2026", n2_d: "Entrada na International Audit Team da ESN para 2026/27.", n3_w: "Nov. 2026", n3_d: "Pesquisa de previsão com a BigBasket concluída, manuscrito em preparação.", n4_w: "2026", n4_d: "Prêmio de melhor artigo no IEEE ICOM 2026, Robotics and Automation Track.",
-        pv_cap: "Mapa de bordas Sobel desta foto, calculado no seu navegador",
         copied: "Copiado!", copy_email: "Copiar e-mail", xt_loaded: "módulos carregados",
         logo_name: "nilabhpandey", name_full: "Nilabh Pandey", alt_photo: "Nilabh Pandey sorrindo ao ar livre, de blazer azul-marinho e camisa azul-clara", footer_note: "Criado com propósito.", btt: "Voltar ao topo"
     },
@@ -1791,7 +1843,6 @@
         exp0_desc: "Evaluación comparativa de 32 modelos de previsión; demostré, mediante una comparación controlada, que las señales de eventos reducen el error de LightGBM en un 3,1 %.", x_remote: "Remoto", x_sup: "Supervisor:", exp1_o1: "Artículo como primer autor en el IEEE I2CACIS 2025: inspección de fachadas de vidrio con drones, 70 % de mAP@0.5 con YOLOv12", exp1_o2: "Sistema LiDAR SLAM + RRT como primer autor, publicado en el Defence S&T Technical Bulletin (2026)", exp1_o3: "Pipeline de unión de imágenes de dron con incrustación de metadatos", exp1_o4: "Coautor de dos artículos en el IEEE ICOM 2026", edu0_diss: "Tesis de máster: HushNet — sensado acústico semántico con TinyML sobre LoRa (con el Instituto de Telecomunicações), oct. 2026 – jun. 2027", edu0_sup: "Supervisores: Dr. Arnaldo Oliveira, Dr. Fábio Coutinho; cosupervisor Dr. Christian Schucan (HSLU)", p9_name: "HushNet: sensado acústico semántico con TinyML sobre LoRa",
         p9_desc: "Clasificación de eventos acústicos en el propio dispositivo ESP32-S3 (Heltec V4): audio → espectrogramas tiempo-frecuencia → clasificador compacto → alertas semánticas breves por LoRa para monitoreo ambiental desatendido durante varios meses.", p10_name: "Inspección de defectos en fachadas de vidrio con drones", p10_desc: "Imágenes con drones + YOLOv12, 70 % de mAP@0.5 con deslumbramiento y reflejos; artículo como primer autor en el IEEE I2CACIS 2025.", p11_name: "SLAM con LiDAR en tiempo real y planificación de rutas RRT", p11_desc: "Hector SLAM en ROS sobre un robot móvil de bajo coste con planificación RRT; artículo como primer autor en el Defence S&T Technical Bulletin (2026).", p12_name: "Estimación de profundidad con cámara estéreo para UAV", p12_desc: "Calibración, disparidad y recuperación de profundidad para UAV. Desarrollado en el NESAC.", cv_dl: "Descargar CV", 
         hl_edge: "IA de borde / TinyML", hl_edge_d: "ESP32-S3, modelos int8, LoRa", ri4_t: "Percepción multisensorial robusta", ri4_d: "Combinar cámaras, LiDAR y sonido para que robots y UAV mantengan una percepción fiable cuando un sensor falla.", ects: "(54 ECTS reconocidos)", label_ts: "Más allá de la investigación", title_ts: "Docencia y servicio", ts_teach: "Docencia", ts_serv: "Servicio", present: "actualidad", ts1_r: "Tutor de matemáticas (tiempo parcial)", ts1_d: "Clases de matemáticas en inglés para estudiantes de 9.º y 10.º grado, presenciales y en línea.", ts2_r: "Educador voluntario", ts2_d: "Clases presenciales para niños de comunidades desfavorecidas.", ts3_r: "Tesorero", ts3_d: "Presupuesto, facturación, reembolsos y venta de ESNcards.", ts4_r: "Miembro del International Audit Team", ts5_d: "Presupuesto de la rama y financiación de talleres y eventos técnicos.", p9_m1: "de inferencia int8 en el ESP32-S3, primer prototipo", p9_v2: "6 bytes", p9_m2: "por alerta LoRa", p13_name: "Previsión de la demanda minorista con señales de eventos", p13_desc: "Comparativa de 32 modelos de previsión que mide cuánto aportan las señales de eventos a la previsión de la demanda minorista. Colaboración de investigación con BigBasket.", ms_prep: "Manuscrito en preparación", p14_name: "Unión de imágenes de dron con metadatos incrustados", p14_desc: "Pipeline por lotes con ORB/SIFT + RANSAC que une 21 imágenes de dron en un panorama en unos 45 s. Hecho en la UTP, jun. – dic. 2025, con financiación STIRF.", earlier_t: "Proyectos anteriores", cert_also: "También completadas: Google Cybersecurity Certification (Google) y AI on Microsoft Azure (Microsoft).", news_t: "Novedades", n1_w: "Dic. 2026", n1_d: "HushNet: cuatro modelos de sonido medidos en la placa ESP32-S3, código en GitHub.", n2_w: "Dic. 2026", n2_d: "Incorporación al International Audit Team de ESN para 2026/27.", n3_w: "Nov. 2026", n3_d: "Investigación de previsión con BigBasket finalizada, manuscrito en preparación.", n4_w: "2026", n4_d: "Premio al mejor artículo en IEEE ICOM 2026, Robotics and Automation Track.",
-        pv_cap: "Mapa de bordes Sobel de esta foto, calculado en tu navegador",
         copied: "¡Copiado!", copy_email: "Copiar correo", xt_loaded: "módulos cargados",
         logo_name: "nilabhpandey", name_full: "Nilabh Pandey", alt_photo: "Nilabh Pandey sonriendo al aire libre, con blazer azul marino y camisa celeste", footer_note: "Creado con propósito.", btt: "Volver arriba"
     },
@@ -1853,7 +1904,6 @@
         x_remote: "रिमोट", x_sup: "पर्यवेक्षक:", exp1_o1: "IEEE I2CACIS 2025 में प्रथम-लेखक पेपर: ड्रोन-आधारित ग्लास फ़ेसाड निरीक्षण, YOLOv12 के साथ 70% mAP@0.5", exp1_o2: "प्रथम-लेखक LiDAR SLAM + RRT प्रणाली, Defence S&T Technical Bulletin (2026) में प्रकाशित", exp1_o3: "मेटाडेटा एम्बेडिंग के साथ ड्रोन इमेज-स्टिचिंग पाइपलाइन", exp1_o4: "IEEE ICOM 2026 के दो पेपरों में सह-लेखक", edu0_diss: "शोध-प्रबंध: HushNet — LoRa पर सिमैंटिक TinyML अकूस्टिक सेंसिंग (Instituto de Telecomunicações के साथ), अक्टू. 2026 – जून 2027", edu0_sup: "पर्यवेक्षक: Dr. Arnaldo Oliveira, Dr. Fábio Coutinho; सह-पर्यवेक्षक Dr. Christian Schucan (HSLU)", p9_name: "HushNet: LoRa पर सिमैंटिक TinyML अकूस्टिक सेंसिंग", p9_desc: "ESP32-S3 (Heltec V4) पर ऑन-डिवाइस अकूस्टिक इवेंट वर्गीकरण: ऑडियो → टाइम-फ़्रीक्वेंसी स्पेक्ट्रोग्राम → कॉम्पैक्ट क्लासिफ़ायर → LoRa पर छोटे सिमैंटिक अलर्ट, बिना निगरानी के कई महीनों की पर्यावरण मॉनिटरिंग के लिए।",
         p10_name: "ड्रोन-आधारित ग्लास फ़ेसाड दोष निरीक्षण", p10_desc: "ड्रोन इमेजिंग + YOLOv12, चकाचौंध और प्रतिबिंबों के बीच 70% mAP@0.5; IEEE I2CACIS 2025 में प्रथम-लेखक पेपर।", p11_name: "रियल-टाइम LiDAR SLAM और RRT पथ नियोजन", p11_desc: "कम लागत वाले मोबाइल रोबोट पर ROS में Hector SLAM और RRT प्लानिंग; Defence S&T Technical Bulletin (2026) में प्रथम-लेखक पेपर।", p12_name: "UAV के लिए स्टीरियो-कैमरा डेप्थ एस्टिमेशन", p12_desc: "UAV के लिए कैलिब्रेशन, डिस्पैरिटी और डेप्थ रिकवरी। NESAC में निर्मित।", cv_dl: "CV डाउनलोड करें", 
         hl_edge: "एज AI / TinyML", hl_edge_d: "ESP32-S3, int8 मॉडल, LoRa", ri4_t: "मज़बूत बहु-संवेदी अनुभूति", ri4_d: "कैमरा, LiDAR और ध्वनि को जोड़ना, ताकि किसी एक सेंसर के कमज़ोर पड़ने पर भी रोबोट और UAV भरोसेमंद ढंग से परिवेश को समझते रहें।", ects: "(54 ECTS मान्य)", label_ts: "शोध से परे", title_ts: "शिक्षण और सेवा", ts_teach: "शिक्षण", ts_serv: "सेवा", present: "वर्तमान", ts1_r: "गणित ट्यूटर (अंशकालिक)", ts1_d: "कक्षा 9 और 10 के छात्रों को अंग्रेज़ी में गणित पढ़ाया, आमने-सामने और ऑनलाइन।", ts2_r: "स्वयंसेवी शिक्षक", ts2_d: "वंचित समुदायों के बच्चों को उनके बीच जाकर पढ़ाया।", ts3_r: "कोषाध्यक्ष", ts3_d: "बजट, इनवॉइस, प्रतिपूर्ति और ESNcard बिक्री।", ts4_r: "सदस्य, International Audit Team", ts5_d: "शाखा का बजट और तकनीकी कार्यशालाओं व आयोजनों के लिए धन।", p9_m1: "ESP32-S3 पर int8 इन्फ़रेंस, पहला प्रोटोटाइप", p9_v2: "6 बाइट", p9_m2: "प्रति LoRa अलर्ट", p13_name: "इवेंट-आधारित रिटेल मांग पूर्वानुमान", p13_desc: "32 पूर्वानुमान मॉडलों का बेंचमार्क, जो जाँचता है कि इवेंट सिग्नल रिटेल मांग के पूर्वानुमान में कितना जोड़ते हैं। BigBasket के साथ शोध सहयोग।", ms_prep: "पांडुलिपि तैयार हो रही है", p14_name: "मेटाडेटा एम्बेडिंग के साथ ड्रोन इमेज स्टिचिंग", p14_desc: "ORB/SIFT + RANSAC की बैच पाइपलाइन, जो 21 ड्रोन तस्वीरों को लगभग 45 सेकंड में पैनोरमा में जोड़ती है। UTP में निर्मित, जून – दिस. 2025, STIRF द्वारा वित्तपोषित।", earlier_t: "पुराने प्रोजेक्ट", cert_also: "ये भी पूरे किए: Google Cybersecurity Certification (Google) और AI on Microsoft Azure (Microsoft)।", news_t: "ताज़ा", n1_w: "दिस. 2026", n1_d: "HushNet: ESP32-S3 बोर्ड पर चार ध्वनि मॉडल मापे गए, कोड GitHub पर।", n2_w: "दिस. 2026", n2_d: "2026/27 के लिए ESN International Audit Team में शामिल।", n3_w: "नव. 2026", n3_d: "BigBasket के साथ पूर्वानुमान शोध पूरा, पांडुलिपि तैयार हो रही है।", n4_w: "2026", n4_d: "IEEE ICOM 2026, Robotics and Automation Track में सर्वश्रेष्ठ पेपर पुरस्कार।",
-        pv_cap: "इस तस्वीर का Sobel एज मैप, आपके ब्राउज़र में बना",
         copied: "कॉपी हो गया!", copy_email: "ईमेल कॉपी करें", xt_loaded: "मॉड्यूल लोड हुए",
         logo_name: "नीलाभपांडेय", name_full: "नीलाभ पांडेय", alt_photo: "नीलाभ पांडेय, नेवी ब्लेज़र और हल्की नीली शर्ट में, बाहर मुस्कुराते हुए", footer_note: "सार्थक रूप से निर्मित।", btt: "ऊपर जाएँ"
     }
@@ -2042,99 +2092,6 @@
             raf = requestAnimationFrame(loop);
         }
         return { retheme: function () { pal(); draw(); } };
-    })();
-
-    /* ═══════════════════════════════════════════
-       PORTRAIT: a blob reveals a Sobel edge map of the photo
-    ═══════════════════════════════════════════ */
-    (function () {
-        var frame = document.querySelector('.pframe'), img = frame && frame.querySelector('img'), cv = document.getElementById('edgeView'), cap = document.getElementById('pcap');
-        if (!img || !cv || !cv.getContext) return;
-        var ctx = cv.getContext('2d'), edge = null, W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
-        var p = { x: 0.62, y: 0.36 }, q = { x: 0.62, y: 0.36 }, goal = { x: 0.62, y: 0.36 }, over = false, r = 0, raf = 0, t0 = 0, vis = true;
-        function build() {
-            W = frame.clientWidth; H = frame.clientHeight;
-            if (!W || !H || !img.naturalWidth) return false;
-            var w = Math.round(W * DPR), h = Math.round(H * DPR), i, x, y;
-            cv.width = w; cv.height = h;
-            var o = document.createElement('canvas'); o.width = w; o.height = h;
-            var c = o.getContext('2d', { willReadFrequently: true });
-            var k = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * k;
-            c.filter = 'blur(' + (0.55 * DPR) + 'px)';
-            c.drawImage(img, (w - iw) / 2, 0, iw, img.naturalHeight * k);
-            var d;
-            try { d = c.getImageData(0, 0, w, h); } catch (e) { return false; }
-            var px = d.data, g = new Float32Array(w * h), out = c.createImageData(w, h), u = out.data;
-            for (i = 0; i < g.length; i++) g[i] = 0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2];
-            for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
-                i = y * w + x;
-                var m = 0;
-                if (x && y && x < w - 1 && y < h - 1) {
-                    var gx = g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1] - g[i - w - 1] - 2 * g[i - 1] - g[i + w - 1];
-                    var gy = g[i + w - 1] + 2 * g[i + w] + g[i + w + 1] - g[i - w - 1] - 2 * g[i - w] - g[i - w + 1];
-                    m = Math.min(1, Math.max(0, (Math.sqrt(gx * gx + gy * gy) * DPR - 40) / 230));
-                }
-                var dk = Math.max(0, 1 - g[i] / 150), s = m + (1 - m) * 0.42 * dk * dk;
-                u[i * 4] = 210 + (26 - 210) * s; u[i * 4 + 1] = 245 + (30 - 245) * s; u[i * 4 + 2] = 60 + (21 - 60) * s; u[i * 4 + 3] = 255;
-            }
-            c.filter = 'none';
-            c.putImageData(out, 0, 0);
-            edge = o;
-            return true;
-        }
-        function blob(cx, cy, rad, t, n) {
-            for (var i = 0; i <= n; i++) {
-                var a = i / n * Math.PI * 2;
-                var rr = rad * (1 + 0.11 * Math.sin(2 * a + t * 0.9) + 0.07 * Math.sin(3 * a - t * 1.3) + 0.04 * Math.sin(5 * a + t * 0.7));
-                var x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
-                if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
-            }
-            ctx.closePath();
-        }
-        function paint(t) {
-            var w = cv.width, h = cv.height;
-            ctx.clearRect(0, 0, w, h);
-            if (!edge) return;
-            ctx.save();
-            ctx.beginPath();
-            blob(p.x * w, p.y * h, r * w, t, 90);
-            blob(q.x * w, q.y * h, r * w * 0.62, t + 2, 70);
-            ctx.clip();
-            ctx.drawImage(edge, 0, 0);
-            ctx.restore();
-        }
-        function loop(ts) {
-            raf = 0;
-            if (!vis || document.hidden) return;
-            var t = (ts - t0) / 1000;
-            if (!over) { goal.x = 0.5 + 0.27 * Math.sin(t * 0.42 + 0.6); goal.y = 0.42 + 0.24 * Math.sin(t * 0.31 + 1.1); }
-            p.x += (goal.x - p.x) * (over ? 0.16 : 0.03); p.y += (goal.y - p.y) * (over ? 0.16 : 0.03);
-            q.x += (p.x - q.x) * 0.07; q.y += (p.y - q.y) * 0.07;
-            r += ((over ? 0.3 : 0.23) - r) * 0.06;
-            paint(t);
-            raf = requestAnimationFrame(loop);
-        }
-        function kick() { if (!raf && !REDUCED && edge) raf = requestAnimationFrame(loop); }
-        function init() {
-            if (!build()) return;
-            if (cap) cap.hidden = false;
-            if (REDUCED) { r = 0.3; p.x = 0.7; p.y = 0.4; q.x = 0.62; q.y = 0.62; paint(0); return; }
-            kick();
-        }
-        function at(e) {
-            var b = frame.getBoundingClientRect();
-            goal.x = (e.clientX - b.left) / b.width; goal.y = (e.clientY - b.top) / b.height;
-        }
-        frame.addEventListener('pointermove', function (e) { over = true; at(e); }, { passive: true });
-        frame.addEventListener('pointerdown', function (e) { over = true; at(e); }, { passive: true });
-        ['pointerleave', 'pointercancel', 'pointerup'].forEach(function (n) {
-            frame.addEventListener(n, function (e) { if (n !== 'pointerup' || e.pointerType !== 'mouse') over = false; }, { passive: true });
-        });
-        document.addEventListener('visibilitychange', kick);
-        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; kick(); }).observe(frame);
-        var rz = 0;
-        window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (frame.clientWidth !== W && build() && REDUCED) paint(0); }, 180); }, { passive: true });
-        if (img.complete && img.naturalWidth) init(); else img.addEventListener('load', init, { once: true });
     })();
 
     /* ═══════════════════════════════════════════
@@ -3312,10 +3269,146 @@
                 select(g);
                 var sec = document.getElementById('lab');
                 if (sec) sec.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
-                setTimeout(start, REDUCED ? 60 : 700);
+                var tries = 0, prev = null;
+                (function wait() {
+                    var y = Math.round(stage.getBoundingClientRect().top);
+                    if ((y === prev && y > -40 && y < window.innerHeight * 0.65) || ++tries > 60) { start(); return; }
+                    prev = y;
+                    setTimeout(wait, 80);
+                })();
             },
             unlockGold: function () { gold = true; store.set('gold', '1'); if (state !== 'play') render(); }
         };
+    })();
+
+    /* ═══════════════════════════════════════════
+       FLYING DRONE + CLIMBING ROBOT
+       The robot climbs a rail as the page scrolls. The drone flies from heading
+       to heading; clicking it starts Drone Run. Set either to false to remove it.
+    ═══════════════════════════════════════════ */
+    var SHOW_DRONE = true, SHOW_ROBOT = true;
+    (function () {
+        var dr = document.getElementById('drone'), rb = document.getElementById('robot'), rail = document.getElementById('rail');
+        var root = document.documentElement, main = document.getElementById('main');
+        var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+        var vw = 0, vh = 0, margin = 0, px = null, py = null;
+        function measure() {
+            vw = root.clientWidth; vh = window.innerHeight;
+            margin = (vw - Math.min(1220, vw)) / 2 + (vw > 768 ? 24 : 20);
+        }
+
+        /* robot */
+        var fill = rail && rail.querySelector('b'), eyes = rb && rb.querySelector('.eyes'), wheels = rb ? rb.querySelectorAll('.wh') : [];
+        var ry = null, rScale = 1, rx = 0, railed = false;
+        function ticks() {
+            if (!rail || !railed) return;
+            [].slice.call(rail.querySelectorAll('i')).forEach(function (e) { rail.removeChild(e); });
+            var max = root.scrollHeight - vh;
+            if (max <= 0) return;
+            main.querySelectorAll('section[id]').forEach(function (s) {
+                var e = document.createElement('i');
+                e.style.top = clamp((s.getBoundingClientRect().top + window.pageYOffset - 68) / max, 0, 1) * 100 + '%';
+                rail.appendChild(e);
+            });
+        }
+        function robotLayout() {
+            if (!rb || !SHOW_ROBOT) return;
+            railed = margin >= 40;
+            rScale = margin >= 58 ? 1 : railed ? 0.75 : 0.44;
+            rx = railed ? Math.min(margin / 2 - 22 * rScale, 34) : Math.round((margin - 44 * rScale) / 2) - 1;
+            root.classList.toggle('railed', railed);
+            rail.hidden = !railed;
+            rail.style.transform = 'translateX(' + (rx + 22 * rScale - 1.5) + 'px)';
+            ticks();
+        }
+        function robotStep(dt) {
+            if (!rb || !SHOW_ROBOT) return true;
+            var max = root.scrollHeight - vh, pr = max > 0 ? clamp(window.pageYOffset / max, 0, 1) : 0;
+            var top = 78, span = vh - 16 - top, h = 60 * rScale, goal = top + pr * (span - h);
+            if (ry === null || REDUCED) ry = goal;
+            var d = goal - ry, mv = d * (1 - Math.exp(-9 * dt));
+            ry += mv;
+            rb.style.transform = 'translate(' + rx + 'px,' + ry.toFixed(2) + 'px) scale(' + rScale + ')';
+            if (fill && railed) fill.style.height = (ry - top + h / 2) + 'px';
+            for (var i = 0; i < wheels.length; i++) wheels[i].setAttribute('transform', 'rotate(' + ((ry / rScale * 7 * (i ? -1 : 1)) % 360).toFixed(1) + ' ' + (i ? 39 : 5) + ' 41)');
+            var ex = 0, ey = clamp(d * 0.05, -3, 3);
+            if (Math.abs(d) < 6 && px !== null) {
+                var a = Math.atan2(py - ry - h * 0.28, px - rx - 22);
+                ex = Math.cos(a) * 3; ey = Math.sin(a) * 2.4;
+            }
+            eyes.style.transform = 'translate(' + ex.toFixed(1) + 'px,' + ey.toFixed(1) + 'px)';
+            return Math.abs(d) < 0.3;
+        }
+
+        /* drone */
+        var D = { x: 0, y: 0, vx: 0, vy: 0, s: 0.9 }, wob = { x: 0, y: 0 }, titles = [].slice.call(document.querySelectorAll('main .title')), portrait = document.querySelector('.pframe'), hero = document.getElementById('heroName'), stage = document.getElementById('arStage');
+        function textRight(el) { var r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); }
+        function target() {
+            var small = vw < 900, i, r, away = { x: vw + 110, y: vh * 0.3, s: 0.6, away: true };
+            if (stage && stage.classList.contains('playing')) return away;
+            for (i = titles.length - 1; i >= 0; i--) {
+                r = titles[i].getBoundingClientRect();
+                if (r.top < vh * 0.74 && r.bottom > 96) {
+                    var tr = textRight(titles[i]), s = small ? 0.46 : 0.86, half = 60 * s;
+                    var x = vw - margin - half, y = r.top + Math.min(r.height, small ? 40 : 76) / 2;
+                    if (tr.right + 26 > x - half) y = r.top - (small ? 22 : 40);
+                    return { x: x, y: Math.max(y, small ? 92 : 104), s: s };
+                }
+            }
+            if (small && hero) {
+                r = textRight(hero);
+                if (r.bottom > 110) return { x: vw - 46, y: Math.max(r.top + 24, 96), s: 0.52 };
+            } else if (portrait) {
+                r = portrait.getBoundingClientRect();
+                if (r.bottom > vh * 0.3 && r.top < vh * 0.8) return { x: r.right - 74, y: Math.max(r.top - 16, 108), s: 1.12 };
+            }
+            return margin >= 88 ? { x: vw - margin / 2 + 2, y: vh * 0.34, s: 0.6 } : away;
+        }
+        function droneStep(dt) {
+            if (!dr || !SHOW_DRONE || REDUCED) return true;
+            var t = target(), gx = t.x + wob.x * t.s, gy = t.y + wob.y * t.s, K = 24, C = 7.6;
+            var ax = (gx - D.x) * K - D.vx * C, ay = (gy - D.y) * K - D.vy * C;
+            D.vx = clamp(D.vx + ax * dt, -1500, 1500); D.vy = clamp(D.vy + ay * dt, -1500, 1500);
+            D.x += D.vx * dt; D.y += D.vy * dt; D.s += (t.s - D.s) * Math.min(1, dt * 5);
+            dr.style.transform = 'translate(' + D.x.toFixed(2) + 'px,' + D.y.toFixed(2) + 'px) rotate(' + clamp(D.vx * 0.035, -24, 24).toFixed(2) + 'deg) scale(' + D.s.toFixed(3) + ')';
+            var still = Math.abs(gx - D.x) < 0.4 && Math.abs(gy - D.y) < 0.4 && Math.abs(D.vx) + Math.abs(D.vy) < 3;
+            dr.classList.toggle('ready', !t.away && Math.abs(gx - D.x) + Math.abs(gy - D.y) < 40);
+            return still;
+        }
+
+        /* one loop for both; it sleeps when nothing moves */
+        var raf = 0, last = 0, awake = 0;
+        function loop(ts) {
+            raf = 0;
+            var dt = Math.min((ts - last) / 1000, 0.05) || 0.016;
+            last = ts;
+            var a = robotStep(dt), b = true;
+            for (var n = 0; n < 2; n++) b = droneStep(dt / 2) && b;
+            if ((!a || !b || ts < awake) && !document.hidden) raf = requestAnimationFrame(loop);
+        }
+        function kick() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+        function relayout() { measure(); robotLayout(); kick(); }
+
+        measure();
+        if (rb && SHOW_ROBOT) { rb.hidden = false; robotLayout(); }
+        if (dr && SHOW_DRONE && !REDUCED) {
+            D.x = vw + 130; D.y = vh * 0.62;
+            dr.hidden = false;
+            dr.addEventListener('click', function () { if (Arcade) Arcade.launch('drone'); });
+            setInterval(function () {
+                if (document.hidden) return;
+                wob.x = (Math.random() - 0.5) * 34; wob.y = (Math.random() - 0.5) * 18;
+                kick();
+            }, 3200);
+        }
+        /* headings widen for a moment after they appear, so keep checking the free space */
+        window.addEventListener('scroll', function () { awake = performance.now() + 1200; kick(); }, { passive: true });
+        window.addEventListener('resize', relayout, { passive: true });
+        window.addEventListener('load', relayout);
+        document.addEventListener('visibilitychange', kick);
+        if (FINE) document.addEventListener('mousemove', function (e) { px = e.clientX; py = e.clientY; kick(); }, { passive: true });
+        if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(main);
+        kick();
     })();
 
     /* ═══════════════════════════════════════════
