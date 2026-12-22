@@ -27,7 +27,8 @@ One file. No frameworks, no build step, no dependencies: just `index.html`, a ph
 - **Interactive terminal**: the Skills section is a working shell (`help`, `projects`, `skills ml`, `play drone`, `lang de`…) with Tab completion and command history.
 - **Command palette**: `Ctrl K` / `⌘K` jumps to any section, switches language or theme, copies the email, saves the contact card, shares the page, starts a game or saves the page as a PDF.
 - **Download CV** from the hero, the contact section, the footer, the command palette and the terminal (`cv`).
-- **Portrait effect**: a blob follows the pointer (or drifts by itself) and shows a Sobel edge map of the photo, computed in the browser.
+- **Flying drone**: flies from heading to heading as you scroll and hovers over the photo at the top. Click it to start Drone Run.
+- **Climbing robot**: climbs a rail on the left edge as you scroll (one tick per section) and watches the pointer. On phones it is smaller and has no rail.
 - **Experience tabs**, **filterable projects** (research projects first, eight shown, the rest behind "Show all", older ones in a fold-out "Earlier projects" list) and **skills tabs**.
 - **Copy BibTeX** on each paper, **copy email**, **save contact (.vcf)** and **share** (native share sheet on phones; copies the link on desktop).
 - Easter eggs: a signature in the browser console, and the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) unlocks a gold drone.
@@ -93,6 +94,7 @@ Everything lives in `index.html`:
 - **BibTeX entries**: the `COPY BIBTEX` block (full co-author lists included).
 - **Contact card**: `saveVCard()` in the `SAVE CONTACT (.vcf) + SHARE` block.
 - **Projects**: the order of the cards in the Projects section is the display order; `PROJ_CAP` in the script sets how many show before "Show all". Glass facade, Baltic-ECA-Net, stereo depth, drone detection and the language-learning assistant link to their repositories; HushNet links to its repository too; DiveSSI and the smart-home system link to demo videos; LiDAR SLAM, image stitching and the forecasting project have no link.
+- **Drone and robot**: set `SHOW_DRONE` or `SHOW_ROBOT` to `false` in the `FLYING DRONE + CLIMBING ROBOT` block to switch either one off. Visitors who ask their device for reduced motion don't see the drone.
 - **Hero numbers**: `data-count` and the text inside each `.count` in the hero. They are exact (5 publications, 14 projects, 4 research roles), so update them when a list changes.
 - **Latest**: the `n1`–`n4` strings in the `T` object (`_w` is the date, `_d` the text). Keep the newest first.
 - **Colors & fonts**: the CSS variables in `:root`, `[data-theme="dark"]` and `[data-theme="light"]`; the rest of the look is in the block marked `LOOK (December 2026)`.
@@ -110,7 +112,7 @@ Everything lives in `index.html`:
 
 ## Tech
 
-Single-file HTML, CSS and vanilla JavaScript, with Canvas 2D for the games, the contour lines and the portrait effect. The contact form posts to the Web3Forms API. Fonts: Archivo and IBM Plex Mono, loaded from Google Fonts.
+Single-file HTML, CSS and vanilla JavaScript, with Canvas 2D for the games and the contour lines. The contact form posts to the Web3Forms API. Fonts: Archivo and IBM Plex Mono, loaded from Google Fonts.
 
 ## License
 
