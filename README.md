@@ -2,7 +2,7 @@
 
 Personal academic site of **Nilabh Pandey**, computer vision and edge AI researcher and double-degree MS student at HSLU (Switzerland) and the University of Aveiro (Portugal): research interests, publications, awards, research experience, projects, teaching and service, and a small lab of mini-games built on the research.
 
-**Live:** [nilabhpandey.com](https://nilabhpandey.com) · **GitHub Pages:** [pronilabh.github.io](https://pronilabh.github.io)
+**Live:** [nilabhpandey.com](https://nilabhpandey.com)
 
 One file. No frameworks, no build step, no dependencies: just `index.html`, a photo and the CV.
 
