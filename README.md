@@ -13,7 +13,10 @@ One page. No frameworks, no build step, no dependencies: just `index.html`, a fe
 | `index.html` | The whole site |
 | `Nilabh_Pandey_Image.jpg` | Portrait in the hero (1000 × 1143). To change it, upload a new picture under the same name, at least 1000 px wide. |
 | `photo_mountain.jpg`, `photo_lake.jpg`, `photo_train.jpg`, `photo_santa.jpg`, `photo_snow.jpg`, `photo_fpv.jpg` | The photos in **Outside the Lab** |
-| `drone.png`, `train.png` | The flying drone and the train on the left edge |
+| `tile_game.jpg` | Picture on the games tile |
+| `drone.png` | The flying drone |
+| `train_day.webp`, `train_night.webp` | The big train at the foot of the hero, lights off and lights on |
+| `train_day_s.webp`, `train_night_s.webp` | The same train, small, for the line at the bottom of the screen |
 | `Nilabh_Pandey_CV.pdf` | Target of the **Download CV** buttons. Use exactly this name. If the file is missing, the CV buttons hide themselves. |
 
 A picture that is missing on the server is left out of the page instead of showing as a broken image.
@@ -23,6 +26,7 @@ A picture that is missing on the server is left out of the page instead of showi
 ## Features
 
 ### Interactive
+- **Short page, pop-ups for the rest**: games, photos, skills terminal, teaching & service, and the full project list open in pop-ups. Esc, the back button or a click outside closes them, and links such as `nilabhpandey.com/#lab` open one directly.
 - **Play the Research**: three mini-games based on real projects, with saved high scores, touch and keyboard controls, a 3-2-1 countdown, and auto-pause when you scroll away or switch tabs.
   - **Drone Run**: fly a drone through the gaps between glass towers. Inspired by UAV work at NESAC.
   - **Facade Inspector**: find cracked glass panels before time runs out while ignoring reflections. You're scored like a classifier, with precision, recall and F1. Inspired by the IEEE I2CACIS 2025 paper.
@@ -31,10 +35,10 @@ A picture that is missing on the server is left out of the page instead of showi
 - **Interactive terminal**: the Skills section is a working shell (`help`, `projects`, `skills ml`, `play drone`, `lang de`…) with Tab completion and command history.
 - **Command palette**: `Ctrl K` / `⌘K` jumps to any section, switches language or theme, copies the email, saves the contact card, shares the page, starts a game or saves the page as a PDF.
 - **Download CV** from the hero, the contact section, the footer, the command palette and the terminal (`cv`).
-- **Flying drone**: a real quadcopter that flies from heading to heading as you scroll and hovers over the photo at the top. Click it to start Drone Run.
-- **Train**: a Swiss R41 runs down a track on the left edge as you scroll. On phones it is smaller and has no track.
+- **Flying drone**: a real quadcopter that flies from heading to heading. Click it to start Drone Run. In dark mode its position lights blink and its lamp shines on the text while you scroll (dimmed on light panels so the text stays readable, and switched off on slow computers).
+- **Trains**: a red-and-white intercity train stands at the foot of the hero and leaves as you scroll. A small one then runs along a line at the bottom of the screen, with one station per section; tap a station to go there. In dark mode the windows and headlights are on.
 - **Outside the Lab**: a photo wall with hikes, lakes, a train and a very large Santa.
-- **Experience tabs**, **filterable projects** (research projects first, eight shown, the rest behind "Show all", older ones in a fold-out "Earlier projects" list) and **skills tabs**.
+- **Experience tabs**, **skills tabs**, and five projects on the page (swipe through them on a phone) with a filter for all 14 in the pop-up.
 - **Copy BibTeX** on each paper, **copy email**, **save contact (.vcf)** and **share** (native share sheet on phones; copies the link on desktop).
 - Easter eggs: a signature in the browser console, and the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) unlocks a gold drone.
 
@@ -55,7 +59,9 @@ A picture that is missing on the server is left out of the page instead of showi
 
 ## Sections
 
-Hero · About · Research Interests · Experience · Education · Publications · Honors & Awards · Projects · Teaching & Service · Skills · Lab · Outside the Lab · Contact
+Hero · About · Research Interests · Experience · Education & theses · Publications · Honors & Awards · Projects · More · Contact
+
+Pop-ups: All projects (`#all-projects`) · Play the Research (`#lab`) · Outside the Lab (`#life`) · Teaching & Service (`#teaching`) · Skills & Tools (`#skills`)
 
 ## Keyboard shortcuts
 
@@ -98,9 +104,11 @@ Everything lives in `index.html`:
 - **Terminal commands**: the `INTERACTIVE SHELL` block.
 - **BibTeX entries**: the `COPY BIBTEX` block (full co-author lists included).
 - **Contact card**: `saveVCard()` in the `SAVE CONTACT (.vcf) + SHARE` block.
-- **Projects**: the order of the cards in the Projects section is the display order; `PROJ_CAP` in the script sets how many show before "Show all". Glass facade, Baltic-ECA-Net, stereo depth, drone detection and the language-learning assistant link to their repositories; HushNet links to its repository too; DiveSSI and the smart-home system link to demo videos; LiDAR SLAM, image stitching and the forecasting project have no link.
+- **Projects**: the first five cards are in the Projects section, the other five and the "Earlier projects" list are in the `all-projects` pop-up, which copies the first five by itself. The order of the cards is the display order.
 - **Photos**: replace a `photo_….jpg` with another picture of the same name, then edit its caption (`c_…`) and description (`a_…`) in the `T` object.
-- **Drone and train**: set `SHOW_DRONE` or `SHOW_TRAIN` to `false` in the `DRONE + TRAIN` block to switch either one off. Visitors who ask their device for reduced motion don't see the drone.
+- **Drone and trains**: set `SHOW_DRONE` or `SHOW_TRAIN` to `false` in the `DRONE + TRAINS` block to switch either one off. Visitors who ask their device for reduced motion get a standing train and no drone.
+- **Pop-ups**: each one is a `<dialog class="sheet" id="…">` after the main content; any link to its `#id` opens it.
+- **Section colours**: add `panel invert` (paper), `panel moss` or `panel limeband` to a `<section>`.
 - **Hero numbers**: `data-count` and the text inside each `.count` in the hero. They are exact (5 publications, 14 projects, 4 research roles), so update them when a list changes.
 - **Latest**: the `n1`–`n4` strings in the `T` object (`_w` is the date, `_d` the text). Keep the newest first.
 - **Colors & fonts**: the CSS variables in `:root`, `[data-theme="dark"]` and `[data-theme="light"]`; the rest of the look is in the block marked `LOOK (December 2026)`.
@@ -122,6 +130,7 @@ Single-file HTML, CSS and vanilla JavaScript, with Canvas 2D for the games and t
 
 ## Credits and license
 
-© 2026 Nilabh Pandey. All rights reserved, except for the picture below.
+© 2026 Nilabh Pandey. All rights reserved, except for the drone picture below.
 
+- `train_*.webp`: an original 3D model rendered for this site, in the red and white of Swiss intercity trains. It carries no operator's logo.
 - `drone.png`: photo of a Holybro X500 v2 from the [PX4 User Guide](https://docs.px4.io/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: background and propellers removed, brightened, resized. The page footer carries this credit; keep it there while the picture is in use.
