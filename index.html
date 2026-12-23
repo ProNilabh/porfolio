@@ -3563,7 +3563,7 @@
        DRONE + TRAINS
        A big train stands at the foot of the hero and leaves as you scroll. A small one then
        runs along the line at the bottom of the screen, one station per section. In dark mode
-       their lights are on, and the drone shines its lamp on the text while you scroll.
+       their lights are on, and the drone points its lamp at the mouse pointer (on phones: at the text while you scroll).
        Set either to false to remove it.
     ═══════════════════════════════════════════ */
     var SHOW_DRONE = true, SHOW_TRAIN = true;
@@ -3571,7 +3571,7 @@
         var $ = function (id) { return document.getElementById(id); };
         var dr = $('drone'), pool = $('pool'), line = $('line'), ex = $('express'), root = document.documentElement, main = $('main');
         var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
-        var vw = 0, vh = 0, margin = 0, moved = -1e9, dark = true, lite = false;
+        var vw = 0, vh = 0, margin = 0, moved = -1e9, dark = true, lite = false, mouse = null;
 
         /* ── trains ── */
         var exRun = ex && ex.querySelector('.ex-run'), run = line && line.querySelector('.ln-run'), fill = line && line.querySelector('.ln-track i'), nextB = line && line.querySelector('.ln-next b');
@@ -3660,8 +3660,8 @@
         }
         /* a lamp does nothing useful on a light panel, it only washes out dark text */
         var pale = [].slice.call(document.querySelectorAll('main .invert, main .limeband, #projects .feat'));
-        function lit(y) {
-            for (var i = 0; i < pale.length; i++) { var r = pale[i].getBoundingClientRect(); if (r.top < y + 120 && r.bottom > y - 60) return 0.1; }
+        function lit(y, x) {
+            for (var i = 0; i < pale.length; i++) { var r = pale[i].getBoundingClientRect(); if (x === undefined ? r.top < y + 120 && r.bottom > y - 60 : r.top < y && r.bottom > y && r.left < x && r.right > x) return 0.12; }
             return 1;
         }
         function droneStep(dt) {
@@ -3673,15 +3673,17 @@
             dr.style.transform = 'translate(' + D.x.toFixed(2) + 'px,' + D.y.toFixed(2) + 'px) rotate(' + clamp(D.vx * 0.035, -24, 24).toFixed(2) + 'deg) scale(' + D.s.toFixed(3) + ')';
             /* lamp: on the photo in the hero, on the text everywhere else; bright while scrolling, dim at rest */
             var lx = t.face ? t.face.left + t.face.width * 0.5 : vw * 0.42, ly = t.face ? t.face.top + t.face.height * 0.42 : Math.min(D.y + vh * 0.38, vh * 0.8);
-            var g = (performance.now() - moved < 700 ? 1 : 0.2) * (t.face ? 1 : lit(ly)), k = Math.min(1, dt * 4);
+            var g = (performance.now() - moved < 700 ? 1 : 0.2) * (t.face ? 1 : lit(ly)), torch = FINE && vw >= 900;
+            if (torch) { if (mouse) { lx = mouse.x; ly = mouse.y; } g = mouse ? 0.8 * lit(ly, lx) : 0; }
+            var k = Math.min(1, dt * (torch ? 11 : 4));
             L.x += (lx - L.x) * k; L.y += (ly - L.y) * k; L.g += (g - L.g) * Math.min(1, dt * (g > L.g ? 6 : 1.8));
             var dx = L.x - D.x, dy = L.y - D.y;
             if (dark && !lite) {
                 beam.style.transform = 'rotate(' + (Math.atan2(-dx, dy) * 57.2958).toFixed(2) + 'deg) scaleY(' + clamp(Math.sqrt(dx * dx + dy * dy) * 1.25 / (640 * D.s), 0.2, 3).toFixed(3) + ')';
                 beam.style.opacity = L.g.toFixed(3);
                 pool.style.visibility = L.g < 0.14 ? 'hidden' : '';
-                pool.style.transform = 'translate3d(' + L.x.toFixed(1) + 'px,' + L.y.toFixed(1) + 'px,0) scale(' + (t.face ? 1.1 : 2) + ')';
-                pool.style.opacity = (L.g * (t.face ? 0.6 : 1)).toFixed(3);
+                pool.style.transform = 'translate3d(' + L.x.toFixed(1) + 'px,' + L.y.toFixed(1) + 'px,0) scale(' + (torch ? 1.15 : t.face ? 1.1 : 2) + ')';
+                pool.style.opacity = (L.g * (t.face && !torch ? 0.6 : 1)).toFixed(3);
             }
             var still = Math.abs(gx - D.x) < 0.4 && Math.abs(gy - D.y) < 0.4 && Math.abs(D.vx) + Math.abs(D.vy) < 3 && Math.abs(L.g - g) < 0.01 && Math.abs(lx - L.x) + Math.abs(ly - L.y) < 2;
             dr.classList.toggle('ready', !t.away && Math.abs(gx - D.x) + Math.abs(gy - D.y) < 40);
@@ -3731,6 +3733,9 @@
                 kick();
             }, 3200);
         }
+        /* the lamp follows the mouse, and goes out when the mouse leaves the page */
+        document.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { mouse = { x: e.clientX, y: e.clientY }; kick(); } }, { passive: true });
+        root.addEventListener('mouseleave', function () { mouse = null; kick(); });
         /* headings widen for a moment after they appear, so keep checking the free space */
         window.addEventListener('scroll', function () { moved = performance.now(); awake = moved + 2200; kick(); }, { passive: true });
         window.addEventListener('resize', relayout, { passive: true });
